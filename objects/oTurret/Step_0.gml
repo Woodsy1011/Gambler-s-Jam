@@ -1,3 +1,5 @@
+enemyDamage()
+
 if instance_exists(oPlayer)
 {	
 	var hit = collision_line(x,y,oPlayer.x,oPlayer.y, pWall,false,false)
