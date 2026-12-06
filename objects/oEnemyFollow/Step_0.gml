@@ -6,10 +6,11 @@ path = path_add()
 
 if oLevelManager.grid != undefined and instance_exists(oPlayer)
 {
-	mp_grid_path(oLevelManager.grid, path, x, y, oPlayer.x, oPlayer.y, true)
+	if alarm[1] = -1
+	{
+		alarm[1] = 1
+	}
 }
-
-path_start(path, enemySpeed, path_action_stop, false)
 
 #endregion
 
