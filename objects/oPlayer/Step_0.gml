@@ -62,13 +62,13 @@ if (_vinput != 0 && abs(y_vel) < move_speed) {
 //-----Collision / Movement-----
 #region
 //X collosion
-if !place_meeting(x + x_vel,y,oWall)
+if !place_meeting(x + x_vel,y,pWall)
 {
 	x += x_vel;
 }
 else
 {
-	while(!place_meeting(x + sign(x_vel),y,oWall))
+	while(!place_meeting(x + sign(x_vel),y,pWall))
 	{
 		x += sign(x_vel)
 	}
@@ -76,13 +76,13 @@ else
 }
 
 //Y collision
-if !place_meeting(x,y + y_vel,oWall)
+if !place_meeting(x,y + y_vel,pWall)
 {
 	y += y_vel;
 }
 else
 {
-	while(!place_meeting(x,y + sign(y_vel),oWall))
+	while(!place_meeting(x,y + sign(y_vel),pWall))
 	{
 		y += sign(y_vel)
 	}
@@ -105,6 +105,48 @@ if _shootInput != 0 and shootDelay <= 0
 if shootDelay > 0 
 {
 	shootDelay -= 1
+}
+
+#endregion
+
+//-----Health-----
+#region
+//When touching an enemy reduce health and make player invulnerable
+if place_meeting(x,y,pEnemy) and invulnerable = false
+{
+	playerHealth -= 1
+	invulnerable = true
+	invulnerableTimer = invulnerableTimerMax
+}
+
+//Timer reducing invulnerability
+if invulnerableTimer > 0
+{
+	invulnerableTimer -= 1
+}
+
+//When timer is zero make player vulnerable again
+if invulnerableTimer <= 0
+{
+	invulnerable = false
+}
+
+if playerHealth <= 0
+{
+	instance_destroy()
+}
+
+#endregion
+
+//Sprite Controls
+#region
+if invulnerable = true
+{
+	image_alpha = 0.7
+}
+else
+{
+	image_alpha = 1
 }
 
 #endregion

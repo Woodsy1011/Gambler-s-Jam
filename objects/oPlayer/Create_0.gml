@@ -10,3 +10,8 @@ shootDelay = 0
 maxShootDelay = 10
 
 bulletSpeed = 8
+
+playerHealth = 12
+invulnerable = false
+invulnerableTimer = 0
+invulnerableTimerMax = 40
