@@ -8,12 +8,10 @@ var _shootInput = mouse_check_button(mb_left)
 
 //-----Diagnoal Speed Limit-----
 #region
-//It looks like the character is glitching a bit but I can't think of another fix right now
-if _vinput != 0 and _hinput != 0{
-	diag = 0.707
-}
-else{
-	diag = 1;
+var magnitude = sqrt(sqr(_hinput) + sqr(_vinput)); //get the length of input vector
+if (magnitude > 0) {	 //only normalise if a key is being pressed
+	_hinput /= magnitude; //normalize inputs
+	_vinput /= magnitude;
 }
 #endregion
 
@@ -25,7 +23,7 @@ if (_hinput != 0 && abs(x_vel) < move_speed) {
 	
 	//max out speed
 	if (abs(x_vel) > move_speed) {
-		x_vel = move_speed * sign(x_vel) * diag;
+		x_vel = move_speed * sign(x_vel);
 	}
 	
 //decelerate down to 0
@@ -47,7 +45,7 @@ if (_vinput != 0 && abs(y_vel) < move_speed) {
 	
 	//max out speed
 	if (abs(y_vel) > move_speed) {
-		y_vel = move_speed * sign(y_vel) * diag;
+		y_vel = move_speed * sign(y_vel);
 	}
 
 //decelerate down to 0
