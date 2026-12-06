@@ -41,10 +41,5 @@ if instance_exists(oPlayer)
 
 //-----Prevent Clustering-----
 #region
-if place_meeting(x,y,oEnemyFollow)
-{
-	var enemy = instance_place(x, y, oEnemyFollow)
-	
-}
 
 #endregion
