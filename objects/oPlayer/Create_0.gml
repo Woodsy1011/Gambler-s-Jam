@@ -6,8 +6,8 @@ diag = 1;
 move_acceleration = 0.6;
 move_deceleration = 1.0;
 
-shootDelay = 0
-maxShootDelay = 10
+attackDelay = 0
+maxattackDelay = 10
 
 bulletSpeed = 8
 
@@ -15,3 +15,5 @@ playerHealth = 12
 invulnerable = false
 invulnerableTimer = 0
 invulnerableTimerMax = 40
+
+sword = instance_create_layer(x, y, "Player", oSword);

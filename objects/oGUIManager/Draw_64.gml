@@ -1,3 +1,15 @@
+//start vignette timer if player loses health
+if (instance_exists(oPlayer) && prev_player_health != oPlayer.playerHealth) {
+	vignette_timer = vignette_timer_max;
+}
+
+//draw vignette and decrease timer
+if (vignette_timer > 0) {
+	vignette_timer--;
+	draw_sprite_ext(sHealthVignette, 0, 0, 0, 0.5, 0.5, 0, c_white, vignette_opacity * (vignette_timer / vignette_timer_max));
+}
+
+//draw hearts and bars
 if (instance_exists(oPlayer)) {
 	var _heart_x = 4;
 	var _heart_y = 4;
@@ -10,5 +22,9 @@ if (instance_exists(oPlayer)) {
 	
 	draw_sprite(sHeart, 0, _heart_x, _heart_y);
 	
-	draw_text(10, 100, oPlayer.playerHealth);
+	//debug FPS draw
+	draw_text(10, 100, debug_fps);
+	
+	//for vignette
+	prev_player_health = oPlayer.playerHealth;
 }

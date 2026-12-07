@@ -1,6 +1,15 @@
 event_inherited()
-enemyHealth = 2
+enemyHealth = 1
 
 path = undefined
-enemySpeed = 4
+enemySpeed = 4;
 startTimer = false
+
+invulnerable = false
+invulnerableTimer = 0
+invulnerableTimerMax = 10
+
+x_vel = 0;
+y_vel = 0;
+deceleration = 0.3;
+knockback_mult = 1;

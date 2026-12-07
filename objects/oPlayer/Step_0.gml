@@ -3,10 +3,11 @@
 var _hinput = keyboard_check(ord("D")) - keyboard_check(ord("A"));
 var _vinput = keyboard_check(ord("S")) - keyboard_check(ord("W"));
 
-var _shootInput = mouse_check_button(mb_left)
+var _attack_input = bool(mouse_check_button(mb_left) + keyboard_check_pressed(vk_space));
 #endregion
 
-//-----Diagnoal Speed Limit-----
+
+//-----Diagonal Speed Limit-----
 #region
 var magnitude = sqrt(sqr(_hinput) + sqr(_vinput)); //get the length of input vector
 if (magnitude > 0) {	 //only normalise if a key is being pressed
@@ -14,6 +15,7 @@ if (magnitude > 0) {	 //only normalise if a key is being pressed
 	_vinput /= magnitude;
 }
 #endregion
+
 
 //-----X Velocity-----
 #region
@@ -37,6 +39,7 @@ if (_hinput != 0 && abs(x_vel) < move_speed) {
 }
 #endregion
 
+
 //-----Y Velocity-----
 #region
 //accelerate up to move_speed
@@ -59,94 +62,85 @@ if (_vinput != 0 && abs(y_vel) < move_speed) {
 }
 #endregion
 
+
 //-----Collision / Movement-----
 #region
-//X collosion
-if !place_meeting(x + x_vel,y,pWall)
-{
+//X collision
+if (!place_meeting(x + x_vel, y, pWall)) {
 	x += x_vel;
-}
-else
-{
-	while(!place_meeting(x + sign(x_vel),y,pWall))
-	{
+} else {
+	while (!place_meeting(x + sign(x_vel), y, pWall)) {
 		x += sign(x_vel)
 	}
-	x_vel = 0
+	x_vel = 0;
 }
 
 //Y collision
-if !place_meeting(x,y + y_vel,pWall)
-{
+if (!place_meeting(x, y + y_vel, pWall)) {
 	y += y_vel;
 }
 else
 {
-	while(!place_meeting(x,y + sign(y_vel),pWall))
-	{
-		y += sign(y_vel)
+	while(!place_meeting(x, y + sign(y_vel), pWall)) {
+		y += sign(y_vel);
 	}
-	y_vel = 0
+	y_vel = 0;
 }
 #endregion
 
-//-----Shoot-----
+
+//-----Attack-----
 #region
-if _shootInput != 0 and shootDelay <= 0
-{
-	var bullet = instance_create_depth(x,y,0,oPlayerBullet)
-	bullet.speed = bulletSpeed
-	bullet.direction = point_direction(x,y,mouse_x,mouse_y)
-	bullet.image_angle = bullet.direction
+if (_attack_input && attackDelay <= 0) {
+	sword.trigger_attack = true;
+	attackDelay = maxattackDelay;
 	
-	shootDelay = maxShootDelay
+	//code for firing bullets. will be readded at some point
+//	var bullet = instance_create_depth(x,y,0,oPlayerBullet);
+//	bullet.speed = bulletSpeed;
+//	bullet.direction = point_direction(x,y,mouse_x,mouse_y);
+//	bullet.image_angle = bullet.direction;
 }
 
-if shootDelay > 0 
-{
-	shootDelay -= 1
+if (attackDelay > 0) {
+	attackDelay -= 1;
 }
 
 #endregion
+
 
 //-----Health-----
 #region
 //When touching an enemy reduce health and make player invulnerable
-if place_meeting(x,y,pEnemy) and invulnerable = false
+if (place_meeting(x,y,pEnemy) && !invulnerable) 
 {
-	playerHealth -= 1
-	invulnerable = true
-	invulnerableTimer = invulnerableTimerMax
+	playerHealth -= 1;
+	invulnerable = true;
+	invulnerableTimer = invulnerableTimerMax;
+	
+	camera_shake(8, 20, 0.4);
 }
 
 //Timer reducing invulnerability
-if invulnerableTimer > 0
+if (invulnerableTimer > 0)
 {
-	invulnerableTimer -= 1
+	invulnerableTimer -= 1;
 }
 
 //When timer is zero make player vulnerable again
-if invulnerableTimer <= 0
-{
-	invulnerable = false
-}
+invulnerable = invulnerableTimer > 0;
 
-if playerHealth <= 0
+if (playerHealth <= 0)
 {
-	instance_destroy()
+	instance_destroy();
 }
 
 #endregion
 
+
 //Sprite Controls
 #region
-if invulnerable = true
-{
-	image_alpha = 0.7
-}
-else
-{
-	image_alpha = 1
-}
+//turn transparent when invulnerable
+image_alpha = invulnerable ? 0.7 : 1;
 
 #endregion

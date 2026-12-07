@@ -1,0 +1,26 @@
+if (trigger_attack) {
+	trigger_attack = false;
+	target_side *= -1;
+	attack_timer = attack_timer_max;
+	slash = instance_create_layer(x, y, "Player", oSwordSlash);
+}
+
+if (attack_timer > 0) {
+	attack_timer--;
+}
+
+if (instance_exists(oPlayer)) {
+	x = oPlayer.x;
+	y = oPlayer.y;
+	
+	if (side != target_side) {
+		side += side_swap_speed * sign(target_side);
+		if (abs(side) > abs(target_side)) {
+			side = target_side;
+		}
+	}
+	
+	image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
+} else {
+	instance_destroy();
+}
