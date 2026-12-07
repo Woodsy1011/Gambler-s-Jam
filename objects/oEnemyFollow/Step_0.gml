@@ -2,15 +2,7 @@ enemyDamage()
 
 //-----Path Finding-----
 #region
-path = path_add()
 
-if oLevelManager.grid != undefined and instance_exists(oPlayer)
-{
-	if alarm[1] = -1
-	{
-		alarm[1] = 1
-	}
-}
 
 #endregion
 

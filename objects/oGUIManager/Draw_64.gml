@@ -23,7 +23,7 @@ if (instance_exists(oPlayer)) {
 	draw_sprite(sHeart, 0, _heart_x, _heart_y);
 	
 	//debug FPS draw
-	draw_text(10, 100, debug_fps);
+	draw_text(80, 20, debug_fps);
 	
 	//for vignette
 	prev_player_health = oPlayer.playerHealth;
