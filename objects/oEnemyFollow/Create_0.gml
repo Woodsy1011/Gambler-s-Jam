@@ -1,8 +1,9 @@
 event_inherited()
+enemyPathVariables()
+enemySpeed = 3
+
 enemyHealth = 1
 
-path = undefined
-enemySpeed = 4;
 startTimer = false
 
 invulnerable = false

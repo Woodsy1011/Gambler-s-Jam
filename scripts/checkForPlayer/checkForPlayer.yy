@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"checkForPlayer",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"checkForPlayer",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

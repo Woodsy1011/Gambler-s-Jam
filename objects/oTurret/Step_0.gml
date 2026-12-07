@@ -1,7 +1,6 @@
 if global.pause = false
 {
 enemyDamage()
-
 //-----Invulnerability-----
 #region
 if (invulnerableTimer > 0)

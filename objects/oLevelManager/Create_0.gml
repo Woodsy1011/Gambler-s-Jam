@@ -3,6 +3,8 @@ instance_create_layer(0, 0, "Managers", oCameraManager);
 instance_create_layer(0, 0, "Managers", oGUIManager);
 instance_create_layer(0, 0, "Managers", oHitstopManager);
 
+runJacobCode = false
+
 cell_size = 32;
 map_width = ceil(960 / cell_size);
 map_height = ceil(540 / cell_size);

@@ -1,3 +1,5 @@
+if runJacobCode = true
+{
 if (instance_exists(oPlayer)) {
 	ds_grid_clear(path_map, "blank")
 	
@@ -28,9 +30,9 @@ if (instance_exists(oPlayer)) {
 	
 	//loop through every grid in the scene
 	//only does 40 for now for performance reasons
-	while (_c < 40) {
+	while (_c < 510) {
 		_c++;
-		show_debug_message(array_length(_cells_to_sort))
+		//show_debug_message(array_length(_cells_to_sort))
 		
 		_cx = _cells_to_sort[0][0];
 		_cy = _cells_to_sort[0][1];
@@ -71,8 +73,7 @@ if (instance_exists(oPlayer)) {
 			path_map[# _cx, _cy] = _sum / array_length(_neighbour_dirs);
 		}
 		
-		path_map[# _cx, _cy] = path_dirs.ul;
-		
 		array_delete(_cells_to_sort, 0, 1);
 	}
+}
 }

@@ -118,12 +118,7 @@ else
 if (_attack_input && attackDelay <= 0) {
 	sword.trigger_attack = true;
 	attackDelay = maxattackDelay;
-	
-	//code for firing bullets. will be readded at some point
-//	var bullet = instance_create_depth(x,y,0,oPlayerBullet);
-//	bullet.speed = bulletSpeed;
-//	bullet.direction = point_direction(x,y,mouse_x,mouse_y);
-//	bullet.image_angle = bullet.direction;
+
 }
 
 if (attackDelay > 0) {

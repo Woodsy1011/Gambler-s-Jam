@@ -1,13 +1,7 @@
 if global.pause = false
 {
+checkForPlayer()
 enemyDamage()
-
-//-----Path Finding-----
-#region
-
-
-#endregion
-
 
 //-----deceleration from knockback-----
 #region
@@ -84,10 +78,5 @@ if instance_exists(oPlayer) {
 }
 #endregion
 
-
-//-----Prevent Clustering-----
-#region
-
-#endregion
 
 }
