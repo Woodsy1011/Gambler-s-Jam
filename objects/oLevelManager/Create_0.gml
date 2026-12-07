@@ -1,6 +1,7 @@
 ///@desc spawn important stuff
 instance_create_layer(0, 0, "Managers", oCameraManager);
 instance_create_layer(0, 0, "Managers", oGUIManager);
+<<<<<<< HEAD
 instance_create_layer(0, 0, "Managers", oHitstopManager);
 
 runJacobCode = false
@@ -20,3 +21,6 @@ enum path_dirs {
 	l = 180,
 	ul = 135
 }
+=======
+instance_create_layer(0, 0, "Managers", oHitstopManager);
+>>>>>>> cb6af304f5c4d055810814dae163aa292d17b272

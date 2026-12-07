@@ -41,6 +41,7 @@ if (magnitude > 0) {	 //only normalise if a key is being pressed
 #endregion
 
 
+
 //-----X Velocity-----
 #region
 //accelerate up to move_speed
