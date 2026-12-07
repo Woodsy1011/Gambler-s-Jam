@@ -1,6 +1,8 @@
 x_vel = 0;
 y_vel = 0;
 
+playerScore = 0
+
 move_speed = 6.5;
 diag = 1;
 move_acceleration = 0.6;
@@ -155,6 +157,7 @@ invulnerable = invulnerableTimer > 0;
 if (playerHealth <= 0)
 {
 	instance_destroy();
+	instance_create_layer(0, 0, "Managers", oDeathMenu)
 }
 
 #endregion

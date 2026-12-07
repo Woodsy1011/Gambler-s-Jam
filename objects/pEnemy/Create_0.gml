@@ -29,6 +29,10 @@ enemyDamage = function()
 	
 	if (enemyHealth <= 0)
 	{
+		if instance_exists(oPlayer)
+		{
+			oPlayer.playerScore += enemyScore
+		}
 		instance_destroy()
 	}
 }

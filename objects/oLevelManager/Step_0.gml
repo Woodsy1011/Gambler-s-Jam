@@ -1,4 +1,3 @@
-
 if (instance_exists(oPlayer)) {
 	ds_grid_clear(path_map, "blank")
 	

@@ -1,3 +1,5 @@
+if global.pause = false
+{
 enemyDamage()
 
 //-----Invulnerability-----
@@ -24,9 +26,13 @@ if instance_exists(oPlayer)
 		if shootDelay <= 0
 		{
 			var bullet = instance_create_depth(x,y,0,oEnemyBullet)
-			bullet.speed = bulletSpeed
+			
+			var dir = point_direction(x, y, oPlayer.x, oPlayer.y);
+			
 			bullet.direction = point_direction(x,y,oPlayer.x,oPlayer.y)
 			bullet.image_angle = bullet.direction
+			bullet.bulletSpeed = bulletSpeed
+			bullet.dir = dir
 			
 			shootDelay = maxShootDelay
 		}
@@ -36,4 +42,5 @@ if instance_exists(oPlayer)
 	{
 		shootDelay -= 1
 	}
+}
 }
