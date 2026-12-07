@@ -1,3 +1,5 @@
+if global.pause = false
+{
 if (trigger_attack) {
 	trigger_attack = false;
 	target_side *= -1;
@@ -23,4 +25,5 @@ if (instance_exists(oPlayer)) {
 	image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
 } else {
 	instance_destroy();
+}
 }

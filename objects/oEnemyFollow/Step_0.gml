@@ -1,3 +1,5 @@
+if global.pause = false
+{
 enemyDamage()
 
 //-----Path Finding-----
@@ -95,3 +97,5 @@ if instance_exists(oPlayer) {
 #region
 
 #endregion
+
+}

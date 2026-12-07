@@ -1,3 +1,5 @@
+if global.pause = false
+{
 if (grid == undefined)
 {
 	var _c = 16;	//cell size
@@ -6,3 +8,4 @@ if (grid == undefined)
 
 mp_grid_add_instances(grid, pWall, false)
 mp_grid_add_instances(grid, oSpike, false)
+}
