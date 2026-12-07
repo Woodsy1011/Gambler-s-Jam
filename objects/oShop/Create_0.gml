@@ -1,0 +1,1 @@
+shopActive = false

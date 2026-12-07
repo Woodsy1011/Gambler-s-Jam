@@ -1,5 +1,5 @@
 //start vignette timer if player loses health
-if (instance_exists(oPlayer) && prev_player_health != oPlayer.playerHealth) {
+if (instance_exists(oPlayer) && prev_player_health > oPlayer.playerHealth) {
 	vignette_timer = vignette_timer_max;
 }
 
