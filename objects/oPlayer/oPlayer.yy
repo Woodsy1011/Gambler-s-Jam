@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sPlayerTemp",
-    "path":"sprites/sPlayerTemp/sPlayerTemp.yy",
+    "name":"sPlayerIdle",
+    "path":"sprites/sPlayerIdle/sPlayerIdle.yy",
   },
   "spriteMaskId":null,
   "visible":true,
