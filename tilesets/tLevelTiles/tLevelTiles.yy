@@ -1,7 +1,9 @@
 {
   "$GMTileSet":"v1",
   "%Name":"tLevelTiles",
-  "autoTileSets":[],
+  "autoTileSets":[
+    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":false,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[25,29,30,17,24,16,36,21,28,35,20,22,43,40,44,8,],},
+  ],
   "macroPageTiles":{
     "SerialiseHeight":21,
     "SerialiseWidth":30,

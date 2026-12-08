@@ -1,11 +1,15 @@
 enemyHealthMax = 1
 x_vel = 0
 y_vel = 0
-knockback_drag = 01
-knockback_time = 0
+knockback_time = 0;
 
 attackDistance = 10
 attackActive = false
+
+damageFlashTimer = 0;
+damageFlashTimerMax = 8;
+
+_uniColour = shader_get_uniform(shdColourReplace, "u_replaceColour");
 
 //Variables for path finding
 enemyPathVariables = function()
@@ -19,6 +23,7 @@ enemyPathVariables = function()
 	//Create path resource
 	path = path_add()
 	//Set delay for calculating path
+	calc_path_delay_standard = 5
 	calc_path_delay = 5
 	//Set a timer for when we calc a path
 	calc_path_timer = irandom(5)
@@ -31,15 +36,31 @@ enemyDamage = function()
 		invulnerable = true;
 		invulnerableTimer = invulnerableTimerMax;
 		
+		//flash white when hit
+		damageFlashTimer = damageFlashTimerMax;
+		
 		damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
 		trigger_hitstop(6);
 		camera_shake(16, 20, 1);
+	}
+	
+	//flash white when hit
+	if (damageFlashTimer > 0) {
+		damageFlashTimer--;
 	}
 }
 
 knockbackMovement = function()
 {
-	//Applies velocity to x and y with collision checks
+	
+	if knockback_time > 0
+	{
+		knockback_time--
+		path_end()
+	}
+	
+	
+	//-----Applies velocity to x and y with collision checks-----
 	
 	//X collisions
 	if (!place_meeting(x + x_vel, y, pWall)) {
@@ -79,12 +100,6 @@ knockbackMovement = function()
 	if abs(y_vel) < enemyKBDeceleration
 	{
 		y_vel = 0
-	}
-	
-	if knockback_time > 0
-	{
-		knockback_time--
-		path_end()
 	}
 }
 

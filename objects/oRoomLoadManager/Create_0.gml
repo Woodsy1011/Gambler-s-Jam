@@ -84,3 +84,8 @@ for (var i = 0; i < room_count_x; i++) {
 
 loaded = false;
 room_goto(Level);
+
+array_filter_value = -1;
+function remove_value(_array, _index) {
+	return _array != array_filter_value;
+}

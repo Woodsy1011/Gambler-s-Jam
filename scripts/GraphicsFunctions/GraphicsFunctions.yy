@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"checkForPlayer",
+  "%Name":"GraphicsFunctions",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"checkForPlayer",
+  "name":"GraphicsFunctions",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",

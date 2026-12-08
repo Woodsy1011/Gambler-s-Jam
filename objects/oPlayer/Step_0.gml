@@ -10,7 +10,7 @@ if global.pause == false && global.hitstop == false
 			var _hinput = keyboard_check(ord("D")) - keyboard_check(ord("A"));
 			var _vinput = keyboard_check(ord("S")) - keyboard_check(ord("W"));
 			
-			var _attack_input = bool(mouse_check_button(mb_left) + keyboard_check_pressed(vk_space));
+			var _attack_input = bool(mouse_check_button_pressed(mb_left) + keyboard_check_pressed(vk_space));
 			#endregion
 			
 			
@@ -114,17 +114,20 @@ if global.pause == false && global.hitstop == false
 			
 			//-----Health-----
 			#region
-			//When touching an enemy reduce health and make player invulnerable
+			//When touching an enemy reduce health and make player temporarily invulnerable
 			if (place_meeting(x,y,pEnemy) && !invulnerable) 
 			{
 				playerHealth -= 1;
 				invulnerable = true;
 				invulnerableTimer = invulnerableTimerMax;
+				//flash white
+				damageFlashTimer = damageFlashTimerMax;
 				
 				camera_shake(8, 20, 0.4);
 			}
 			
 			//Timer reducing invulnerability
+			#region
 			if (invulnerableTimer > 0)
 			{
 				invulnerableTimer -= 1;
@@ -132,7 +135,14 @@ if global.pause == false && global.hitstop == false
 			
 			//When timer is zero make player vulnerable again
 			invulnerable = invulnerableTimer > 0;
+			#endregion
 			
+			//flash white when hit
+			if (damageFlashTimer > 0) {
+				damageFlashTimer--;
+			}
+			
+			//Destroy when no health
 			if (playerHealth <= 0)
 			{
 				instance_destroy();
@@ -145,7 +155,7 @@ if global.pause == false && global.hitstop == false
 			//-----Sprite Controls-----
 			#region
 			//turn transparent when invulnerable
-			image_alpha = invulnerable ? 0.7 : 1;
+			//image_alpha = invulnerable ? 0.7 : 1;
 			
 			#endregion
 			
