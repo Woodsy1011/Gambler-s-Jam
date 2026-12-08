@@ -1,5 +1,9 @@
 enemyHealthMax = 1
 enemyHealth = enemyHealthMax
+x_vel = 0
+y_vel = 0
+knockback_drag = 0.9
+knockback_time = 0
 
 //Variables for path finding
 enemyPathVariables = function()
@@ -22,22 +26,41 @@ enemyPathVariables = function()
 
 enemyDamage = function()
 {
-	if (place_meeting(x,y,oPlayerBullet))
-	{
-
-	}
-	
 	if (place_meeting(x, y, oSwordSlash) && !invulnerable) {
 		
 		invulnerable = true;
 		invulnerableTimer = invulnerableTimerMax;
 		
-		var _dist = 32;
-		var _dir = point_direction(oSwordSlash.x, oSwordSlash.y, x, y);
-		x_vel = lengthdir_x(_dist, _dir);
-		y_vel = lengthdir_y(_dist, _dir);
+		damage_enemy(oPlayer, 1, 10, knockbackForce)
 		
 		trigger_hitstop(4);
 		camera_shake(6, 20, 0.4);
+	}
+}
+
+knockbackMovement = function()
+{
+	//Applies velocity to x and y
+	x += x_vel
+	y += y_vel
+	
+	//Applies drag to velocity
+	x_vel *= knockback_drag
+	y_vel *= knockback_drag
+	
+	//Checks if stopped
+	if abs(x_vel) < 0.1
+	{
+		x_vel = 0
+	}
+	if abs(y_vel) < 0.1
+	{
+		y_vel = 0
+	}
+	
+	if knockback_time > 0
+	{
+		knockback_time--
+		path_end()
 	}
 }

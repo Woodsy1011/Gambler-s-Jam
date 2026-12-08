@@ -2,7 +2,7 @@ event_inherited()
 enemyPathVariables()
 enemySpeed = 3
 
-enemyHealth = 1
+enemyHealth = 3
 
 startTimer = false
 

@@ -2,6 +2,7 @@ if global.pause = false
 {
 checkForPlayer()
 enemyDamage()
+knockbackMovement()
 
 //-----deceleration from knockback-----
 #region
