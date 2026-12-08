@@ -2,19 +2,43 @@ if global.pause = false
 {
 checkForPlayer()
 enemyDamage()
-knockbackMovement()
 enemyAttack()
+knockbackMovement()
 
 //-----Attack-----
 #region
-if attackActive = true and attackStart = false
+var hit = collision_line(x,y,oPlayer.x,oPlayer.y, pWall,false,false)
+
+if hit = noone
 {
-	attackStart = true
+	if attackActive = true and attackStart = false
+	{
+		targetX = oPlayer.x
+		targetY = oPlayer.y
+		var dir = point_direction(x, y, targetX, targetY);
+		attackStart = true
+		sprint_x_vel = lengthdir_x(sprintSpeed, dir);
+		sprint_y_vel = lengthdir_y(sprintSpeed, dir);
+		stuckRunning = true
+	}
+}
+
+if x_vel != 0 || y_vel != 0
+{
+	sprint_x_vel = 0
+	sprint_y_vel = 0
+}
+
+
+if stuckRunning = true
+{
 	path_end()
-	//Set knockback distance
-	var _dir = point_direction(x, y, oPlayer.x, oPlayer.y)
-	x_vel += lengthdir_x(5, _dir)
-	y_vel += lengthdir_y(5, _dir)
+	sprintToPlayer()
+	if knockback_time > 0
+	{
+		stuckRunning = false
+		alarm_set(2,30)
+	}
 }
 #endregion
 

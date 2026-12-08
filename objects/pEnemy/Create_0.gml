@@ -60,7 +60,7 @@ knockbackMovement = function()
 	}
 	
 	
-	//Applies velocity to x and y with collision checks
+	//-----Applies velocity to x and y with collision checks-----
 	
 	//X collisions
 	if (!place_meeting(x + x_vel, y, pWall)) {

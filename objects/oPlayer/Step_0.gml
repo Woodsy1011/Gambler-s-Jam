@@ -10,7 +10,7 @@ if global.pause == false && global.hitstop == false
 			var _hinput = keyboard_check(ord("D")) - keyboard_check(ord("A"));
 			var _vinput = keyboard_check(ord("S")) - keyboard_check(ord("W"));
 			
-			var _attack_input = bool(mouse_check_button(mb_left) + keyboard_check_pressed(vk_space));
+			var _attack_input = bool(mouse_check_button_pressed(mb_left) + keyboard_check_pressed(vk_space));
 			#endregion
 			
 			
