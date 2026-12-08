@@ -23,6 +23,7 @@ if (instance_exists(oPlayer)) {
 	draw_sprite(sHeart, 0, _heart_x, _heart_y);
 	
 	//debug FPS draw
+	draw_set_font(fSmall)
 	draw_text(80, 20, debug_fps);
 	
 	//for vignette

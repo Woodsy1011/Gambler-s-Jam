@@ -3,8 +3,7 @@ function damage_enemy(_sid, _damage, _time, _knockForce){
 	//@arg sid  real  source_id
 	//@arg damage  real  how much damage to deal
 	//@arg time  real  how long to knockback the target
-	//@arg path  bool  does it follow a path
-	//@arg knockDis  real  knockback distance
+	//@arg knockForce  real  knockback distance
 	
 	enemyHealth -= _damage
 	if enemyHealth <= 0

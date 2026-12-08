@@ -1,5 +1,6 @@
 event_inherited()
 enemyPathVariables()
+attack_dis = 0
 enemySpeed = 3
 
 enemyHealth = 3

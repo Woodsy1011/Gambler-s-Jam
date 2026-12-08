@@ -5,6 +5,9 @@ y_vel = 0
 knockback_drag = 0.9
 knockback_time = 0
 
+attackDistance = 10
+attackActive = false
+
 //Variables for path finding
 enemyPathVariables = function()
 {
@@ -62,5 +65,18 @@ knockbackMovement = function()
 	{
 		knockback_time--
 		path_end()
+	}
+}
+
+enemyAttack = function()
+{
+	var _dis = distance_to_object(oPlayer)
+	if _dis < attackDistance
+	{
+		attackActive = true
+	}
+	else
+	{
+		attackActive = false
 	}
 }
