@@ -26,6 +26,7 @@ function camera_push(_strength, _direction, _fade) {
 
 function trigger_hitstop(_duration) {
 	//trigger hitstop for however many frames
-	oHitstopManager.hitstop = true;
-	oHitstopManager.hitstop_duration = _duration;
+	global.hitstop = true;
+	oHitstopManager.hitstop_timer = _duration;
+	oHitstopManager.hitstop_timer_max = _duration;
 }

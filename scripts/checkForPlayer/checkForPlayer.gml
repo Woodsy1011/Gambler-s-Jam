@@ -32,7 +32,7 @@ function checkForPlayer(){
 		}
 	}
 	
-	if global.pause = true
+	if global.pause || global.hitstop
 	{
 		path_end()
 	}

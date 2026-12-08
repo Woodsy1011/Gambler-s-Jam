@@ -1,4 +1,4 @@
-if global.pause = false
+if global.pause == false && global.hitstop == false
 {
 if (trigger_attack) {
 	trigger_attack = false;

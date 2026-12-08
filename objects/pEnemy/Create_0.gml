@@ -1,8 +1,7 @@
 enemyHealthMax = 1
-enemyHealth = enemyHealthMax
 x_vel = 0
 y_vel = 0
-knockback_drag = 0.9
+knockback_drag = 01
 knockback_time = 0
 
 attackDistance = 10
@@ -19,12 +18,10 @@ enemyPathVariables = function()
 	attack_dis = 18
 	//Create path resource
 	path = path_add()
-	//Move speed
-	enemySpeed = 1
 	//Set delay for calculating path
-	calc_path_delay = 10
+	calc_path_delay = 5
 	//Set a timer for when we calc a path
-	calc_path_timer = irandom(60)
+	calc_path_timer = irandom(5)
 }
 
 enemyDamage = function()
@@ -34,29 +31,52 @@ enemyDamage = function()
 		invulnerable = true;
 		invulnerableTimer = invulnerableTimerMax;
 		
-		damage_enemy(oPlayer, 1, 10, knockbackForce)
-		
-		trigger_hitstop(4);
-		camera_shake(6, 20, 0.4);
+		damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
+		trigger_hitstop(6);
+		camera_shake(16, 20, 1);
 	}
 }
 
 knockbackMovement = function()
 {
-	//Applies velocity to x and y
-	x += x_vel
-	y += y_vel
+	//Applies velocity to x and y with collision checks
 	
-	//Applies drag to velocity
-	x_vel *= knockback_drag
-	y_vel *= knockback_drag
+	//X collisions
+	if (!place_meeting(x + x_vel, y, pWall)) {
+		x += x_vel;
+	} else {
+		while (!place_meeting(x + sign(x_vel), y, pWall)) {
+			x += sign(x_vel)
+		}
+		x_vel = 0;
+	}
+	
+	
+	//Y collisions
+	if (!place_meeting(x, y + y_vel, pWall)) {
+		y += y_vel;
+	}
+	else
+	{
+		while(!place_meeting(x, y + sign(y_vel), pWall)) {
+			y += sign(y_vel);
+	
+		}
+		y_vel = 0;
+	}
+	
+	
+	//Applies decleration to velocity
+	x_vel -= enemyKBDeceleration * sign(x_vel);
+	y_vel -= enemyKBDeceleration * sign(y_vel);
+	
 	
 	//Checks if stopped
-	if abs(x_vel) < 0.1
+	if abs(x_vel) < enemyKBDeceleration
 	{
 		x_vel = 0
 	}
-	if abs(y_vel) < 0.1
+	if abs(y_vel) < enemyKBDeceleration
 	{
 		y_vel = 0
 	}

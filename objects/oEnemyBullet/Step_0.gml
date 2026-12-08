@@ -1,4 +1,4 @@
-if global.pause = false
+if global.pause == false && global.hitstop == false
 {
 if place_meeting(x,y,oWall)
 {

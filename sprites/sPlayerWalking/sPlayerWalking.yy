@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"sPlayerWalking",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":35,
   "bbox_left":0,
   "bbox_right":18,
-  "bbox_top":2,
+  "bbox_top":7,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

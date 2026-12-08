@@ -17,7 +17,7 @@ _cam_y = lerp(_cam_y, _target_y, CAM_SMOOTH);
 
 
 //camera shake
-if (do_shake) {
+if (do_shake && !global.hitstop) {
 	shake_strength -= (shake_strength > 0) ? shake_fade : 0;
 	shake_duration--;
 	
@@ -31,7 +31,7 @@ if (do_shake) {
 }
 
 //camera push
-if (do_push) {
+if (do_push && !global.hitstop) {
 	push_strength_x -= push_fade_x;
 	push_strength_y -= push_fade_y;
 	

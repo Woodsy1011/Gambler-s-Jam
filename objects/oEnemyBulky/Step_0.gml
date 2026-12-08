@@ -1,60 +1,27 @@
-if global.pause = false
+if global.pause == false && global.hitstop == false
 {
-checkForPlayer()
-enemyDamage()
-knockbackMovement()
-enemyAttack()
-
-//-----Attack-----
-#region
-if attackActive = true and attackStart = false
-{
-	attackStart = true
-	var hammer = instance_create_depth(x,y,0,oEnemyBulkyHammer)
-	hammer.creator = id
-	alarm_set(2,40)
-}
-#endregion
-
-//-----deceleration from knockback-----
-#region
-//decelerate on X
-x_vel -= deceleration * sign(x_vel);
-
-if (abs(x_vel) < deceleration) {
-	x_vel = 0;
-}
-
-
-//decelerate on Y
-y_vel -= deceleration * sign(y_vel);
-
-if (abs(y_vel) < deceleration) {
-	y_vel = 0;
-}
-#endregion
-
-
-//-----Collision / Movement (only from knockback)-----
-#region
-//X collision
-if (!place_meeting(x + x_vel, y, pWall)) {
-	x += x_vel;
-} else {
-	while (!place_meeting(x + sign(x_vel), y, pWall)) {
-		x += sign(x_vel)
+	checkForPlayer()
+	enemyDamage()
+	knockbackMovement()
+	enemyAttack()
+	
+	//-----Attack-----
+	#region
+	if attackActive = true and attackStart = false
+	{
+		attackStart = true
+		var hammer = instance_create_depth(x,y,0,oEnemyBulkyHammer)
+		hammer.creator = id
+		alarm_set(2,40)
 	}
-	x_vel = 0;
-}
-
-//Y collision
-if (!place_meeting(x, y + y_vel, pWall)) {
-	y += y_vel;
-}
-else
-{
-	while(!place_meeting(x, y + sign(y_vel), pWall)) {
-		y += sign(y_vel);
+	#endregion
+	
+	
+	//-----Invulnerability-----
+	#region
+	if (invulnerableTimer > 0)
+	{
+		invulnerableTimer -= 1;
 	}
 	y_vel = 0;
 }

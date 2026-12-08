@@ -76,7 +76,6 @@
     {"id":{"name":"CameraFunctions","path":"scripts/CameraFunctions/CameraFunctions.yy",},},
     {"id":{"name":"checkForPlayer","path":"scripts/checkForPlayer/checkForPlayer.yy",},},
     {"id":{"name":"entityProcesses","path":"scripts/entityProcesses/entityProcesses.yy",},},
-    {"id":{"name":"sArrow","path":"sprites/sArrow/sArrow.yy",},},
     {"id":{"name":"sBackground","path":"sprites/sBackground/sBackground.yy",},},
     {"id":{"name":"sButton","path":"sprites/sButton/sButton.yy",},},
     {"id":{"name":"sEditorBackground","path":"sprites/sEditorBackground/sEditorBackground.yy",},},
