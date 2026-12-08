@@ -11,11 +11,31 @@ y_margin = 2;
 x_buffer = 4;	//space between mini rooms
 y_buffer = 4;
 
-rooms = [];
+rooms_c2h = [];	//combat, 2 doors horizontal
+rooms_c2v = [];	//combat, 2 doors vertical
+rooms_c2a = []; //combat, 2 doors anywhere
+rooms_c3a = []; //combat, 3 doors anywhere
+rooms_s = [];	//spawn, 1 door at top
 
-var lay_id = layer_get_id("Tileset");
-var map_id = layer_tilemap_get_id(lay_id);
-var _blank = tilemap_get(map_id, 0, 0);
+//main tileset
+var _lay_id = layer_get_id("LevelTileset");
+var _map_id = layer_tilemap_get_id(_lay_id);
+var _blank = tilemap_get(_map_id, 0, 0);
+
+//room type tags
+_lay_id = layer_get_id("RoomTags");
+var _tag_map_id = layer_tilemap_get_id(_lay_id);
+
+//room type tag presets
+_lay_id = layer_get_id("Tags_DoNotEdit");
+var _dne_map_id = layer_tilemap_get_id(_lay_id);
+var _tag_types = {
+	tile_c2h : tilemap_get(_dne_map_id, 1, 0),
+	tile_c2v : tilemap_get(_dne_map_id, 2, 0),
+	tile_c2a : tilemap_get(_dne_map_id, 3, 0),
+	tile_c3a : tilemap_get(_dne_map_id, 4, 0),
+	tile_s : tilemap_get(_dne_map_id, 0, 1),
+}
 
 var _start_x, _start_y;	//first coords of each mini room
 var _room_data;
@@ -28,17 +48,36 @@ for (var i = 0; i < room_count_x; i++) {
 		_start_y = y_margin + (r_height + y_buffer) * j;
 		
 		//only save if there is actually a room there
-		if (tilemap_get(map_id, _start_x, _start_y) != _blank) {
+		if (tilemap_get(_map_id, _start_x, _start_y) != _blank) {
 			
 			//iterate through each tile in the mini room
 			_room_data = [];
 			for (var k = 0; k < r_width; k++) {
 				for (var l = 0; l < r_height; l++) {
-					_room_data[k][l] = tilemap_get(map_id, _start_x + k, _start_y + l);
+					_room_data[k][l] = tilemap_get(_map_id, _start_x + k, _start_y + l);
 				}
 			}
 			
-			array_push(rooms, _room_data);
+			//store room data in associated room array
+			//probably not optimal way to do this but it works
+			switch tilemap_get(_tag_map_id, _start_x - 1, _start_y - 1)
+			{
+				case _tag_types.tile_c2h:
+					array_push(rooms_c2h, _room_data);
+				break;
+				case _tag_types.tile_c2v:
+					array_push(rooms_c2v, _room_data);
+				break;
+				case _tag_types.tile_c2a:
+					array_push(rooms_c2a, _room_data);
+				break;
+				case _tag_types.tile_c3a:
+					array_push(rooms_c3a, _room_data);
+				break;
+				case _tag_types.tile_s:
+					array_push(rooms_s, _room_data);
+				break;
+			}
 		}
 	}
 }

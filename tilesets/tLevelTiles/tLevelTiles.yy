@@ -1,6 +1,6 @@
 {
   "$GMTileSet":"v1",
-  "%Name":"tTileset",
+  "%Name":"tLevelTiles",
   "autoTileSets":[],
   "macroPageTiles":{
     "SerialiseHeight":21,
@@ -16,7 +16,7 @@
     ],
     "TileDataFormat":1,
   },
-  "name":"tTileset",
+  "name":"tLevelTiles",
   "out_columns":8,
   "out_tilehborder":2,
   "out_tilevborder":2,
@@ -27,8 +27,8 @@
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
   "spriteId":{
-    "name":"sTileset",
-    "path":"sprites/sTileset/sTileset.yy",
+    "name":"sLevelTiles",
+    "path":"sprites/sLevelTiles/sLevelTiles.yy",
   },
   "spriteNoExport":false,
   "textureGroupId":{
