@@ -49,7 +49,7 @@ if instance_exists(oPlayer) {
 #endregion
 
 
-}
+
 else
 {
 	path_end()
