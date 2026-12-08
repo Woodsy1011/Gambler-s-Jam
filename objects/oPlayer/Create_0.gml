@@ -4,7 +4,6 @@ y_vel = 0;
 playerScore = 0
 
 move_speed = 6.5;
-diag = 1;
 move_acceleration = 0.6;
 move_deceleration = 1.0;
 
@@ -18,6 +17,9 @@ invulnerable = false
 invulnerableTimer = 0
 invulnerableTimerMax = 40
 
+damageFlashTimer = 0;
+damageFlashTimerMax = 12;
+
 sword = instance_create_layer(x, y, "Player", oSword);
 
 enum states {
@@ -26,3 +28,6 @@ enum states {
 }
 
 player_state = states.normal;
+
+//shader definition
+_uniColour = shader_get_uniform(shdColourReplace, "u_replaceColour");

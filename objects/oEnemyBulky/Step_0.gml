@@ -23,34 +23,19 @@ if global.pause == false && global.hitstop == false
 	{
 		invulnerableTimer -= 1;
 	}
-	y_vel = 0;
-}
-#endregion
+	
+	//When timer is zero make player vulnerable again
+	invulnerable = invulnerableTimer > 0;
+	#endregion
+	
+	
+	//-----Face-----
+	#region
+	if instance_exists(oPlayer) {
+		image_xscale = sign(oPlayer.x - x);
+	}
+	#endregion
 
-
-
-//-----Invulnerability-----
-#region
-if (invulnerableTimer > 0)
-{
-	invulnerableTimer -= 1;
-}
-
-//When timer is zero make player vulnerable again
-invulnerable = invulnerableTimer > 0;
-#endregion
-
-
-//-----Face-----
-#region
-if instance_exists(oPlayer) {
-	image_xscale = sign(oPlayer.x - x);
-}
-#endregion
-
-
-}
-else
-{
+} else {
 	path_end()
 }
