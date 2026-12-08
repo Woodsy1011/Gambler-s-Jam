@@ -22,7 +22,7 @@ enemyPathVariables = function()
 	//Move speed
 	enemySpeed = 1
 	//Set delay for calculating path
-	calc_path_delay = 30
+	calc_path_delay = 10
 	//Set a timer for when we calc a path
 	calc_path_timer = irandom(60)
 }

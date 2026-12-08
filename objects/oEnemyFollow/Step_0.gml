@@ -81,3 +81,7 @@ if instance_exists(oPlayer) {
 
 
 }
+else
+{
+	path_end()
+}
