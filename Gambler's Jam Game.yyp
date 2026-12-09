@@ -107,6 +107,7 @@
     {"id":{"name":"PlayerDamage","path":"sounds/PlayerDamage/PlayerDamage.yy",},},
     {"id":{"name":"PlayerDie","path":"sounds/PlayerDie/PlayerDie.yy",},},
     {"id":{"name":"SwordSound","path":"sounds/SwordSound/SwordSound.yy",},},
+    {"id":{"name":"WallBlock","path":"sounds/WallBlock/WallBlock.yy",},},
     {"id":{"name":"sBackground","path":"sprites/sBackground/sBackground.yy",},},
     {"id":{"name":"sBulkyIdle","path":"sprites/sBulkyIdle/sBulkyIdle.yy",},},
     {"id":{"name":"sBulkyRun","path":"sprites/sBulkyRun/sBulkyRun.yy",},},
