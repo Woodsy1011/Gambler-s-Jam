@@ -61,31 +61,24 @@ if global.pause == false && global.hitstop == false
 	}
 	#endregion
 
+	//-----Destroy-----
+	#region
+	if place_meeting(x,y,oPlayer) and startTimer = false
+	{
+		startTimer = true
+		alarm_set(0,3)
+	}
+	#endregion
 
-<<<<<<< HEAD
-//-----Destroy-----
-#region
-if place_meeting(x,y,oPlayer) and startTimer = false
-{
-	startTimer = true
-	alarm_set(0,3)
+
+	//-----Face-----
+	#region
+	if instance_exists(oPlayer) {
+		image_xscale = sign(oPlayer.x - x);
+	}
+	#endregion
 }
-#endregion
-
-
-//-----Face-----
-#region
-if instance_exists(oPlayer) {
-	image_xscale = sign(oPlayer.x - x);
-}
-#endregion
-
-
-
 else
 {
-=======
-} else {
->>>>>>> 6f9226c63ba60b06ee2eaf42ab5ae03c7f2c477e
 	path_end()
 }
