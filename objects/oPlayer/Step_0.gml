@@ -4,7 +4,7 @@ if global.pause == false && global.hitstop == false
 	{
 		//---------- NORMAL PLAYER STATE ----------//
 		case states.normal:
-				
+			
 			//-----User Inputs-----
 			#region
 			var _hinput = keyboard_check(ord("D")) - keyboard_check(ord("A"));
@@ -17,7 +17,7 @@ if global.pause == false && global.hitstop == false
 			//-----Diagonal Speed Limit-----
 			#region
 			var magnitude = sqrt(sqr(_hinput) + sqr(_vinput)); //get the length of input vector
-			if (magnitude > 0) {	 //only normalise if a key is being pressed
+			if (magnitude > 1) {	 //only normalise if a key is being pressed
 				_hinput /= magnitude; //normalize inputs
 				_vinput /= magnitude;
 			}
@@ -176,7 +176,7 @@ if global.pause == false && global.hitstop == false
 			{
 				image_xscale = -1
 			}
-			
+			image_speed = 1
 			#endregion
 			
 			
@@ -190,4 +190,8 @@ if global.pause == false && global.hitstop == false
 			//nothing cos no shop
 		break;
 	}
+}
+else
+{
+	image_speed = 0
 }

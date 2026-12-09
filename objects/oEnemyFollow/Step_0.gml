@@ -1,5 +1,6 @@
 if global.pause == false && global.hitstop == false
 {
+	image_speed = 1
 	checkForPlayer()
 	enemyDamage()
 	knockbackMovement()
@@ -81,4 +82,5 @@ if global.pause == false && global.hitstop == false
 else
 {
 	path_end()
+	image_speed = 0
 }
