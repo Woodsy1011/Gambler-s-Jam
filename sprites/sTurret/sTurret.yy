@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Sprites/Enemies.yy",
+    "name":"Crossbow",
+    "path":"folders/Sprites/Enemies/Crossbow.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

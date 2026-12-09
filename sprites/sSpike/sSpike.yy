@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Sprites/Enemies.yy",
+    "name":"Spikes",
+    "path":"folders/Sprites/Enemies/Spikes.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

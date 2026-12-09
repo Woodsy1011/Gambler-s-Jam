@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Sprites/Enemies.yy",
+    "name":"Bulky",
+    "path":"folders/Sprites/Enemies/Bulky.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

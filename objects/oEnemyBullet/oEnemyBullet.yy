@@ -9,8 +9,8 @@
   "name":"oEnemyBullet",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Objects/Enemies.yy",
+    "name":"Crossbow",
+    "path":"folders/Objects/Enemies/Crossbow.yy",
   },
   "parentObjectId":{
     "name":"pEnemy",

@@ -70,11 +70,11 @@ if global.pause == false && global.hitstop == false
 
 				fireBall_2 = instance_create_layer(x,y,"Enemies", oEnemyFireBall)
 				fireBall_2.creator = id
-				fireBall_2.position_offset = 360
+				fireBall_2.position_offset = 20
 
 				fireBall_3 = instance_create_layer(x,y,"Enemies", oEnemyFireBall)
 				fireBall_3.creator = id
-				fireBall_3.position_offset = 720
+				fireBall_3.position_offset = 40
 			}
 		}
 	}

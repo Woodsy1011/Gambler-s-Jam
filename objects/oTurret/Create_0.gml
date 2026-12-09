@@ -7,3 +7,5 @@ bulletSpeed = 6
 invulnerable = false
 invulnerableTimer = 0
 invulnerableTimerMax = 10
+
+animationStop = false

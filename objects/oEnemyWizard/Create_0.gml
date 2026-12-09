@@ -14,12 +14,12 @@ fireBall_1.position_offset = 0
 //Fire ball 2
 fireBall_2 = instance_create_layer(x,y,"Enemies", oEnemyFireBall)
 fireBall_2.creator = id
-fireBall_2.position_offset = 360
+fireBall_2.position_offset = 20
 
 //Fire ball 3
 fireBall_3 = instance_create_layer(x,y,"Enemies", oEnemyFireBall)
 fireBall_3.creator = id
-fireBall_3.position_offset = 720
+fireBall_3.position_offset = 40
 
 startTimer = false
 

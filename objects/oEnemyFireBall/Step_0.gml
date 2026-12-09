@@ -35,8 +35,8 @@ else
 {
 	if instance_exists(creator)
 	{
-		x = creator.x + (12 * cos((creator.fireBallTimer + position_offset)*angleSpeed))
-		y = creator.y + (12 * sin((creator.fireBallTimer + position_offset)*angleSpeed))
+		x = creator.x + (16 * cos((creator.fireBallTimer + position_offset)*angleSpeed))
+		y = creator.y + (16 * sin((creator.fireBallTimer + position_offset)*angleSpeed))
 	}
 	else
 	{
@@ -45,5 +45,4 @@ else
 }
 }
 
-draw_light_radial(c_orange, x - 2, y - 2, 5);
-draw_light_radial(#64350B, x - 2, y - 2, 15);
+draw_light_radial(c_orange, x - 3, y - 3, 5);

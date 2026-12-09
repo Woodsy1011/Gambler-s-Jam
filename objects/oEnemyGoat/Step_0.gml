@@ -60,7 +60,8 @@ invulnerable = invulnerableTimer > 0;
 
 //-----Face-----
 #region
-if instance_exists(oPlayer) {
+if instance_exists(oPlayer) and stuckRunning = false
+{
 	image_xscale = sign(oPlayer.x - x);
 }
 #endregion

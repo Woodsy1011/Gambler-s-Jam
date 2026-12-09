@@ -45,8 +45,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sEnemyBulky",
-    "path":"sprites/sEnemyBulky/sEnemyBulky.yy",
+    "name":"sBulkyIdle",
+    "path":"sprites/sBulkyIdle/sBulkyIdle.yy",
   },
   "spriteMaskId":null,
   "visible":true,
