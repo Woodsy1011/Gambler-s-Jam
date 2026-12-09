@@ -1,11 +1,10 @@
-//!!! change these when you add a new room!
-room_count_x = 4;	//how many rooms you want to save along the y
-room_count_y = 2;	//how many rooms you want to save along the y
-
-//do NOT edit these
+//!!!!!!!!!!!!!!! DO NOT EDIT ANYTHING UNLESS YOU KNOW WHAT YOU ARE DOING !!!!!!!!!!!!!!!!!
 tile_size = 32;
 r_width = 30;	//size of a mini room
 r_height = 17;
+
+room_count_x = ceil(room_width / r_width / tile_size);	//how many rooms you want to save along the y
+room_count_y = ceil(room_height / r_width / tile_size);	//how many rooms you want to save along the y
 
 x_margin = 2;	//space from top left of main room to first mini room
 y_margin = 2;
@@ -17,6 +16,8 @@ rooms_c2v = [];	//combat, 2 doors vertical
 rooms_c2a = []; //combat, 2 doors anywhere
 rooms_c3a = []; //combat, 3 doors anywhere
 rooms_s = [];	//spawn, 1 door at top
+rooms_g = [];	//spawn, 4 doors
+rooms_e = [];	//spawn, 1 door at bottom
 
 //main tileset
 var _lay_id = layer_get_id("LevelTileset");
@@ -28,7 +29,7 @@ _lay_id = layer_get_id("RoomTags");
 var _tag_map_id = layer_tilemap_get_id(_lay_id);
 
 //room type tag presets
-_lay_id = layer_get_id("Tags_DoNotEdit");
+_lay_id = layer_get_id("Tags_DoNotTouch");
 var _dne_map_id = layer_tilemap_get_id(_lay_id);
 var _tag_types = {
 	tile_c2h : tilemap_get(_dne_map_id, 1, 0),
@@ -36,6 +37,8 @@ var _tag_types = {
 	tile_c2a : tilemap_get(_dne_map_id, 3, 0),
 	tile_c3a : tilemap_get(_dne_map_id, 4, 0),
 	tile_s : tilemap_get(_dne_map_id, 0, 1),
+	tile_g : tilemap_get(_dne_map_id, 1, 1),
+	tile_e : tilemap_get(_dne_map_id, 2, 1),
 }
 
 var _start_x, _start_y;	//first coords of each mini room
@@ -77,6 +80,12 @@ for (var i = 0; i < room_count_x; i++) {
 				break;
 				case _tag_types.tile_s:
 					array_push(rooms_s, _room_data);
+				break;
+				case _tag_types.tile_g:
+					array_push(rooms_g, _room_data);
+				break;
+				case _tag_types.tile_e:
+					array_push(rooms_e, _room_data);
 				break;
 			}
 		}

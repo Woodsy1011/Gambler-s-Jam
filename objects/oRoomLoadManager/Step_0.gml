@@ -13,26 +13,27 @@ if (!loaded) {
 	//-----Level layout generation-----
 	
 	//spawn room
-	room_grid[# 4, 4] = "spawn";
+	room_grid[# 4, 5] = "spawn";
+	room_grid[# 4, 4] = "gamble";	//everything goes out from here
 	var _dir_options = [0, 90, 180]; //right, up or left
+	var _exit_room_i = 0;	//create exit room on first trail - can be pushed back if not enough space
 	
 	for (var i = 0; i < 3; i++) {
 		
-		//first room from spawn room
+		//set up first room and this trail's direction
 		var _x = 4;
 		var _y = 4;
 		var _trail_length = 3;
+		
+		//pick a direction and make it inacessible for other trails
 		var _random = irandom_range(0, array_length(_dir_options) - 1);
 		var _dir = _dir_options[_random];
 		array_delete(_dir_options, _random, 1);
 		var _prev_dir = _dir;
 		
 		//array holds a value in a random place to offset the next room
-		var _change_dir = array_create(_trail_length);
+		var _change_dir = array_create(_trail_length - 1);
 		_change_dir[0] = 1;
-		if (irandom_range(1, 5) <= 2) {	//40% chance to add another direction change
-			//_change_dir[1] = 1;
-		}
 		_change_dir = array_shuffle(_change_dir);
 		
 		_x += lengthdir_x(1, _dir);
@@ -47,12 +48,25 @@ if (!loaded) {
 				_prev_dir = _dir;
 				_dir += 90 * choose(1, -1);
 			}
+			
 			_x += lengthdir_x(1, _dir);
 			_y += lengthdir_y(1, _dir);
 			
+			//push back exit room spawning till i find a trail that doesn't have a room above it
+			if (i == _exit_room_i && j == _trail_length - 2 && room_grid[# _x, _y - 1] != -1) {
+				_exit_room_i++;
+				show_debug_message(_dir)
+				show_debug_message(string("attempted at location {0}, {1}", _x, _y));
+			}
+			
 			//set room type if room is not already set
 			if (room_grid[# _x, _y] == -1 && point_in_rectangle(_x, _y, 0, 0, room_grid_w - 1, room_grid_h - 1)) {
-				room_grid[# _x, _y] = "combat";
+				//final room of first trail
+				if (i == _exit_room_i && j == _trail_length - 2){
+					room_grid[# _x, _y] = "exit";
+				} else {
+					room_grid[# _x, _y] = "combat";
+				}
 			}
 			
 			_dir = _prev_dir;
@@ -68,7 +82,13 @@ if (!loaded) {
 		for (var j = 0; j < room_grid_h; j++) {
 			switch room_grid[# i, j] { 
 				case "spawn":
-					room_grid[# i, j] = rooms_c3a[0];
+					room_grid[# i, j] = rooms_s[0];
+				break;
+				case "gamble":
+					room_grid[# i, j] = rooms_g[0];
+				break;
+				case "exit":
+					room_grid[# i, j] = rooms_e[0];
 				break;
 				case "combat":
 					room_grid[# i, j] = rooms_c2h[0];
@@ -103,8 +123,8 @@ if (!loaded) {
 				}
 				
 				if (room_grid[# i, j] == rooms_c3a[0]) {
-					instance_create_layer(_start_x * tile_size + 200, _start_y * tile_size + 200, "Player", oPlayer);
-					instance_create_layer(0, 0, "Managers", oLevelManager);
+				//	instance_create_layer(_start_x * tile_size + 200, _start_y * tile_size + 200, "Player", oPlayer);
+				//	instance_create_layer(0, 0, "Managers", oLevelManager);
 				}
 			}
 		}

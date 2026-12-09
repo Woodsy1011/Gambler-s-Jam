@@ -1,7 +1,7 @@
 event_inherited()
 enemyPathVariables()
 attack_dis = 18
-attackDistance = 150
+attackDistance = 250
 
 startTimer = false
 
@@ -17,7 +17,7 @@ sprint_y_vel = 0;
 
 attackStart = false
 
-sprintSpeed = 6
+sprintSpeed = 8
 targetX = 0
 targetY = 0
 stuckRunning = false
