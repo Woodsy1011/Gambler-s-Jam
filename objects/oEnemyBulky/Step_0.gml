@@ -11,6 +11,9 @@ if global.pause == false && global.hitstop == false
 	{
 		attackStart = true
 		var hammer = instance_create_depth(x,y,0,oEnemyBulkyHammer)
+		var dir = point_direction(x, y, oPlayer.x, oPlayer.y);
+		hammer.image_angle = dir - 180
+		hammer.deleteAngle = dir + 180
 		hammer.creator = id
 		alarm_set(2,40)
 	}
