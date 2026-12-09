@@ -1,5 +1,6 @@
 if global.pause == false && global.hitstop == false
 {
+	image_speed = 1
 	fireBallTimer++
 	checkForPlayer()
 	enemyDamage()
@@ -97,6 +98,18 @@ if global.pause == false && global.hitstop == false
 	if instance_exists(oPlayer) {
 		image_xscale = sign(oPlayer.x - x);
 	}
+	if alert = false
+	{
+		sprite_index = sWizardIdle
+	}
+	else
+	{
+		sprite_index = sWizardChase
+	}
+	if knockback_time > 0
+	{
+		sprite_index = sWizardIdle
+	}
 	#endregion
 
 
@@ -122,4 +135,5 @@ if global.pause == false && global.hitstop == false
 else
 {
 	path_end()
+	image_speed = 0
 }

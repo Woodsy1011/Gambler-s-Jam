@@ -45,5 +45,5 @@ else
 }
 }
 
-draw_light_radial(c_orange, x - 2, y - 2, 8);
-draw_light_radial(#64350B, x - 2, y - 2, 25);
+draw_light_radial(c_orange, x - 2, y - 2, 5);
+draw_light_radial(#64350B, x - 2, y - 2, 15);

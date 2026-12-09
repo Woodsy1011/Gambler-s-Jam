@@ -149,6 +149,8 @@ if global.pause == false && global.hitstop == false
 			{
 				audio_play_sound(PlayerDie,0,false)
 				instance_destroy();
+				instance_destroy(oPlayerHand);
+				instance_destroy(oSword);
 				instance_create_layer(0, 0, "Managers", oDeathMenu)
 			}
 			

@@ -44,12 +44,15 @@ function checkForPlayer(){
 			calc_path_timer = calc_path_delay_standard
 		
 			//Can we make a path to the player?
-			var _foundPlayer = mp_grid_path(global.mp_grid, path, x, y, oPlayer.x, oPlayer.y, choose(0, 1))
-	
-			//Start path if we can reach player
-			if _foundPlayer
+			if instance_exists(oPlayer)
 			{
-				path_start(path, enemySpeed, path_action_stop, false)	
+				var _foundPlayer = mp_grid_path(global.mp_grid, path, x, y, oPlayer.x, oPlayer.y, choose(0, 1))
+	
+				//Start path if we can reach player
+				if _foundPlayer
+				{
+					path_start(path, enemySpeed, path_action_stop, false)	
+				}
 			}
 		}
 	}

@@ -45,8 +45,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sEnemyWizard",
-    "path":"sprites/sEnemyWizard/sEnemyWizard.yy",
+    "name":"sWizardIdle",
+    "path":"sprites/sWizardIdle/sWizardIdle.yy",
   },
   "spriteMaskId":null,
   "visible":true,
