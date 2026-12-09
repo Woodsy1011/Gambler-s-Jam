@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sPlayerIdle",
-    "path":"sprites/sPlayerIdle/sPlayerIdle.yy",
+    "name":"sPlayerIdleChibiVersion",
+    "path":"sprites/sPlayerIdleChibiVersion/sPlayerIdleChibiVersion.yy",
   },
   "spriteMaskId":null,
   "visible":true,

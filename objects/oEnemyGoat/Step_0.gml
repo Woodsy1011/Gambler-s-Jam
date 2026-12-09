@@ -7,19 +7,22 @@ knockbackMovement()
 
 //-----Attack-----
 #region
-var hit = collision_line(x,y,oPlayer.x,oPlayer.y, pWall,false,false)
-
-if hit = noone
+if instance_exists(oPlayer)
 {
-	if attackActive = true and attackStart = false
+	var hit = collision_line(x,y,oPlayer.x,oPlayer.y, pWall,false,false)
+
+	if hit = noone
 	{
-		targetX = oPlayer.x
-		targetY = oPlayer.y
-		var dir = point_direction(x, y, targetX, targetY);
-		attackStart = true
-		sprint_x_vel = lengthdir_x(sprintSpeed, dir);
-		sprint_y_vel = lengthdir_y(sprintSpeed, dir);
-		stuckRunning = true
+		if attackActive = true and attackStart = false
+		{
+			targetX = oPlayer.x
+			targetY = oPlayer.y
+			var dir = point_direction(x, y, targetX, targetY);
+			attackStart = true
+			sprint_x_vel = lengthdir_x(sprintSpeed, dir);
+			sprint_y_vel = lengthdir_y(sprintSpeed, dir);
+			stuckRunning = true
+		}
 	}
 }
 

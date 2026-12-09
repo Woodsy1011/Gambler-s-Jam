@@ -102,6 +102,7 @@ if global.pause == false && global.hitstop == false
 			if (_attack_input && attackDelay <= 0) {
 				sword.trigger_attack = true;
 				attackDelay = maxattackDelay;
+				audio_play_sound(SwordSound,0,false,1,0,choose(1.2,1.5,1.7,2))
 			
 			}
 			
@@ -118,6 +119,7 @@ if global.pause == false && global.hitstop == false
 			if (place_meeting(x,y,pEnemy) && !invulnerable) 
 			{
 				playerHealth -= 1;
+				audio_play_sound(PlayerDamage,0,false,1.3,0,choose(1,1.3,1.6))
 				invulnerable = true;
 				invulnerableTimer = invulnerableTimerMax;
 				//flash white
@@ -145,6 +147,7 @@ if global.pause == false && global.hitstop == false
 			//Destroy when no health
 			if (playerHealth <= 0)
 			{
+				audio_play_sound(PlayerDie,0,false)
 				instance_destroy();
 				instance_create_layer(0, 0, "Managers", oDeathMenu)
 			}
@@ -156,6 +159,23 @@ if global.pause == false && global.hitstop == false
 			#region
 			//turn transparent when invulnerable
 			//image_alpha = invulnerable ? 0.7 : 1;
+			if x_vel != 0 || y_vel != 0
+			{
+				sprite_index = sPlayerRunChibiVersion
+			}
+			else
+			{
+				sprite_index = sPlayerIdleChibiVersion
+			}
+			
+			if _hinput > 0
+			{
+				image_xscale = 1
+			}
+			if _hinput < 0
+			{
+				image_xscale = -1
+			}
 			
 			#endregion
 			

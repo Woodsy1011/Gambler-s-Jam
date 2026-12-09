@@ -6,3 +6,4 @@ trigger_attack = false;
 attack_timer = 0;
 attack_timer_max = 5;
 slash = -999;
+Hand = instance_create_layer(x, y, "Player", oPlayerHand);

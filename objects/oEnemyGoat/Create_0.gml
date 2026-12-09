@@ -1,7 +1,7 @@
 event_inherited()
 enemyPathVariables()
 attack_dis = 18
-attackDistance = 100
+attackDistance = 150
 
 startTimer = false
 

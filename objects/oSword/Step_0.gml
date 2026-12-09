@@ -15,6 +15,9 @@ if (instance_exists(oPlayer)) {
 	x = oPlayer.x;
 	y = oPlayer.y;
 	
+	Hand.x = x
+	Hand.y = y
+	
 	if (side != target_side) {
 		side += side_swap_speed * sign(target_side);
 		if (abs(side) > abs(target_side)) {
@@ -23,6 +26,7 @@ if (instance_exists(oPlayer)) {
 	}
 	
 	image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
+	Hand.image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
 } else {
 	instance_destroy();
 }

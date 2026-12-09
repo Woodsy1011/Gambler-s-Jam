@@ -8,6 +8,7 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 	enemyHealth -= _damage;
 	if enemyHealth <= 0
 	{
+		audio_play_sound(KillEnemy,0,false)
 		instance_destroy()
 	}
 	else
@@ -15,6 +16,7 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 		if _knockForce != 0
 		{
 			path_end()
+			audio_play_sound(EnemyDamage,0,false,1,0,choose(1.5,1.7,1.9))
 			//Set knockback distance
 			var _dir = point_direction(_sid.x, _sid.y, x, y)
 			x_vel += lengthdir_x(_knockForce, _dir)
