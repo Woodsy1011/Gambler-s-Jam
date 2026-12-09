@@ -13,7 +13,8 @@ destroy = false
 chasePlayer = false
 fire_x_vel = 0 
 fire_y_vel = 0 
-fireSpeed = 5
+fireSpeed = 10
+explosionSize = 0.8;
 
 dir = point_direction(x, y, target_x, target_y);
 fire_x_vel = lengthdir_x(fireSpeed, dir);

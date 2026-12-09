@@ -25,7 +25,7 @@ if global.pause == false && global.hitstop == false
 		if place_meeting(x,y,oPlayer) and startTimer = false
 		{
 			startTimer = true
-			audio_play_sound(Explosion,0,false)
+			//sound is played in explosion object for consistency
 			instance_create_layer(x,y,"Enemies", oExplosion)
 			alarm_set(0,3)
 		}
@@ -35,7 +35,7 @@ if global.pause == false && global.hitstop == false
 		if dis < 20 and startTimer = false
 		{
 			startTimer = true
-			audio_play_sound(Explosion,0,false)
+			//sound is played in explosion object for consistency
 			instance_create_layer(x,y,"Enemies", oExplosion)
 			alarm_set(0,3)
 		}

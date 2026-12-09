@@ -116,7 +116,7 @@ if global.pause == false && global.hitstop == false
 			//-----Health-----
 			#region
 			//When touching an enemy reduce health and make player temporarily invulnerable
-			if (place_meeting(x,y,pEnemy) && !invulnerable) 
+			if (instance_place(x,y,pEnemy) && instance_place(x,y,pEnemy).canDamagePlayer && !invulnerable) 
 			{
 				playerHealth -= 1;
 				audio_play_sound(PlayerDamage,0,false,1.3,0,choose(1,1.3,1.6))

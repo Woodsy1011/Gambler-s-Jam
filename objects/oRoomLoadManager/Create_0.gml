@@ -2,6 +2,7 @@
 room_count_x = 4;	//how many rooms you want to save along the y
 room_count_y = 2;	//how many rooms you want to save along the y
 
+//do NOT edit these
 tile_size = 32;
 r_width = 30;	//size of a mini room
 r_height = 17;

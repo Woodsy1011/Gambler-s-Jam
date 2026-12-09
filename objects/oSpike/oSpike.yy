@@ -6,8 +6,8 @@
   "name":"oSpike",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Objects/Enemies.yy",
+    "name":"Spikes",
+    "path":"folders/Objects/Enemies/Spikes.yy",
   },
   "parentObjectId":{
     "name":"pEnemy",

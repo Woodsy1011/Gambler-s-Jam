@@ -14,38 +14,51 @@ if (!loaded) {
 	
 	//spawn room
 	room_grid[# 4, 4] = "spawn";
+	var _dir_options = [0, 90, 180]; //right, up or left
 	
-	//first room from spawn room
-	var _x = 4;
-	var _y = 4
-	var _dir_options, _backup_dir, _target_x, _target_y;	//not used yet
-	var _dir = choose(0, 90, 180);	//right, up or left
-	_x += lengthdir_x(1, _dir);
-	_y += lengthdir_y(1, _dir);
-	room_grid[# _x, _y] = "combat";
-	
-	//second room from spawn room
-	for (var i = 0; i < 5; i++) {
-		//pick a direction
-		_backup_dir = _dir;
-		array_filter_value = (_dir + 180) mod 360;
-		_dir_options = [0, 90, 180, 270];
-		_dir_options = array_shuffle(array_filter(_dir_options, remove_value));
-		_dir = _dir_options[0];
+	for (var i = 0; i < 3; i++) {
+		
+		//first room from spawn room
+		var _x = 4;
+		var _y = 4;
+		var _trail_length = 3;
+		var _random = irandom_range(0, array_length(_dir_options) - 1);
+		var _dir = _dir_options[_random];
+		array_delete(_dir_options, _random, 1);
+		var _prev_dir = _dir;
+		
+		//array holds a value in a random place to offset the next room
+		var _change_dir = array_create(_trail_length);
+		_change_dir[0] = 1;
+		if (irandom_range(1, 5) <= 2) {	//40% chance to add another direction change
+			//_change_dir[1] = 1;
+		}
+		_change_dir = array_shuffle(_change_dir);
+		
 		_x += lengthdir_x(1, _dir);
 		_y += lengthdir_y(1, _dir);
+		room_grid[# _x, _y] = "combat";
 		
-		//set room type if room is not already set
-		if (room_grid[# _x, _y] == -1 && point_in_rectangle(_x, _y, 0, 0, room_grid_w - 1, room_grid_h - 1)) {
-			room_grid[# _x, _y] = "combat";
-		} else {
-			_dir = _backup_dir
-			_x -= lengthdir_x(1, _dir);
-			_y -= lengthdir_y(1, _dir);
-			i--;
+		
+		//next rooms from spawn room
+		for (var j = 0; j < _trail_length - 1; j++) {
+			//pick a direction
+			if (_change_dir[0] == 1) {
+				_prev_dir = _dir;
+				_dir += 90 * choose(1, -1);
+			}
+			_x += lengthdir_x(1, _dir);
+			_y += lengthdir_y(1, _dir);
+			
+			//set room type if room is not already set
+			if (room_grid[# _x, _y] == -1 && point_in_rectangle(_x, _y, 0, 0, room_grid_w - 1, room_grid_h - 1)) {
+				room_grid[# _x, _y] = "combat";
+			}
+			
+			_dir = _prev_dir;
+			array_delete(_change_dir, 0, 1);
 		}
 	}
-	
 	
 	
 	
@@ -87,6 +100,11 @@ if (!loaded) {
 						_tile_data = room_grid[# i, j];
 						tilemap_set(_map_id, _tile_data[k][l], _start_x + k, _start_y + l)
 					}
+				}
+				
+				if (room_grid[# i, j] == rooms_c3a[0]) {
+					instance_create_layer(_start_x * tile_size + 200, _start_y * tile_size + 200, "Player", oPlayer);
+					instance_create_layer(0, 0, "Managers", oLevelManager);
 				}
 			}
 		}

@@ -33,6 +33,7 @@
     {"$GMObjectProperty":"v2","%Name":"enemyKnockbackForce","filters":[],"listItems":[],"multiselect":false,"name":"enemyKnockbackForce","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.0","varType":0,},
     {"$GMObjectProperty":"v2","%Name":"enemyKBDeceleration","filters":[],"listItems":[],"multiselect":false,"name":"enemyKBDeceleration","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.0","varType":0,},
     {"$GMObjectProperty":"v2","%Name":"enemyKBStunnedTime","filters":[],"listItems":[],"multiselect":false,"name":"enemyKBStunnedTime","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.0","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"canDamagePlayer","filters":[],"listItems":[],"multiselect":false,"name":"canDamagePlayer","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"true","varType":3,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

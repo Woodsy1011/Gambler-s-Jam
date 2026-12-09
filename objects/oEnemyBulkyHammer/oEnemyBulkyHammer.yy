@@ -9,8 +9,8 @@
   "name":"oEnemyBulkyHammer",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Objects/Enemies.yy",
+    "name":"Bulky",
+    "path":"folders/Objects/Enemies/Bulky.yy",
   },
   "parentObjectId":{
     "name":"pEnemy",
