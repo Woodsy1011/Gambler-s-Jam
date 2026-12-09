@@ -22,8 +22,7 @@
     {"name":"inst_4AA30BCD","path":"rooms/Test/Test.yy",},
     {"name":"inst_348A1B86","path":"rooms/Test/Test.yy",},
     {"name":"inst_78ED3FC2","path":"rooms/Test/Test.yy",},
-    {"name":"inst_2AEE6DD2","path":"rooms/Test/Test.yy",},
-    {"name":"inst_461FD9AA","path":"rooms/Test/Test.yy",},
+    {"name":"inst_25DA2120","path":"rooms/Test/Test.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -41,6 +40,7 @@
         {"$GMRInstance":"v4","%Name":"inst_78ED3FC2","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_78ED3FC2","objectId":{"name":"oEnemyWizard","path":"objects/oEnemyWizard/oEnemyWizard.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":880.0,"y":480.0,},
         {"$GMRInstance":"v4","%Name":"inst_2AEE6DD2","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2AEE6DD2","objectId":{"name":"oEnemyBulky","path":"objects/oEnemyBulky/oEnemyBulky.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":896.0,"y":96.0,},
         {"$GMRInstance":"v4","%Name":"inst_461FD9AA","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_461FD9AA","objectId":{"name":"oEnemyGoat","path":"objects/oEnemyGoat/oEnemyGoat.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":64.0,"y":80.0,},
+        {"$GMRInstance":"v4","%Name":"inst_25DA2120","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_25DA2120","objectId":{"name":"oEnemyGoat","path":"objects/oEnemyGoat/oEnemyGoat.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":592.0,"y":384.0,},
       ],"layers":[],"name":"Enemies","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"Assets_1","assets":[],"depth":300,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Assets_1","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Walls","depth":400,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[

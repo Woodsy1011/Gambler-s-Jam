@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.20455782,
+  "duration":0.19328798,
   "exportDir":"",
   "name":"WallBlock",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"WallBlock.wav",
-  "volume":1.0,
+  "volume":0.5,
 }
