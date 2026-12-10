@@ -1,6 +1,6 @@
 if global.pause == false && global.hitstop == false
 {
-if place_meeting(x,y,oWall)
+if check_tile_collision(x, y)
 {
 	instance_destroy();
 }

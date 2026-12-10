@@ -11,7 +11,7 @@ if chasePlayer = true
 {
 	x += fire_x_vel
 	y += fire_y_vel
-	if place_meeting(x,y,pWall)
+	if check_tile_collision(x, y)
 	{
 		instance_create_layer(x,y,"Enemies", oExplosion, {
 			image_xscale : explosionSize,

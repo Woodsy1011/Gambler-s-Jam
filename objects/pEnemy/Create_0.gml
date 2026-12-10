@@ -108,7 +108,7 @@ enemyDamage = function()
 		var _sword = instance_place(x, y, oSwordSlash)
 		if _sword != noone
 		{
-			if (collision_line(x, y, oPlayer.x, oPlayer.y, oWall, false, false) == noone)
+            if (!line_check_tile_collision(x, y, oPlayer.x, oPlayer.y))
 			{
 				invulnerable = true;
 				invulnerableTimer = invulnerableTimerMax;
