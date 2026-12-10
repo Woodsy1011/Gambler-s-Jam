@@ -1,15 +1,11 @@
 if global.pause = false
 {
-if check_tile_collision(x, y)
-{
-	instance_destroy()
-}
 x += x_vel
 y += y_vel
 }
 draw_light_radial(c_blue, x - 3, y - 3, 12);
 
-if sprite_index = sEnemyFireBall
+if (sprite_index = sEnemyFireBall || oPlayer.artefacts.bulletsExplode.enabled)
 {
 	if check_tile_collision(x, y)
 	{

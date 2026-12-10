@@ -29,14 +29,14 @@ damageFlashTimerMax = 12;
 
 artefacts = {
     shootBullets : {					//an individual artefact upgrade
-        enabled : false,				//whether this upgrade is enabled or not
-        tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
+        enabled : true,				//whether this upgrade is enabled or not
+        tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
     bulletsExplode : {
-        enabled : false,
-        tier : 0,
+        enabled : true,
+        tier : 1,
         tierThresholds : [4, 5, 7, 9],
         explosionRadius : [1, 1.2, 1.5, 2],  //radius of explosions
     },
@@ -115,6 +115,7 @@ artefacts = {
 }
 
 
+bulletAngleOffset = 12;
 usedSecondWind = false;
 enemiesKilled = 0;
 
