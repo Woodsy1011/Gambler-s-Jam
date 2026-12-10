@@ -23,14 +23,28 @@ damageFlashTimerMax = 12;
 
 //-----Power Ups-----
 powerFireBullets = false
+powerBulletsExplode = false
+
 powerFireSword = false
+powerIncreasedFire = false
+
 powerDeflectBullets = false
+
 powerPlayerRoll = false
+powerRollBomb = false
+
 powerEnemiesExplode = true
+
 powerChargeAttack = false
+
 powerSecondWind = false
-powerCreateHealth = false
+powerSecondHeal = false
+
+powerCreateHealth10 = false
+powerCreateHealth5 = false
+
 powerPlaceFlowers = false
+powerFlowersFire = false
 
 sword = instance_create_layer(x, y, "Player", oSword);
 

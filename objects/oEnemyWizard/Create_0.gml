@@ -23,10 +23,6 @@ fireBall_3.position_offset = 40
 
 startTimer = false
 
-invulnerable = false
-invulnerableTimer = 0
-invulnerableTimerMax = 10
-
 //Timer for the fire rotating
 fireBallTimer = 0
 //Timer for when the fire ball should be released

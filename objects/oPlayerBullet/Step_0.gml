@@ -13,10 +13,28 @@ if sprite_index = sEnemyFireBall
 {
 	if place_meeting(x,y,pWall)
 	{
-		instance_create_layer(x,y,"Enemies", oExplosion, {
-			image_xscale : explosionSize,
-			image_yscale : explosionSize,
-		});
+		var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
+		_explosion.image_xscale = explosionSize
+		_explosion.image_yscale = explosionSize
+		_explosion.sprite_index = sPlayerExplosion
+		_explosion.canDamagePlayer = false
 		instance_destroy();
+	}
+}
+
+if instance_exists(oPlayer)
+{
+	if oPlayer.powerBulletsExplode = true
+	{
+		if place_meeting(x,y,pWall)
+		{
+			var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
+			
+			_explosion.image_xscale = explosionSize
+			_explosion.image_yscale = explosionSize
+			_explosion.sprite_index = sPlayerExplosion
+			_explosion.canDamagePlayer = false
+			instance_destroy();
+		}
 	}
 }

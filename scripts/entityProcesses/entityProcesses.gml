@@ -15,6 +15,7 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 			{
 				var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
 				_explosion.canDamagePlayer = false
+				_explosion.sprite_index = sPlayerExplosion
 			}
 		}
 		instance_destroy()

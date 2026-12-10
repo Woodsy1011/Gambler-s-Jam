@@ -3,6 +3,10 @@ x_vel = 0
 y_vel = 0
 knockback_time = 0;
 
+invulnerable = false
+invulnerableTimer = 0
+invulnerableTimerMax = 20
+
 attackDistance = 10
 attackActive = false
 
@@ -54,12 +58,26 @@ enemyDamage = function()
 					image_yscale : _bullet.explosionSize,
 				});
 			}
-			damage_enemy(_bullet, 1, enemyKnockbackForce, enemyKBStunnedTime);
+			show_debug_message("Bullet Damage")
+			damage_enemy(_bullet, 0.5, enemyKnockbackForce, enemyKBStunnedTime);
+			
+			if instance_exists(oPlayer)
+			{
+				if oPlayer.powerBulletsExplode = true
+				{
+					var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
+			
+					_explosion.image_xscale = _bullet.explosionSize
+					_explosion.image_yscale = _bullet.explosionSize
+					_explosion.sprite_index = sPlayerExplosion
+					_explosion.canDamagePlayer = false
+				}
+			}
 			instance_destroy(_bullet)
 		}
 
 		var _explosion = instance_place(x, y, oExplosion)
-		if _explosion != noone
+		if _explosion != noone and !invulnerable
 		{
 			if _explosion.canDamagePlayer = false
 			{
@@ -68,6 +86,7 @@ enemyDamage = function()
 			
 				//flash white when hit
 				damageFlashTimer = damageFlashTimerMax;
+				show_debug_message("Explosion Damage")
 				damage_enemy(_explosion, 2, enemyKnockbackForce, enemyKBStunnedTime);
 			}
 		}
@@ -82,6 +101,7 @@ enemyDamage = function()
 		
 				//flash white when hit
 				damageFlashTimer = damageFlashTimerMax;
+				show_debug_message("Sword Damage")
 				damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
 				trigger_hitstop(6);
 			}
