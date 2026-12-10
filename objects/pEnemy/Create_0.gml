@@ -15,6 +15,12 @@ damageFlashTimerMax = 8;
 
 playWallHitSound = true;
 
+fireDurationTimer = 0
+fireDurationTimerMax = 240
+fireDamage = 0.2
+fireDamageInterval = 20
+fireDamageIntervalTimer = 0
+
 _uniColour = shader_get_uniform(shdColourReplace, "u_replaceColour");
 
 //Variables for path finding
@@ -43,6 +49,8 @@ enemyDamage = function()
 	&& !invulnerable) {
 		camera_shake(16, 20, 1);
 			
+		//-----Bullet------
+		#region
 		var _bullet = instance_place(x, y, oPlayerBullet)
 		if _bullet != noone
 		{
@@ -75,7 +83,10 @@ enemyDamage = function()
 			}
 			instance_destroy(_bullet)
 		}
+		#endregion
 
+		//-----Explosition-----
+		#region
 		var _explosion = instance_place(x, y, oExplosion)
 		if _explosion != noone and !invulnerable
 		{
@@ -90,7 +101,10 @@ enemyDamage = function()
 				damage_enemy(_explosion, 2, enemyKnockbackForce, enemyKBStunnedTime);
 			}
 		}
-			
+		#endregion
+		
+		//-----Sword-----
+		#region
 		var _sword = instance_place(x, y, oSwordSlash)
 		if _sword != noone
 		{
@@ -98,12 +112,18 @@ enemyDamage = function()
 			{
 				invulnerable = true;
 				invulnerableTimer = invulnerableTimerMax;
-		
 				//flash white when hit
 				damageFlashTimer = damageFlashTimerMax;
 				show_debug_message("Sword Damage")
 				damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
 				trigger_hitstop(6);
+				if instance_exists(oPlayer)
+				{
+					if oPlayer.powerFireSword = true
+					{
+						fireDurationTimer = fireDurationTimerMax
+					}
+				}
 			}
 			else if (playWallHitSound) 
 			{
@@ -112,6 +132,30 @@ enemyDamage = function()
 				alarm_set(10, 15);
 				audio_play_sound(WallBlock, 0, false, 0.75, 0, 0.6);
 			}
+		}
+		#endregion
+	}
+	
+	
+	if place_meeting(x,y,oSwordSlashFire)
+	{
+		fireDurationTimer = fireDurationTimerMax
+		damageFlashTimer = damageFlashTimerMax;
+	}
+	
+	if fireDurationTimer > 0
+	{
+		fireDurationTimer--
+		if fireDamageIntervalTimer > 0
+		{
+			fireDamageIntervalTimer--
+		
+		//reaches 0, do damage and reset interval
+		} else {
+			fireDamageIntervalTimer = fireDamageInterval
+			damage_enemy(oPlayer, fireDamage, 0, 0);
+			//flash white when hit
+			damageFlashTimer = damageFlashTimerMax;
 		}
 	}
 	
@@ -186,3 +230,4 @@ enemyAttack = function()
 		attackActive = false
 	}
 }
+

@@ -22,9 +22,7 @@ if global.pause == false && global.hitstop == false
 				_vinput /= magnitude;
 			}
 			#endregion
-			
-			
-			
+				
 			//-----X Velocity-----
 			#region
 			//accelerate up to move_speed
@@ -47,7 +45,6 @@ if global.pause == false && global.hitstop == false
 			}
 			#endregion
 			
-			
 			//-----Y Velocity-----
 			#region
 			//accelerate up to move_speed
@@ -69,7 +66,6 @@ if global.pause == false && global.hitstop == false
 				}
 			}
 			#endregion
-			
 			
 			//-----Collision / Movement-----
 			#region
@@ -95,7 +91,6 @@ if global.pause == false && global.hitstop == false
 				y_vel = 0;
 			}
 			#endregion
-			
 			
 			//-----Attack-----
 			#region

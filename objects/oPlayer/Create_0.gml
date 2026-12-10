@@ -25,15 +25,15 @@ damageFlashTimerMax = 12;
 powerFireBullets = false
 powerBulletsExplode = false
 
-powerFireSword = false
-powerIncreasedFire = false
+powerFireSword = true
+powerIncreasedFire = true
 
 powerDeflectBullets = false
 
 powerPlayerRoll = false
 powerRollBomb = false
 
-powerEnemiesExplode = true
+powerEnemiesExplode = false
 
 powerChargeAttack = false
 

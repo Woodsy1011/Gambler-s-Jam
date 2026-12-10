@@ -5,6 +5,13 @@ if (trigger_attack) {
 	target_side *= -1;
 	attack_timer = attack_timer_max;
 	slash = instance_create_layer(x, y, "Player", oSwordSlash);
+	if oPlayer.powerIncreasedFire = true
+	{
+		fireSlash = instance_create_layer(x, y, "Player", oSwordSlashFire);
+		fireSlash.image_alpha = 0
+		slash.sprite_index = sPlayerSwordSlashFire
+		slash.mask_index = sPlayerSwordSlash
+	}
 }
 
 if (attack_timer > 0) {
