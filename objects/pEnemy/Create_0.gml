@@ -33,26 +33,66 @@ enemyPathVariables = function()
 
 enemyDamage = function()
 {
-	if (place_meeting(x, y, oSwordSlash) && !invulnerable) {
-		//take damage if hit by sword, not invulnerable and there isn't a wall in the way
-		if (collision_line(x, y, oPlayer.x, oPlayer.y, oWall, false, false) == noone) {
+	if ((place_meeting(x, y, oSwordSlash) 
+	|| place_meeting(x, y, oPlayerBullet) 
+	|| instance_place(x, y, oExplosion)) 
+	&& !invulnerable) {
+		camera_shake(16, 20, 1);
+			
+		var _bullet = instance_place(x, y, oPlayerBullet)
+		if _bullet != noone
+		{
 			invulnerable = true;
 			invulnerableTimer = invulnerableTimerMax;
-			
+		
 			//flash white when hit
 			damageFlashTimer = damageFlashTimerMax;
-			
-			damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
-			trigger_hitstop(6);
-			camera_shake(16, 20, 1);
-			
-		//if there is a wall in the way, play a sound effect instead
-		} else if (playWallHitSound) {
-			playWallHitSound = false;
-			alarm_set(10, 15);
-			audio_play_sound(WallBlock, 0, false, 0.75, 0, 0.6);
+			if _bullet.sprite_index = sEnemyFireBall
+			{
+				instance_create_layer(x,y,"Enemies", oExplosion, {
+					image_xscale : _bullet.explosionSize,
+					image_yscale : _bullet.explosionSize,
+				});
+			}
+			damage_enemy(_bullet, 1, enemyKnockbackForce, enemyKBStunnedTime);
+			instance_destroy(_bullet)
 		}
+
+		var _explosion = instance_place(x, y, oExplosion)
+		if _explosion != noone
+		{
+			if _explosion.canDamagePlayer = false
+			{
+				invulnerable = true;
+				invulnerableTimer = invulnerableTimerMax;
+			
+				//flash white when hit
+				damageFlashTimer = damageFlashTimerMax;
+				damage_enemy(_explosion, 2, enemyKnockbackForce, enemyKBStunnedTime);
+			}
+		}
+			
+		var _sword = instance_place(x, y, oSwordSlash)
+		if _sword != noone
+		{
+			if (collision_line(x, y, oPlayer.x, oPlayer.y, oWall, false, false) == noone)
+			{
+				invulnerable = true;
+				invulnerableTimer = invulnerableTimerMax;
 		
+				//flash white when hit
+				damageFlashTimer = damageFlashTimerMax;
+				damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
+				trigger_hitstop(6);
+			}
+			else if (playWallHitSound) 
+			{
+				//if there is a wall in the way, play a sound effect instead
+				playWallHitSound = false;
+				alarm_set(10, 15);
+				audio_play_sound(WallBlock, 0, false, 0.75, 0, 0.6);
+			}
+		}
 	}
 	
 	//flash white when hit

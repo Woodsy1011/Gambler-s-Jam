@@ -21,14 +21,33 @@ if chasePlayer = true
 	}
 	if place_meeting(x, y, oSwordSlash)
 	{
-		instance_create_layer(x,y,"Enemies", oExplosion, {
-			image_xscale : explosionSize,
-			image_yscale : explosionSize,
-			canDamagePlayer : false	//don't damage the player cos they parried it
-		});
-		instance_destroy();
-		trigger_hitstop(8);
-		camera_shake(4, 10, 0.4)
+		if instance_exists(oPlayer)
+		{
+			if oPlayer.powerDeflectBullets = false
+			{
+				instance_create_layer(x,y,"Enemies", oExplosion, {
+					image_xscale : explosionSize,
+					image_yscale : explosionSize,
+					canDamagePlayer : false	//don't damage the player cos they parried it
+				});
+				instance_destroy();
+				trigger_hitstop(8);
+				camera_shake(4, 10, 0.4)
+			}
+			else
+			{
+				trigger_hitstop(8);
+				camera_shake(4, 10, 0.4)
+				var bulletSpeed = fireSpeed
+				var bullet = instance_create_layer(x,y,"Player",oPlayerBullet)
+				var bulletDir = dir + 180
+				bullet.x_vel = lengthdir_x(bulletSpeed, bulletDir);
+				bullet.y_vel = lengthdir_y(bulletSpeed, bulletDir);
+				bullet.sprite_index = sEnemyFireBall
+				bullet.mask_index = sPlayerBullet
+				instance_destroy();
+			}
+		}
 	}
 }
 else

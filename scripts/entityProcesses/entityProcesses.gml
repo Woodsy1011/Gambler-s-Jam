@@ -9,6 +9,14 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 	if enemyHealth <= 0
 	{
 		audio_play_sound(KillEnemy,0,false)
+		if instance_exists(oPlayer)
+		{
+			if oPlayer.powerEnemiesExplode = true
+			{
+				var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
+				_explosion.canDamagePlayer = false
+			}
+		}
 		instance_destroy()
 	}
 	else
