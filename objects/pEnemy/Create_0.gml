@@ -113,29 +113,29 @@ knockbackMovement = function()
 	
 	//-----Applies velocity to x and y with collision checks-----
 	
-	//X collisions
-	if (!place_meeting(x + x_vel, y, pWall)) {
-		x += x_vel;
-	} else {
-		while (!place_meeting(x + sign(x_vel), y, pWall)) {
-			x += sign(x_vel)
-		}
-		x_vel = 0;
-	}
-	
-	
-	//Y collisions
-	if (!place_meeting(x, y + y_vel, pWall)) {
-		y += y_vel;
-	}
-	else
-	{
-		while(!place_meeting(x, y + sign(y_vel), pWall)) {
-			y += sign(y_vel);
-	
-		}
-		y_vel = 0;
-	}
+    #region
+    //X collision
+    if (!check_tile_collision(x + x_vel, y)) {
+        x += x_vel;
+    } else {
+        while (!check_tile_collision(x + x_vel, y)) {
+            x += sign(x_vel)
+        }
+        x_vel = 0;
+    }
+    
+    //Y collision
+    if (!check_tile_collision(x, y + y_vel)) {
+        y += y_vel;
+    }
+    else
+    {
+        while (!check_tile_collision(x, y + y_vel)) {
+            y += sign(y_vel);
+        }
+        y_vel = 0;
+    }
+    #endregion
 	
 	
 	//Applies decleration to velocity

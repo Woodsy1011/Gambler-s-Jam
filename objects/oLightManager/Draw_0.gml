@@ -59,11 +59,6 @@ draw_light_ellipse_corner(c_orange, 61, -50, 35, -80);
 draw_light_ellipse_corner(c_orange, 0, -50, -35, -80);
 
 */
-
-if (keyboard_check_pressed(vk_space)) {
-	show_debug_message(array_length(lights_to_draw));
-	show_debug_message((lights_to_draw));
-}
  
 
 //--------------------------------- LIGHT SURFACE 1 ---------------------------------
