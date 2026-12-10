@@ -93,8 +93,6 @@ for (var i = 0; i < room_count_x; i++) {
 	}
 }
 
-show_debug_message(room_cam_positions)
-
 loaded = false;
 room_goto(Level);
 

@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"entityProcesses",
+  "%Name":"EntityFunctions",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"entityProcesses",
+  "name":"EntityFunctions",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",

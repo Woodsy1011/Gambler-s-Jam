@@ -55,8 +55,6 @@ if (!loaded) {
 			//push back exit room spawning till i find a trail that doesn't have a room above it
 			if (i == _exit_room_i && j == _trail_length - 2 && room_grid[# _x, _y - 1] != -1) {
 				_exit_room_i++;
-				show_debug_message(_dir)
-				show_debug_message(string("attempted at location {0}, {1}", _x, _y));
 			}
 			
 			//set room type if room is not already set
@@ -138,5 +136,10 @@ if (!loaded) {
 
 if (keyboard_check(vk_space)) {
 	loaded = false;
+	audio_stop_sound(sndCrank_Up_That_Menu)
+	audio_stop_sound(sndCrank_Up_That_Menu_Loop)
+	audio_stop_sound(sndRampage_Eleven)
+	audio_stop_sound(sndRampage_Eleven_Loop)
+	
 	room_restart();
 }

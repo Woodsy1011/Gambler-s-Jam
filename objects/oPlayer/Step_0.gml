@@ -74,22 +74,22 @@ if global.pause == false && global.hitstop == false
 			//-----Collision / Movement-----
 			#region
 			//X collision
-			if (!place_meeting(x + x_vel, y, pWall)) {
+            if (!check_tile_collision(x + x_vel, y)) {
 				x += x_vel;
 			} else {
-				while (!place_meeting(x + sign(x_vel), y, pWall)) {
+				while (!check_tile_collision(x + x_vel, y)) {
 					x += sign(x_vel)
 				}
 				x_vel = 0;
 			}
 			
 			//Y collision
-			if (!place_meeting(x, y + y_vel, pWall)) {
+			if (!check_tile_collision(x, y + y_vel)) {
 				y += y_vel;
 			}
 			else
 			{
-				while(!place_meeting(x, y + sign(y_vel), pWall)) {
+				while (!check_tile_collision(x, y + y_vel)) {
 					y += sign(y_vel);
 				}
 				y_vel = 0;

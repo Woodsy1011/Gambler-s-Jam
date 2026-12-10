@@ -36,7 +36,7 @@
     "name":"sLevelTiles",
     "path":"sprites/sLevelTiles/sLevelTiles.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"Default",
     "path":"texturegroups/Default",
