@@ -122,11 +122,14 @@ if (!loaded) {
 					}
 				}
 				
-				if (room_grid[# i, j] == rooms_c3a[0]) {
-				//	instance_create_layer(_start_x * tile_size + 200, _start_y * tile_size + 200, "Player", oPlayer);
-				//	instance_create_layer(0, 0, "Managers", oLevelManager);
+				if (room_grid[# i, j] == rooms_s[0]) {
+					instance_create_layer(_start_x * tile_size + 200, _start_y * tile_size + 200, "Player", oPlayer);
+					instance_create_layer(0, 0, "Managers", oLevelManager);
 				}
 			}
+            
+          room_cam_positions[i][j][0] = _start_x * tile_size;
+          room_cam_positions[i][j][1] = _start_y * tile_size;
 		}
 	}
 	

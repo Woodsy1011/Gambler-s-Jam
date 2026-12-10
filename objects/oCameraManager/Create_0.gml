@@ -71,3 +71,12 @@ push_strength_x = 0;
 push_strength_y = 0;
 push_fade_x = 0;
 push_fade_y = 0;
+
+
+//mini room centers
+tile_size = 32;
+r_width = 30;	//size of a mini room
+r_height = 17;
+
+x_buffer = 4;	//space between mini rooms
+y_buffer = 4;

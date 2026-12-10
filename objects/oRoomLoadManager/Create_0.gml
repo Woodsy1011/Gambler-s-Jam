@@ -5,6 +5,7 @@ r_height = 17;
 
 room_count_x = ceil(room_width / r_width / tile_size);	//how many rooms you want to save along the y
 room_count_y = ceil(room_height / r_width / tile_size);	//how many rooms you want to save along the y
+room_cam_positions = [];
 
 x_margin = 2;	//space from top left of main room to first mini room
 y_margin = 2;
@@ -91,6 +92,8 @@ for (var i = 0; i < room_count_x; i++) {
 		}
 	}
 }
+
+show_debug_message(room_cam_positions)
 
 loaded = false;
 room_goto(Level);

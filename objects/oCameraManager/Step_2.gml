@@ -5,9 +5,31 @@ var _cam_y = camera_get_view_y(camera);
 var _cam_w = camera_get_view_width(camera);
 var _cam_h = camera_get_view_height(camera);
 
-//center camera
+
+//center camera on room
 room_centre_x = room_width / 2;
 room_centre_y = room_height / 2;
+
+if (instance_exists(oPlayer) && instance_exists(oRoomLoadManager)) {
+    var _player_dist = 1000000;
+    var _coords = [0, 0]
+    var _x, _y, _pdist;
+    for (var i = 0; i < array_length(oRoomLoadManager.room_cam_positions); i++) {
+        for (var j = 0; j < array_length(oRoomLoadManager.room_cam_positions[i]); j++) {
+            _x = oRoomLoadManager.room_cam_positions[i][j][0] + (r_width * tile_size / 2);
+            _y = oRoomLoadManager.room_cam_positions[i][j][1] + (r_height * tile_size / 2);
+            _pdist = point_distance(_x, _y, oPlayer.x, oPlayer.y);
+            
+            if (_pdist < _player_dist) {
+                _player_dist = _pdist;
+                _coords = [i, j];
+            }
+        }
+    }
+    
+    room_centre_x = oRoomLoadManager.room_cam_positions[_coords[0]][_coords[1]][0] + _cam_w / 2;
+    room_centre_y = oRoomLoadManager.room_cam_positions[_coords[0]][_coords[1]][1] + _cam_h / 2;
+}
 
 var _target_x = room_centre_x + push_strength_x - _cam_w / 2;
 var _target_y = room_centre_y + push_strength_y - _cam_h / 2;
