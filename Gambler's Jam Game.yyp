@@ -118,6 +118,7 @@
     {"id":{"name":"sndRampage_Eleven","path":"sounds/sndRampage_Eleven/sndRampage_Eleven.yy",},},
     {"id":{"name":"SwordSound","path":"sounds/SwordSound/SwordSound.yy",},},
     {"id":{"name":"WallBlock","path":"sounds/WallBlock/WallBlock.yy",},},
+    {"id":{"name":"sArtefactSymbols","path":"sprites/sArtefactSymbols/sArtefactSymbols.yy",},},
     {"id":{"name":"sBackground","path":"sprites/sBackground/sBackground.yy",},},
     {"id":{"name":"sBulkyIdle","path":"sprites/sBulkyIdle/sBulkyIdle.yy",},},
     {"id":{"name":"sBulkyRun","path":"sprites/sBulkyRun/sBulkyRun.yy",},},
