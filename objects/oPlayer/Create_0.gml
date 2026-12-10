@@ -29,16 +29,16 @@ damageFlashTimerMax = 12;
 
 artefacts = {
     shootBullets : {					//an individual artefact upgrade
-        enabled : true,				//whether this upgrade is enabled or not
+        enabled : true,					//whether this upgrade is enabled or not
         tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
     bulletsExplode : {
         enabled : true,
-        tier : 1,
+        tier : 4,
         tierThresholds : [4, 5, 7, 9],
-        explosionRadius : [1, 1.2, 1.5, 2],  //radius of explosions
+        explosionRadius : [0.8, 1, 1.2, 1.4],  //radius of explosions
     },
     fireSword : {
         enabled : false,
@@ -113,6 +113,13 @@ artefacts = {
         fireDamage : [0.2, 0.3, 0.4, 0.5],  //damage of fire from flowers
     },
 }
+
+//artefacts that are available from the start.
+//these get removed once you've bought them, and new ones can
+//enter rotation e.g. Second Wind gets replaced with Cursed Wind
+available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerRoll,
+						artefacts.enemiesExplode, artefacts.chargeAttack, artefacts.secondWind, artefacts.createHealth,
+						artefacts.placeFlowers];
 
 
 bulletAngleOffset = 12;

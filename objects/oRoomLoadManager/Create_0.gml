@@ -93,10 +93,114 @@ for (var i = 0; i < room_count_x; i++) {
 	}
 }
 
-loaded = false;
-room_goto(Level);
 
-array_filter_value = -1;
-function remove_value(_array, _index) {
-	return _array != array_filter_value;
+
+//-----Collect door feature data for later-----
+#region --- door directions ---
+door_data = [];
+var _data = [];
+_lay_id = layer_get_id("LevelFeatures_DoNotTouch");
+_map_id = layer_tilemap_get_id(_lay_id);
+
+//door going up
+for (var i = 0; i < 6; i++) {
+	for (var j = 0; j < 3; j++) {
+		_data[i][j] = tilemap_get(_map_id, i, j);
+	} 
 }
+door_data[0] = _data;
+_data = [];
+
+//door going down
+for (var i = 7; i < 13; i++) {
+	for (var j = 0; j < 2; j++) {
+		_data[i - 7][j] = tilemap_get(_map_id, i, j);
+	} 
+}
+door_data[1] = _data;
+_data = [];
+
+//door going left
+for (var i = 0; i < 2; i++) {
+	for (var j = 4; j < 9; j++) {
+		_data[i][j - 4] = tilemap_get(_map_id, i, j);
+	} 
+}
+door_data[2] = _data;
+_data = [];
+
+//door going right
+for (var i = 3; i < 5; i++) {
+	for (var j = 4; j < 9; j++) {
+		_data[i - 3][j - 4] = tilemap_get(_map_id, i, j);
+	} 
+}
+door_data[3] = _data;
+#endregion
+
+
+
+//for creating doorways once level generation has mostly concluded
+function create_doorway(_dir, _x, _y) {
+	var _lay_id = layer_get_id("LevelTileset");
+	var _map_id = layer_tilemap_get_id(_lay_id);
+	var _tile_data, _door_h, _door_w;
+	
+	switch (_dir) {
+		case "up":
+			_door_w = 6;
+			_door_h = 3;
+			show_debug_message("goind up")
+			
+			for (var k = 0; k < _door_w; k++) {
+				for (var l = 0; l < _door_h; l++) {
+					_tile_data = door_data[0][k][l];
+					tilemap_set(_map_id, _tile_data, _x + k - (_door_w / 2), _y + l);
+				}
+			}
+		break;
+		case "down":
+			_door_w = 6;
+			_door_h = 2;
+			show_debug_message("goind down")
+			
+			for (var k = 0; k < _door_w; k++) {
+				for (var l = 0; l < _door_h; l++) {
+					_tile_data = door_data[1][k][l];
+					tilemap_set(_map_id, _tile_data, _x + k - (_door_w / 2), _y + l);
+				}
+			}
+		break;
+		case "left":
+			_door_w = 2;
+			_door_h = 5;
+			show_debug_message("goind left")
+			
+			for (var k = 0; k < _door_w; k++) {
+				for (var l = 0; l < _door_h; l++) {
+					_tile_data = door_data[2][k][l];
+					tilemap_set(_map_id, _tile_data, _x + k, _y + l - floor(_door_h / 2));
+				}
+			}
+		break;
+	
+		case "right":
+			_door_w = 2;
+			_door_h = 5;
+			show_debug_message("goind roight")
+			
+			for (var k = 0; k < _door_w; k++) {
+				for (var l = 0; l < _door_h; l++) {
+					_tile_data = door_data[3][k][l];
+					tilemap_set(_map_id, _tile_data, _x + k, _y + l - floor(_door_h / 2));
+				}
+			}
+		break;
+	}
+}
+
+
+loaded = false;
+x_buffer = 2;	//make it smaller so there's less space between rooms
+y_buffer = 2;
+room_goto(Level);
