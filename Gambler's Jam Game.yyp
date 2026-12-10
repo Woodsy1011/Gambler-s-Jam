@@ -112,6 +112,8 @@
     {"id":{"name":"PlayerDie","path":"sounds/PlayerDie/PlayerDie.yy",},},
     {"id":{"name":"sndCrank_Up_That_Menu_Loop","path":"sounds/sndCrank_Up_That_Menu_Loop/sndCrank_Up_That_Menu_Loop.yy",},},
     {"id":{"name":"sndCrank_Up_That_Menu","path":"sounds/sndCrank_Up_That_Menu/sndCrank_Up_That_Menu.yy",},},
+    {"id":{"name":"sndRampage_Eleven_Loop","path":"sounds/sndRampage_Eleven_Loop/sndRampage_Eleven_Loop.yy",},},
+    {"id":{"name":"sndRampage_Eleven","path":"sounds/sndRampage_Eleven/sndRampage_Eleven.yy",},},
     {"id":{"name":"SwordSound","path":"sounds/SwordSound/SwordSound.yy",},},
     {"id":{"name":"WallBlock","path":"sounds/WallBlock/WallBlock.yy",},},
     {"id":{"name":"sBackground","path":"sprites/sBackground/sBackground.yy",},},
