@@ -3,7 +3,7 @@
 #macro RES_H 540
 #macro RES_SCALE 2
 
-#macro CAM_SMOOTH 0.15
+#macro CAM_SMOOTH 0.1
 
 //actual game resolution
 game_width = RES_W;
@@ -78,5 +78,5 @@ tile_size = 32;
 r_width = 30;	//size of a mini room
 r_height = 17;
 
-x_buffer = 4;	//space between mini rooms
-y_buffer = 4;
+x_buffer = 2;	//space between mini rooms
+y_buffer = 2;
