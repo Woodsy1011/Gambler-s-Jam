@@ -123,6 +123,7 @@
     {"id":{"name":"sBulkyIdle","path":"sprites/sBulkyIdle/sBulkyIdle.yy",},},
     {"id":{"name":"sBulkyRun","path":"sprites/sBulkyRun/sBulkyRun.yy",},},
     {"id":{"name":"sButton","path":"sprites/sButton/sButton.yy",},},
+    {"id":{"name":"sCard","path":"sprites/sCard/sCard.yy",},},
     {"id":{"name":"sCrossbox","path":"sprites/sCrossbox/sCrossbox.yy",},},
     {"id":{"name":"sEditorBackground","path":"sprites/sEditorBackground/sEditorBackground.yy",},},
     {"id":{"name":"sEnemyBulky","path":"sprites/sEnemyBulky/sEnemyBulky.yy",},},
