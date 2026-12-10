@@ -23,56 +23,100 @@ invulnerableTimerMax = 40
 damageFlashTimer = 0;
 damageFlashTimerMax = 12;
 
-//-----Power Ups-----
 
-powerFireBullets = false
-//Number of bullets
-pFBTiers = [1, 2, 3, 5]
-pFBTierThresholds = [3, 6, 8, 11]
 
-powerBulletsExplode = false
-//Radius of explosions
-pBETiers = [1, 1.2, 1.5, 2]
-pFBTierThresholds = [3, 5, 7, 11]
+//----------Power Ups----------
 
-powerFireSword = false
-//Damage of fire
-pFSTiers = [1, 2, 3, 4]
+upgrades = {
+    powerFireBullets : {                //an individual upgrade
+        enabled : false,                //whether this upgrade is enabled or not
+        tier : 0,                       //current tier. 0 is not enabled, then 1, 2, 3 and 4
+        tierThresholds : [3, 5, 7, 9],  //hearts corresponding to tiers - 3-5, 6-7, 8-9, 10+
+        tierValues : [1, 2, 3, 5],      //value that changes based on tier - here, the amount of bullets fired
+    },
+    powerBulletsExplode : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [4, 5, 7, 9],
+        tierValues : [1, 1.2, 1.5, 2],  //radius of explosions
+    },
+    powerFireSword : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 6, 9],
+        tierValues : [0.2, 0.3, 0.4, 0.5],  //damage of fire from sword
+    },
+    powerIncreasedFire : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 6, 9],
+        tierValues : [1, 1.4, 2, 3],  //range of fire sweep
+    },
+    powerDeflectBullets : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 4, 7, 9],
+        tierValues : [1, 1.5, 2, 3],  //multiply speed of bullets. maybe damage too ?
+    },
+    powerPlayerRoll : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 5, 7],
+        tierValues : [1, 1.5, 2, 3],  //multiply distance of roll
+    },
+    powerRollBomb : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [4, 6, 7, 9],
+        tierValues : [1, 2, 3, 4],  //number of bombs
+    },
+    powerEnemiesExplode : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [3, 5, 7, 9],
+        tierValues : [1, 1.2, 1.5, 2],  //radius of explosions
+    },
+    powerChargeAttack : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [3, 5, 7, 8],
+        tierValues : [1, 0.8, 0.7, 0.6],  //time to charge
+    },
+    powerSecondWind : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 6, 9],
+        tierValues : [6, 8, 10, 12],  //hearts restored
+    },
+    powerCursedWind : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [4, 6, 8, 10],
+        tierValues : [2, 4, 6, 8],  //cursed hearts restored
+    },
+    powerCreateHealth : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 5, 6],
+        tierValues : [10, 8, 6, 4],  //enemies killed for health
+    },
+    powerPlaceFlowers : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 5, 8],  //pretend it scaled (does nothing)
+        tierValues : [1, 1, 1, 1],      //doesn't actually do anything
+    },
+    powerFlowersFire : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 5, 8],
+        tierValues : [0.2, 0.3, 0.4, 0.5],  //damage of fire from flowers
+    },
+}
 
-powerIncreasedFire = false
-//Range of fire
-pIFTiers = [1, 2, 3, 4]
 
-powerDeflectBullets = false
-//Speed of deflected bullets
-pDBTiers = [1, 2, 3, 4]
-
-powerPlayerRoll = false
-//Distance of roll
-pPRTiers = [1, 2, 3, 4]
-
-powerRollBomb = false
-//Number of bombs
-pRBTiers = [1, 2, 3, 4]
-
-powerEnemiesExplode = false
-//Radius of explosions
-pEETiers = [1, 2, 3, 4]
-
-powerChargeAttack = false
-//Time to charge
-pCATiers = [1, 2, 3, 4]
-
-powerSecondWind = true
-powerSecondHeal = false
 usedLife = false
-
-powerCreateHealth10 = false
-powerCreateHealth5 = false
 enemiesKilled = 0
-
-powerPlaceFlowers = false
-powerFlowersFire = false
 
 sword = instance_create_layer(x, y, "Player", oSword);
 
