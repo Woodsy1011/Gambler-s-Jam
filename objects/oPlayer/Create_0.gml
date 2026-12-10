@@ -21,6 +21,17 @@ invulnerableTimerMax = 40
 damageFlashTimer = 0;
 damageFlashTimerMax = 12;
 
+//-----Power Ups-----
+powerFireBullets = false
+powerFireSword = false
+powerDeflectBullets = false
+powerPlayerRoll = false
+powerEnemiesExplode = true
+powerChargeAttack = false
+powerSecondWind = false
+powerCreateHealth = false
+powerPlaceFlowers = false
+
 sword = instance_create_layer(x, y, "Player", oSword);
 
 enum states {

@@ -102,6 +102,14 @@ if global.pause == false && global.hitstop == false
 			if (_attack_input && attackDelay <= 0) {
 				sword.trigger_attack = true;
 				attackDelay = maxattackDelay;
+				if powerFireBullets = true
+				{
+					var bulletSpeed = 7
+					var bullet = instance_create_layer(x,y,"Player",oPlayerBullet)
+					var dir = point_direction(x, y, mouse_x, mouse_y);
+					bullet.x_vel = lengthdir_x(bulletSpeed, dir);
+					bullet.y_vel = lengthdir_y(bulletSpeed, dir);
+				}
 				audio_play_sound(SwordSound,0,false,1,0,choose(1.2,1.5,1.7,2))
 			
 			}
