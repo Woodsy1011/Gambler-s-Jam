@@ -8,6 +8,30 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 	enemyHealth -= _damage;
 	if enemyHealth <= 0
 	{
+		if instance_exists(oPlayer)
+		{
+			if oPlayer.powerCreateHealth10
+			{
+				oPlayer.enemiesKilled += 1
+				
+				if oPlayer.powerCreateHealth5
+				{
+					if oPlayer.enemiesKilled >= 5
+					{
+						oPlayer.enemiesKilled = 0
+						instance_create_layer(x,y,"Player",oHealthCapsule)
+					}
+				}
+				else
+				{
+					if oPlayer.enemiesKilled >= 10
+					{
+						oPlayer.enemiesKilled = 0
+						instance_create_layer(x,y,"Player",oHealthCapsule)
+					}
+				}
+			}
+		}
 		audio_play_sound(KillEnemy,0,false)
 		if instance_exists(oPlayer)
 		{

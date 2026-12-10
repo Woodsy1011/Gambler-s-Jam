@@ -114,8 +114,7 @@ if global.pause == false && global.hitstop == false
 			}
 			
 			#endregion
-			
-			
+					
 			//-----Health-----
 			#region
 			//When touching an enemy reduce health and make player temporarily invulnerable
@@ -150,11 +149,27 @@ if global.pause == false && global.hitstop == false
 			//Destroy when no health
 			if (playerHealth <= 0)
 			{
-				audio_play_sound(PlayerDie,0,false)
-				instance_destroy();
-				instance_destroy(oPlayerHand);
-				instance_destroy(oSword);
-				instance_create_layer(0, 0, "Managers", oDeathMenu)
+				if powerSecondWind = true and usedLife = false
+				{
+					usedLife = true
+					if powerSecondHeal = true
+					{
+						corruptHearts = corruptHearts - 2
+						if corruptHearts < 0
+						{
+							corruptHearts = 0
+						}
+					}
+					playerHealth = playerHealthMax
+				}
+				else
+				{
+					audio_play_sound(PlayerDie,0,false)
+					instance_destroy();
+					instance_destroy(oPlayerHand);
+					instance_destroy(oSword);
+					instance_create_layer(0, 0, "Managers", oDeathMenu)
+				}
 			}
 			
 			#endregion
