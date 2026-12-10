@@ -17,7 +17,8 @@ playWallHitSound = true;
 
 fireDurationTimer = 0
 fireDurationTimerMax = 240
-fireDamage = 0.2
+baseFireDamage = 0.2;
+fireDamage = baseFireDamage;
 fireDamageInterval = 20
 fireDamageIntervalTimer = 0
 
@@ -49,6 +50,7 @@ enemyDamage = function()
 	&& !invulnerable) {
 		camera_shake(16, 20, 1);
 			
+		
 		//-----Bullet------
 		#region
 		var _bullet = instance_place(x, y, oPlayerBullet)
@@ -71,12 +73,12 @@ enemyDamage = function()
 			
 			if instance_exists(oPlayer)
 			{
-				if oPlayer.powerBulletsExplode = true
+				if oPlayer.artefacts.bulletsExplode.enabled
 				{
 					var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
 			
-					_explosion.image_xscale = _bullet.explosionSize
-					_explosion.image_yscale = _bullet.explosionSize
+					_explosion.image_xscale = _bullet.explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
+					_explosion.image_yscale = _bullet.explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
 					_explosion.sprite_index = sPlayerExplosion
 					_explosion.canDamagePlayer = false
 				}
@@ -84,8 +86,9 @@ enemyDamage = function()
 			instance_destroy(_bullet)
 		}
 		#endregion
-
-		//-----Explosition-----
+		
+		
+		//-----Explosion-----
 		#region
 		var _explosion = instance_place(x, y, oExplosion)
 		if _explosion != noone and !invulnerable
@@ -103,6 +106,7 @@ enemyDamage = function()
 		}
 		#endregion
 		
+		
 		//-----Sword-----
 		#region
 		var _sword = instance_place(x, y, oSwordSlash)
@@ -116,12 +120,13 @@ enemyDamage = function()
 				damageFlashTimer = damageFlashTimerMax;
 				show_debug_message("Sword Damage")
 				damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
-				trigger_hitstop(6);
+				trigger_hitstop(5);
 				if instance_exists(oPlayer)
 				{
-					if oPlayer.powerFireSword = true
+					if oPlayer.artefacts.fireSword.enabled
 					{
 						fireDurationTimer = fireDurationTimerMax
+						fireDamage = oPlayer.artefacts.fireSword.fireDamage[oPlayer.artefacts.fireSword.tier - 1];
 					}
 				}
 			}
@@ -137,12 +142,14 @@ enemyDamage = function()
 	}
 	
 	
+	//get set on fire by player sword slash
 	if place_meeting(x,y,oSwordSlashFire)
 	{
 		fireDurationTimer = fireDurationTimerMax
 		damageFlashTimer = damageFlashTimerMax;
 	}
 	
+	//tick down fire over time and take damage
 	if fireDurationTimer > 0
 	{
 		fireDurationTimer--
@@ -152,11 +159,15 @@ enemyDamage = function()
 		
 		//reaches 0, do damage and reset interval
 		} else {
-			fireDamageIntervalTimer = fireDamageInterval
+			fireDamageIntervalTimer = fireDamageInterval;
+			damageFlashTimer = damageFlashTimerMax;
 			damage_enemy(oPlayer, fireDamage, 0, 0);
 			//flash white when hit
-			damageFlashTimer = damageFlashTimerMax;
 		}
+		
+	} else {
+		//reset fire damage, as player can increase their fire damage from different attacks
+		fireDamage = baseFireDamage;
 	}
 	
 	//flash white when hit

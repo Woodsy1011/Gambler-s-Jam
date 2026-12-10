@@ -97,7 +97,7 @@ if global.pause == false && global.hitstop == false
 			if (_attack_input && attackDelay <= 0) {
 				sword.trigger_attack = true;
 				attackDelay = maxattackDelay;
-				if powerFireBullets = true
+				if artefacts.shootBullets.enabled
 				{
 					var bulletSpeed = 7
 					var bullet = instance_create_layer(x,y,"Player",oPlayerBullet)
@@ -149,24 +149,23 @@ if global.pause == false && global.hitstop == false
 			//Destroy when no health
 			if (playerHealth <= 0)
 			{
-				if powerSecondWind = true and usedLife = false
+				if artefacts.secondWind.enabled = true and usedSecondWind = false
 				{
-					usedLife = true
-					if powerSecondHeal = true
-					{
-						corruptHearts = corruptHearts - 2
-						if corruptHearts < 0
-						{
+					usedSecondWind = true
+					playerHealth = artefacts.secondWind.heartsRestored[artefacts.secondWind.tier - 1];
+					
+					//heal cursed hearts
+					if artefacts.cursedWind.enabled = true {
+						corruptHearts -= artefacts.cursedWind.cursedRestored[artefacts.cursedWind.tier - 1];
+						if corruptHearts < 0 {
 							corruptHearts = 0
 						}
 					}
-					playerHealth = playerHealthMax
 				}
 				else
 				{
 					audio_play_sound(PlayerDie,0,false)
 					instance_destroy();
-					instance_destroy(oPlayerHand);
 					instance_destroy(oSword);
 					instance_create_layer(0, 0, "Managers", oDeathMenu)
 				}

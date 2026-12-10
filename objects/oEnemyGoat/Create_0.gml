@@ -13,7 +13,7 @@ sprint_y_vel = 0;
 
 attackStart = false
 
-sprintSpeed = 8
+sprintSpeed = 7
 targetX = 0
 targetY = 0
 stuckRunning = false

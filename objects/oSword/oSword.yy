@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sSwordHand",
-    "path":"sprites/sSwordHand/sSwordHand.yy",
+    "name":"sPlayerSword",
+    "path":"sprites/sPlayerSword/sPlayerSword.yy",
   },
   "spriteMaskId":null,
   "visible":true,

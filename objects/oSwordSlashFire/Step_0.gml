@@ -7,7 +7,7 @@ if (instance_exists(oPlayer)) {
 	x = oPlayer.x;
 	y = oPlayer.y;
 	
-	image_xscale = -oPlayer.sword.target_side;
+	image_xscale = -oPlayer.sword.target_side * oPlayer.artefacts.fireRange.fireRange[oPlayer.artefacts.fireRange.tier - 1];
 } else {
 	instance_destroy();
 }

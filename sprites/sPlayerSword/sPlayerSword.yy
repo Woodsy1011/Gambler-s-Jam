@@ -19,6 +19,7 @@
   "height":64,
   "HTile":false,
   "layers":[
+    {"$GMImageLayer":"","%Name":"70220d46-fb3c-404a-bcc8-0e260875a832","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"70220d46-fb3c-404a-bcc8-0e260875a832","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
     {"$GMImageLayer":"","%Name":"480ab150-d8d2-4b61-a44d-e09b4dc0fcd1","blendMode":0,"displayName":"default","isLocked":false,"name":"480ab150-d8d2-4b61-a44d-e09b4dc0fcd1","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sPlayerSword",

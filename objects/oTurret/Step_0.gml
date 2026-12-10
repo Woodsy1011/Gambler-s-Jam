@@ -18,7 +18,7 @@ if global.pause == false && global.hitstop == false
 		var hit = line_check_tile_collision(x, y, oPlayer.x, oPlayer.y)
 		
 		//fire at player if line of sight
-		if hit = noone
+		if hit == false
 		{
 			animationStop = false
 			image_speed = 1

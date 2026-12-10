@@ -14,8 +14,13 @@ if sprite_index = sEnemyFireBall
 	if check_tile_collision(x, y)
 	{
 		var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
-		_explosion.image_xscale = explosionSize
-		_explosion.image_yscale = explosionSize
+		if (oPlayer.artefacts.bulletsExplode.enabled) {
+			_explosion.image_xscale = explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
+			_explosion.image_yscale = explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
+		} else {
+			_explosion.image_xscale = explosionSize;
+			_explosion.image_yscale = explosionSize;
+		}
 		_explosion.sprite_index = sPlayerExplosion
 		_explosion.canDamagePlayer = false
 		instance_destroy();
@@ -24,14 +29,14 @@ if sprite_index = sEnemyFireBall
 
 if instance_exists(oPlayer)
 {
-	if oPlayer.powerBulletsExplode = true
+	if oPlayer.artefacts.bulletsExplode.enabled = true
 	{
 		if place_meeting(x,y,pWall)
 		{
 			var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
 			
-			_explosion.image_xscale = explosionSize
-			_explosion.image_yscale = explosionSize
+			_explosion.image_xscale = explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
+			_explosion.image_yscale = explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
 			_explosion.sprite_index = sPlayerExplosion
 			_explosion.canDamagePlayer = false
 			instance_destroy();

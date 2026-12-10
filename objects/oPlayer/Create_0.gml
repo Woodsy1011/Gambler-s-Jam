@@ -25,98 +25,98 @@ damageFlashTimerMax = 12;
 
 
 
-//----------Power Ups----------
+//----------Artefacts----------
 
-upgrades = {
-    powerFireBullets : {                //an individual upgrade
-        enabled : false,                //whether this upgrade is enabled or not
-        tier : 0,                       //current tier. 0 is not enabled, then 1, 2, 3 and 4
-        tierThresholds : [3, 5, 7, 9],  //hearts corresponding to tiers - 3-5, 6-7, 8-9, 10+
-        tierValues : [1, 2, 3, 5],      //value that changes based on tier - here, the amount of bullets fired
+artefacts = {
+    shootBullets : {					//an individual artefact upgrade
+        enabled : false,				//whether this upgrade is enabled or not
+        tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
+        tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
+        bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
-    powerBulletsExplode : {
+    bulletsExplode : {
         enabled : false,
         tier : 0,
         tierThresholds : [4, 5, 7, 9],
-        tierValues : [1, 1.2, 1.5, 2],  //radius of explosions
+        explosionRadius : [1, 1.2, 1.5, 2],  //radius of explosions
     },
-    powerFireSword : {
-        enabled : false,
-        tier : 0,
-        tierThresholds : [1, 3, 6, 9],
-        tierValues : [0.2, 0.3, 0.4, 0.5],  //damage of fire from sword
-    },
-    powerIncreasedFire : {
-        enabled : false,
-        tier : 0,
-        tierThresholds : [1, 3, 6, 9],
-        tierValues : [1, 1.4, 2, 3],  //range of fire sweep
-    },
-    powerDeflectBullets : {
-        enabled : false,
-        tier : 0,
-        tierThresholds : [1, 4, 7, 9],
-        tierValues : [1, 1.5, 2, 3],  //multiply speed of bullets. maybe damage too ?
-    },
-    powerPlayerRoll : {
+    fireSword : {
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 7],
-        tierValues : [1, 1.5, 2, 3],  //multiply distance of roll
+        fireDamage : [0.2, 0.3, 0.4, 0.5],  //damage of fire from sword
     },
-    powerRollBomb : {
-        enabled : false,
-        tier : 0,
-        tierThresholds : [4, 6, 7, 9],
-        tierValues : [1, 2, 3, 4],  //number of bombs
-    },
-    powerEnemiesExplode : {
-        enabled : false,
-        tier : 0,
-        tierThresholds : [3, 5, 7, 9],
-        tierValues : [1, 1.2, 1.5, 2],  //radius of explosions
-    },
-    powerChargeAttack : {
-        enabled : false,
-        tier : 0,
-        tierThresholds : [3, 5, 7, 8],
-        tierValues : [1, 0.8, 0.7, 0.6],  //time to charge
-    },
-    powerSecondWind : {
+    fireRange : {
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 6, 9],
-        tierValues : [6, 8, 10, 12],  //hearts restored
+        fireRange : [1, 1.4, 2, 3],  //range of fire sweep
     },
-    powerCursedWind : {
+    deflectBullets : {
         enabled : false,
         tier : 0,
-        tierThresholds : [4, 6, 8, 10],
-        tierValues : [2, 4, 6, 8],  //cursed hearts restored
+        tierThresholds : [1, 3, 5, 7],
+        bulletSpeed : [1, 1.5, 2, 3],  //multiply speed of bullets. maybe damage too ?
     },
-    powerCreateHealth : {
+    playerRoll : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 5, 7],
+        rollDistance : [1, 1.5, 2, 3],  //multiply distance of roll
+    },
+    rollBomb : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [2, 4, 6, 8],
+        bombChance : [25, 50, 75, 100],  //chance to create a bomb
+    },
+    enemiesExplode : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [3, 5, 7, 9],
+        explosionRadius : [1, 1.2, 1.5, 2],  //radius of explosions
+    },
+    chargeAttack : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [3, 5, 7, 9],
+        chargeTime : [1, 0.8, 0.7, 0.6],  //time to charge
+		//might need cooldown and damage changes too
+    },
+    secondWind : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [1, 3, 6, 9],
+        heartsRestored : [6, 8, 10, 12],  //hearts restored
+    },
+    cursedWind : {
+        enabled : false,
+        tier : 0,
+        tierThresholds : [4, 5, 7, 8],
+        cursedRestored : [2, 4, 6, 8],  //cursed hearts restored
+    },
+    createHealth : {
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 6],
-        tierValues : [10, 8, 6, 4],  //enemies killed for health
+        enemiesToKill : [10, 8, 6, 4],  //enemies killed for health
     },
-    powerPlaceFlowers : {
+    placeFlowers : {
         enabled : false,
         tier : 0,
-        tierThresholds : [1, 3, 5, 8],  //pretend it scaled (does nothing)
-        tierValues : [1, 1, 1, 1],      //doesn't actually do anything
+        tierThresholds : [1, 3, 5, 8],  //pretend it scales (does nothing)
     },
-    powerFlowersFire : {
+    flowersFire : {
         enabled : false,
         tier : 0,
-        tierThresholds : [1, 3, 5, 8],
-        tierValues : [0.2, 0.3, 0.4, 0.5],  //damage of fire from flowers
+        tierThresholds : [4, 6, 7, 8],
+        fireDamage : [0.2, 0.3, 0.4, 0.5],  //damage of fire from flowers
     },
 }
 
 
-usedLife = false
-enemiesKilled = 0
+usedSecondWind = false;
+enemiesKilled = 0;
 
 sword = instance_create_layer(x, y, "Player", oSword);
 

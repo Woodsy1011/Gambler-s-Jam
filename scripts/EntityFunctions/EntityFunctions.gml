@@ -8,38 +8,25 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 	enemyHealth -= _damage;
 	if enemyHealth <= 0
 	{
-		if instance_exists(oPlayer)
+		//heal player if they have that artefact
+		if (instance_exists(oPlayer) && oPlayer.artefacts.createHealth.enabled)
 		{
-			if oPlayer.powerCreateHealth10
-			{
-				oPlayer.enemiesKilled += 1
-				
-				if oPlayer.powerCreateHealth5
-				{
-					if oPlayer.enemiesKilled >= 5
-					{
-						oPlayer.enemiesKilled = 0
-						instance_create_layer(x,y,"Player",oHealthCapsule)
-					}
-				}
-				else
-				{
-					if oPlayer.enemiesKilled >= 10
-					{
-						oPlayer.enemiesKilled = 0
-						instance_create_layer(x,y,"Player",oHealthCapsule)
-					}
-				}
+			oPlayer.enemiesKilled += 1;
+			//every n without resetting enemiesKilled - so if it was 8, this would trigger on 8, 16, 24, 32 etc.
+			if oPlayer.enemiesKilled mod oPlayer.artefacts.createHealth.enemiesToKill[oPlayer.artefacts.createHealth.tier - 1] == 0 {
+				instance_create_layer(x,y,"Player",oHealthCapsule);
 			}
 		}
 		audio_play_sound(KillEnemy,0,false)
 		if instance_exists(oPlayer)
 		{
-			if oPlayer.powerEnemiesExplode = true
+			if oPlayer.artefacts.enemiesExplode.enabled
 			{
-				var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
-				_explosion.canDamagePlayer = false
-				_explosion.sprite_index = sPlayerExplosion
+				var _explosion = instance_create_layer(x,y,"Enemies", oExplosion);
+				_explosion.canDamagePlayer = false;
+				_explosion.sprite_index = sPlayerExplosion;
+				_explosion.image_xscale = oPlayer.artefacts.enemiesExplode.explosionRadius[oPlayer.artefacts.enemiesExplode.tier - 1];
+				_explosion.image_yscale = oPlayer.artefacts.enemiesExplode.explosionRadius[oPlayer.artefacts.enemiesExplode.tier - 1];
 			}
 		}
 		instance_destroy()

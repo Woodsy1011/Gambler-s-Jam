@@ -23,7 +23,7 @@ if chasePlayer = true
 	{
 		if instance_exists(oPlayer)
 		{
-			if oPlayer.powerDeflectBullets = false
+			if oPlayer.artefacts.deflectBullets.enabled = false
 			{
 				instance_create_layer(x,y,"Enemies", oExplosion, {
 					image_xscale : explosionSize,
@@ -38,7 +38,7 @@ if chasePlayer = true
 			{
 				trigger_hitstop(8);
 				camera_shake(4, 10, 0.4)
-				var bulletSpeed = fireSpeed
+				var bulletSpeed = fireSpeed * oPlayer.artefacts.deflectBullets.bulletSpeed[oPlayer.artefacts.deflectBullets.tier - 1];
 				var bullet = instance_create_layer(x,y,"Player",oPlayerBullet)
 				var bulletDir = dir + 180
 				bullet.x_vel = lengthdir_x(bulletSpeed, bulletDir);

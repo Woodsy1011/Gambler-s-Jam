@@ -13,7 +13,7 @@ if global.pause == false && global.hitstop == false
 	{
 		var hit = line_check_tile_collision(x, y, oPlayer.x, oPlayer.y)
 
-		if hit = noone
+		if hit = false
 		{
 			releaseFireTimer++
 		
