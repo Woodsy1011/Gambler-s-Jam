@@ -11,7 +11,7 @@ if global.pause == false && global.hitstop == false
 	#region
 	if attackActive = true
 	{
-		var hit = collision_line(x,y,oPlayer.x,oPlayer.y, pWall,false,false)
+		var hit = line_check_tile_collision(x, y, oPlayer.x, oPlayer.y)
 
 		if hit = noone
 		{

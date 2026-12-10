@@ -1,6 +1,6 @@
 if global.pause = false
 {
-if place_meeting(x,y,oWall)
+if check_tile_collision(x, y)
 {
 	instance_destroy()
 }
@@ -11,7 +11,7 @@ draw_light_radial(c_blue, x - 3, y - 3, 12);
 
 if sprite_index = sEnemyFireBall
 {
-	if place_meeting(x,y,pWall)
+	if check_tile_collision(x, y)
 	{
 		var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
 		_explosion.image_xscale = explosionSize

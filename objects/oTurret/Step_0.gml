@@ -15,7 +15,7 @@ if global.pause == false && global.hitstop == false
 	
 	if instance_exists(oPlayer)
 	{	
-		var hit = collision_line(x,y,oPlayer.x,oPlayer.y, pWall,false,false)
+		var hit = line_check_tile_collision(x, y, oPlayer.x, oPlayer.y)
 		
 		//fire at player if line of sight
 		if hit = noone
