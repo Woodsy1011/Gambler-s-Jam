@@ -1,18 +1,18 @@
 menu = audio_create_sync_group(false);
 audio_play_in_sync_group(menu, sndCrank_Up_That_Menu);
-audio_sound_gain(sndCrank_Up_That_Menu, 1, 0);
+audio_sound_gain(sndCrank_Up_That_Menu, 0.4, 0);
 
 menu_loop = audio_create_sync_group(false);
 audio_play_in_sync_group(menu_loop, sndCrank_Up_That_Menu_Loop);
-audio_sound_gain(sndCrank_Up_That_Menu_Loop, 1, 0);
+audio_sound_gain(sndCrank_Up_That_Menu_Loop, 0.4, 0);
 
 RE = audio_create_sync_group(false);
 audio_play_in_sync_group(RE, sndRampage_Eleven);
-audio_sound_gain(sndRampage_Eleven, 1, 0);
+audio_sound_gain(sndRampage_Eleven, 0.4, 0);
 
 RE_loop = audio_create_sync_group(false);
 audio_play_in_sync_group(RE_loop, sndRampage_Eleven_Loop);
-audio_sound_gain(sndRampage_Eleven_Loop, 1, 0);
+audio_sound_gain(sndRampage_Eleven_Loop, 0.4, 0);
 
 if global.songvariant = 0{
 if !looping{
