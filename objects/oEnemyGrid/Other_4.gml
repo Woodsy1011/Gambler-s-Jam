@@ -31,8 +31,7 @@ if (!variable_global_exists("ignore_tiles")) {
 
 for (var i = 0; i < _w; i++) {
     for (var j = 0; j < _h; j++) {         
-        var _tile_data = tilemap_get(_level_map, i / 2, j / 2);         
-        show_debug_message(_tile_data)
+        var _tile_data = tilemap_get(_level_map, i / 2, j / 2);
         
         var _allowed = false;
         for (var k = 0; k < array_length(global.ignore_tiles); k++) {
@@ -42,7 +41,6 @@ for (var i = 0; i < _w; i++) {
         }
         
         if (!_allowed) {
-            show_debug_message(string("banned a tile at {0}, {1}", i, j)) 
             mp_grid_add_cell(global.mp_grid, i, j);
         }
     }

@@ -95,7 +95,7 @@ function line_check_tile_collision(_x1, _y1, _x2, _y2) {
                 }
             }
         }
-        show_debug_message(_tile_data)
+		
         //if it collides with anything that isn't set to ignore, go back
         var _allowed = false;
         for (var j = 0; j < array_length(global.ignore_tiles); j++) {

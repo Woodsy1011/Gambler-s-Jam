@@ -11,7 +11,7 @@ if instance_exists(oPlayer)
 {
 	var hit = line_check_tile_collision(x, y, oPlayer.x, oPlayer.y)
 
-	if hit = noone
+	if hit == false
 	{
 		if attackActive = true and attackStart = false
 		{
