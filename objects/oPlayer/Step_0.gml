@@ -95,8 +95,10 @@ if global.pause == false && global.hitstop == false
 			//-----Attack-----
 			#region
 			if (_attack_input && attackDelay <= 0) {
-				sword.trigger_attack = true;
 				attackDelay = maxattackDelay * attack_speed_mult;
+				for (var i = 0; i < array_length(swords); i++) {
+					swords[i].trigger_attack = true;
+				}
 				
 				//fire bullets. probably quite inefficient but i dont really care
 				if artefacts.shootBullets.enabled
@@ -145,6 +147,19 @@ if global.pause == false && global.hitstop == false
 				camera_shake(8, 20, 0.4);
 			}
 			
+			
+			//-----Swords-----
+			if (sword_count < artefacts.multiSword.tier + 1) {
+				var _sword;
+				while (sword_count < artefacts.multiSword.tier + 1) {
+					_sword = instance_create_layer(x, y, "Player", oSword);
+					_sword.sword_id = array_length(swords) + 1;
+					array_push(swords, _sword);
+					sword_count++
+				}
+			}
+			
+			
 			//Timer reducing invulnerability
 			#region
 			if (invulnerableTimer > 0)
@@ -186,7 +201,9 @@ if global.pause == false && global.hitstop == false
 				{
 					audio_play_sound(PlayerDie,0,false)
 					instance_destroy();
-					instance_destroy(oSword);
+					for (var i = 0; i < array_length(swords); i++) {
+						instance_destroy(swords[i]);
+					}
 					instance_create_layer(0, 0, "Managers", oDeathMenu)
 				}
 			}

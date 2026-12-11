@@ -5,12 +5,14 @@ if (trigger_attack) {
 	target_side *= -1;
 	attack_timer = attack_timer_max;
 	slash = instance_create_layer(x, y, "Player", oSwordSlash);
+	slash.sword = id;
 	if oPlayer.artefacts.fireRange.enabled = true
 	{
 		fireSlash = instance_create_layer(x, y, "Player", oSwordSlashFire);
 		fireSlash.image_alpha = 0;
 		fireSlash.image_xscale = oPlayer.artefacts.fireRange.fireRange[oPlayer.artefacts.fireRange.tier - 1];
 		fireSlash.image_yscale = oPlayer.artefacts.fireRange.fireRange[oPlayer.artefacts.fireRange.tier - 1];
+		fireSlash.sword = id;
 		slash.sprite_index = sPlayerSwordSlashFire;
 		slash.mask_index = sPlayerSwordSlash;
 	}
@@ -34,6 +36,8 @@ if (instance_exists(oPlayer)) {
 		}
 	
 		image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
+		angle_offset = 360 / oPlayer.sword_count * sword_id;
+		image_angle += angle_offset;
 	}
 } else {
 	instance_destroy();

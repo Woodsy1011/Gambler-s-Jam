@@ -32,7 +32,7 @@ artefacts = {
 		name : "Shoot\nbullets",		//name of the struct as seen on cards
 		name2 : "shootBullets",			//actual name of the struct
 		iconIndex : 0,					//what frame of sArtefactSymbols to draw
-        enabled : false,					//whether this upgrade is enabled or not
+        enabled : false,				//whether this upgrade is enabled or not
         tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
@@ -154,6 +154,15 @@ artefacts = {
         tierThresholds : [4, 6, 7, 8],
         fireDamage : [0.2, 0.3, 0.4, 0.5],  //damage of fire from flowers
     },
+	multiSword : {
+		name : "Multi Sword",
+		name2 : "multiSword",
+		iconIndex : 14,
+        enabled : true,
+        tier : 4,
+        tierThresholds : [3, 5, 7, 9],
+        swordNumber : [1, 2, 3, 4],  //number of extra swords
+	}
 }
 
 //artefacts that are available from the start.
@@ -176,8 +185,9 @@ artefact_reroll = 0
 heal_hearts = 0
 
 
-
-sword = instance_create_layer(x, y, "Player", oSword);
+sword_count = 1;
+swords = [instance_create_layer(x, y, "Player", oSword)];
+swords[0].sword_id = 1;
 
 enum states {
 	normal,
