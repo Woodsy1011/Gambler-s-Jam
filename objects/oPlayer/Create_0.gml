@@ -15,7 +15,7 @@ bulletSpeed = 8
 
 playerHealth = 12
 corruptHearts = 0
-playerHealthMax = 12
+playerHealthMax = 12 - corruptHearts
 invulnerable = false
 invulnerableTimer = 0
 invulnerableTimerMax = 40

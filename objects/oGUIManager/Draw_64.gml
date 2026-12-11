@@ -1,5 +1,5 @@
 //start vignette timer if player loses health
-if (instance_exists(oPlayer) && prev_player_health > oPlayer.playerHealth) {
+if (instance_exists(oPlayer) && prev_player_health > oPlayer.playerHealth) && !instance_exists(oGambleManager){
 	vignette_timer = vignette_timer_max;
 }
 
@@ -18,6 +18,9 @@ if (instance_exists(oPlayer)) and global.pause = false and !instance_exists(oGam
 	
 	for (var i = 11; i > 0; i--) {
 		draw_sprite(sHeartSegment, oPlayer.playerHealth <= i, _heart_x + _segment_xoff + (22 * i), _heart_y + _segment_yoff);
+	}
+	for (var j = oPlayer.corruptHearts; j > 0; j--){
+		draw_sprite(sHeartSegment, 2, (_heart_x + _segment_xoff + (22 * 11)) - (j*22) + 22, _heart_y + _segment_yoff);
 	}
 	
 	draw_sprite(sHeart, 0, _heart_x, _heart_y);
