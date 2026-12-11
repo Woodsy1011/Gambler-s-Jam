@@ -24,3 +24,7 @@ deleteCards = function()
 	instance_destroy(card_3)
 	instance_destroy()
 }
+randomise();
+randomise();
+randomise();
+randomise();

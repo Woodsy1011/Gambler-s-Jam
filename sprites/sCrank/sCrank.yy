@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"GUI",
-    "path":"folders/Sprites/GUI.yy",
+    "name":"Artefacts",
+    "path":"folders/Sprites/GUI/Artefacts.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

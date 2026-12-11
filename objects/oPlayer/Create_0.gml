@@ -29,63 +29,72 @@ damageFlashTimerMax = 12;
 
 artefacts = {
     shootBullets : {					//an individual artefact upgrade
-		name : "shootBullets",			//Name of the struct
-        enabled : false,					//whether this upgrade is enabled or not
-        tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
+		name : "Shoot\nbullets",			//name of the struct
+		iconIndex : 0,					//what frame of sArtefactSymbols to draw
+        enabled : true,					//whether this upgrade is enabled or not
+        tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
     bulletsExplode : {
-		name : "bulletsExplode",	
-        enabled : false,
-        tier : 0,
+		name : "Bullets\nExplode",
+		iconIndex : 1,
+        enabled : true,
+        tier : 4,
         tierThresholds : [4, 5, 7, 9],
         explosionRadius : [0.8, 1, 1.2, 1.4],  //radius of explosions
     },
     fireSword : {
-		name : "fireSword",	
+		name : "Fire Attack",	
+		iconIndex : 2,
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 7],
         fireDamage : [0.2, 0.3, 0.4, 0.5],  //damage of fire from sword
     },
     fireRange : {
-		name : "fireRange",	
+		name : "Fire Range",	
+		iconIndex : 3,
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 6, 9],
         fireRange : [1, 1.4, 2, 3],  //range of fire sweep
     },
     deflectBullets : {
-		name : "deflectBullets",	
+		name : "Reflect\nbullets",	
+		iconIndex : 4,
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 7],
         bulletSpeed : [1, 1.5, 2, 3],  //multiply speed of bullets. maybe damage too ?
     },
     playerRoll : {
-		name : "playerRoll",	
+		name : "Roll",
+		iconIndex : 5,	
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 7],
         rollDistance : [1, 1.5, 2, 3],  //multiply distance of roll
     },
     rollBomb : {
-		name : "rollBomb",	
+		name : "Bomb rush",
+		iconIndex : 6,
         enabled : false,
         tier : 0,
         tierThresholds : [2, 4, 6, 8],
         bombChance : [25, 50, 75, 100],  //chance to create a bomb
     },
     enemiesExplode : {
-		name : "enemiesExplode",	
+		name : "Enemies\nExplode",
+		iconIndex : 7,	
         enabled : false,
         tier : 0,
         tierThresholds : [3, 5, 7, 9],
         explosionRadius : [1, 1.2, 1.5, 2],  //radius of explosions
     },
     chargeAttack : {
-		name : "chargeAttack",	
+		name : "Charge\nAttack",
+		iconIndex : 8,
         enabled : false,
         tier : 0,
         tierThresholds : [3, 5, 7, 9],
@@ -93,34 +102,39 @@ artefacts = {
 		//might need cooldown and damage changes too
     },
     secondWind : {
-		name : "secondWind",	
+		name : "Second Wind",
+		iconIndex : 9,	
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 6, 9],
         heartsRestored : [6, 8, 10, 12],  //hearts restored
     },
     cursedWind : {
-		name : "cursedWind",	
+		name : "Cursed Wind",	
+		iconIndex : 10,
         enabled : false,
         tier : 0,
         tierThresholds : [4, 5, 7, 8],
         cursedRestored : [2, 4, 6, 8],  //cursed hearts restored
     },
     createHealth : {
-		name : "createHealth",	
+		name : "Enemies\ndrop health",	
+		iconIndex : 11,
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 6],
         enemiesToKill : [10, 8, 6, 4],  //enemies killed for health
     },
     placeFlowers : {
-		name : "placeFlowers",	
+		name : "Place flowers",
+		iconIndex : 12,	
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 8],  //pretend it scales (does nothing)
     },
     flowersFire : {
-		name : "flowersFire",	
+		name : "Fire flowers",
+		iconIndex : 13,	
         enabled : false,
         tier : 0,
         tierThresholds : [4, 6, 7, 8],

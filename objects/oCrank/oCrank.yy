@@ -9,8 +9,8 @@
   "name":"oCrank",
   "overriddenProperties":[],
   "parent":{
-    "name":"Managers",
-    "path":"folders/Objects/Managers.yy",
+    "name":"Artefacts",
+    "path":"folders/Objects/Managers/Artefacts.yy",
   },
   "parentObjectId":null,
   "persistent":false,

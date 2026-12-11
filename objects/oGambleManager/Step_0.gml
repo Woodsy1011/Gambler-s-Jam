@@ -53,51 +53,29 @@ if instance_exists(confirmButton)
 		}
 		
 		
+		var _card_offset = 200;
+		
 		//Creates cards corresponding the artifacts selected and their tiers
-		card_1 = instance_create_layer(game_width/2 - 200,game_height/2,"Managers", oArtefactCard)
-		card_1.artefactName = selectedArtefacts[0].name
-		card_1.artefactTier = tiers[0]
-		card_1.asignTier()
-		card_1.asignSymbol()
-		show_debug_message(card_1.artefactName)
+		card_1 = instance_create_layer(game_width/2 - _card_offset,game_height/2,"Managers", oArtefactCard);
+		card_1.artefactType = selectedArtefacts[0];
+		card_1.artefactTier = tiers[0];
+		card_1.artefactName = selectedArtefacts[0].name;
+		card_1.image_index = tiers[0] - 1;
+		card_1.symbol_index = selectedArtefacts[0].iconIndex;
 		
-		for (var c1 = 0; c1 < array_length(oPlayer.available_artefacts); c1++)
-		{
-			if selectedArtefacts[0] = oPlayer.available_artefacts[c1]
-			{
-				card_1.artefactType = c1
-			}
-		}
+		card_2 = instance_create_layer(game_width/2,game_height/2,"Managers", oArtefactCard);
+		card_2.artefactType = selectedArtefacts[1];
+		card_2.artefactTier = tiers[1];
+		card_2.artefactName = selectedArtefacts[1].name;
+		card_2.image_index = tiers[1] - 1;
+		card_2.symbol_index = selectedArtefacts[1].iconIndex;
 		
-		card_2 = instance_create_layer(game_width/2,game_height/2,"Managers", oArtefactCard)
-		card_2.artefactName = selectedArtefacts[1].name
-		card_2.artefactTier = tiers[1]
-		card_2.asignTier()
-		card_2.asignSymbol()
-		show_debug_message(card_2.artefactName)
-		
-		for (var c2 = 0; c2 < array_length(oPlayer.available_artefacts); c2++)
-		{
-			if selectedArtefacts[1] = oPlayer.available_artefacts[c2]
-			{
-				card_1.artefactType = c2
-			}
-		}
-		
-		card_3 = instance_create_layer(game_width/2 + 200,game_height/2,"Managers", oArtefactCard)
-		card_3.artefactName = selectedArtefacts[2].name
-		card_3.artefactTier = tiers[2]
-		card_3.asignTier()
-		card_3.asignSymbol()
-		show_debug_message(card_3.artefactName)
-		
-		for (var c3 = 0; c3 < array_length(oPlayer.available_artefacts); c3++)
-		{
-			if selectedArtefacts[2] = oPlayer.available_artefacts[c3]
-			{
-				card_1.artefactType = c3
-			}
-		}
+		card_3 = instance_create_layer(game_width/2 + _card_offset,game_height/2,"Managers", oArtefactCard);
+		card_3.artefactType = selectedArtefacts[2];
+		card_3.artefactTier = tiers[2];
+		card_3.artefactName = selectedArtefacts[2].name;
+		card_3.image_index = tiers[2] - 1;
+		card_3.symbol_index  = selectedArtefacts[2].iconIndex;
 	}
 }
 
