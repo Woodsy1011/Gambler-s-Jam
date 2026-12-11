@@ -10,7 +10,7 @@ if (vignette_timer > 0) {
 }
 
 //draw hearts and bars
-if (instance_exists(oPlayer)) and global.pause = false {
+if (instance_exists(oPlayer)) and global.pause = false and !instance_exists(oGambleManager){
 	var _heart_x = 4;
 	var _heart_y = 4;
 	var _segment_xoff = 53;
