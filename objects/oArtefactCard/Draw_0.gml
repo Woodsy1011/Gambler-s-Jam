@@ -15,7 +15,7 @@ draw_sprite(sArtefactSymbols, symbolIndex, _surf_w / 2, _surf_h / 2);
 
 //draw name
 draw_set_halign(fa_center);
-draw_set_halign(fa_middle);
+draw_set_valign(fa_top);
 draw_set_font(global.pixel_font);
 draw_text(_surf_w / 2, _surf_h / 2 + 39, string(artefactName));
 draw_set_halign(fa_left);

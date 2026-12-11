@@ -114,8 +114,8 @@ artefacts = {
 		name : "Second Wind",
 		name2 : "secondWind",
 		iconIndex : 9,	
-        enabled : true,
-        tier : 1,
+        enabled : false,
+        tier : 0,
         tierThresholds : [1, 3, 6, 9],
         heartsRestored : [6, 8, 10, 12],  //hearts restored
     },
@@ -123,8 +123,8 @@ artefacts = {
 		name : "Cursed Wind",	
 		name2 : "cursedWind",
 		iconIndex : 10,
-        enabled : true,
-        tier : 1,
+        enabled : false,
+        tier : 0,
         tierThresholds : [4, 5, 7, 8],
         cursedRestored : [2, 3, 4, 5],  //cursed hearts restored
     },
@@ -158,8 +158,8 @@ artefacts = {
 		name : "Multi Sword",
 		name2 : "multiSword",
 		iconIndex : 14,
-        enabled : true,
-        tier : 4,
+        enabled : false,
+        tier : 0,
         tierThresholds : [3, 5, 7, 9],
         swordNumber : [1, 2, 3, 4],  //number of extra swords
 	}
@@ -170,7 +170,7 @@ artefacts = {
 //enter rotation e.g. Second Wind gets replaced with Cursed Wind
 available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerDash,
 						artefacts.enemiesExplode, artefacts.chargeAttack, artefacts.secondWind, artefacts.createHealth,
-						artefacts.placeFlowers];
+						artefacts.placeFlowers, artefacts.multiSword];
 
 bulletAngleOffset = 12;
 usedSecondWind = false;
@@ -201,6 +201,7 @@ swords[0].sword_id = 1;
 enum states {
 	normal,
 	in_shop,
+	in_upgrades,
 }
 
 player_state = states.normal;

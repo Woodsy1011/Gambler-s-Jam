@@ -75,6 +75,10 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 				oPlayer.artefacts.flowersFire.enabled = true;
 				oPlayer.artefacts.flowersFire.tier = artefactTier;
 			break;
+			case "multiSword":
+				oPlayer.artefacts.multiSword.enabled = true;
+				oPlayer.artefacts.multiSword.tier = artefactTier;
+			break;
 		}
 		
 		

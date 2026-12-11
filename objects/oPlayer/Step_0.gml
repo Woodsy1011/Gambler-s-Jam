@@ -353,15 +353,22 @@ if global.pause == false && global.hitstop == false
 		break;
 		
 		
-		
-		
 		//---------- IN SHOP STATE ----------//
 		case states.in_shop:
-			//nothing cos no shop
 			image_speed = 0
 			image_index = 0
 			sprite_index = sPlayerIdleChibiVersion
 		break;
+		
+		
+		//---------- IN UPGRADES STATE ----------//
+		case states.in_upgrades:
+			image_speed = 0
+			image_index = 0
+			image_alpha = 0
+			sprite_index = sPlayerIdleChibiVersion
+		break;
+
 	}
 }
 else
