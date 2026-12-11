@@ -66,6 +66,7 @@
     {"id":{"name":"oButtonGamble","path":"objects/oButtonGamble/oButtonGamble.yy",},},
     {"id":{"name":"oButtonMainMenu","path":"objects/oButtonMainMenu/oButtonMainMenu.yy",},},
     {"id":{"name":"oButtonPlay","path":"objects/oButtonPlay/oButtonPlay.yy",},},
+    {"id":{"name":"oButtonReroll","path":"objects/oButtonReroll/oButtonReroll.yy",},},
     {"id":{"name":"oButtonResume","path":"objects/oButtonResume/oButtonResume.yy",},},
     {"id":{"name":"oCameraManager","path":"objects/oCameraManager/oCameraManager.yy",},},
     {"id":{"name":"oCrank","path":"objects/oCrank/oCrank.yy",},},

@@ -167,6 +167,16 @@ bulletAngleOffset = 12;
 usedSecondWind = false;
 enemiesKilled = 0;
 
+//----------Upgrades----------
+move_speed_mult = 1
+sword_damage_mult = 1
+sword_range_mult = 1
+attack_speed_mult = 2 //Attack speed is already greater since it would get better the lower it is
+artefact_reroll = 0
+heal_hearts = 0
+
+
+
 sword = instance_create_layer(x, y, "Player", oSword);
 
 enum states {

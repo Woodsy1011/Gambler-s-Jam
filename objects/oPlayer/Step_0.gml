@@ -26,12 +26,12 @@ if global.pause == false && global.hitstop == false
 			//-----X Velocity-----
 			#region
 			//accelerate up to move_speed
-			if (_hinput != 0 && abs(x_vel) < move_speed) {
+			if (_hinput != 0 && abs(x_vel) < (move_speed*move_speed_mult)) {
 				x_vel += move_acceleration * _hinput;
 				
 				//max out speed
-				if (abs(x_vel) > move_speed) {
-					x_vel = move_speed * sign(x_vel);
+				if (abs(x_vel) > (move_speed*move_speed_mult)) {
+					x_vel = (move_speed*move_speed_mult) * sign(x_vel);
 				}
 				
 			//decelerate down to 0
@@ -48,12 +48,12 @@ if global.pause == false && global.hitstop == false
 			//-----Y Velocity-----
 			#region
 			//accelerate up to move_speed
-			if (_vinput != 0 && abs(y_vel) < move_speed) {
+			if (_vinput != 0 && abs(y_vel) < (move_speed*move_speed_mult)) {
 				y_vel += move_acceleration * _vinput;
 				
 				//max out speed
-				if (abs(y_vel) > move_speed) {
-					y_vel = move_speed * sign(y_vel);
+				if (abs(y_vel) > (move_speed*move_speed_mult)) {
+					y_vel = (move_speed*move_speed_mult) * sign(y_vel);
 				}
 			
 			//decelerate down to 0
@@ -96,7 +96,7 @@ if global.pause == false && global.hitstop == false
 			#region
 			if (_attack_input && attackDelay <= 0) {
 				sword.trigger_attack = true;
-				attackDelay = maxattackDelay;
+				attackDelay = maxattackDelay * attack_speed_mult;
 				
 				//fire bullets. probably quite inefficient but i dont really care
 				if artefacts.shootBullets.enabled

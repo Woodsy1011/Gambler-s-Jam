@@ -119,7 +119,7 @@ enemyDamage = function()
 				//flash white when hit
 				damageFlashTimer = damageFlashTimerMax;
 				show_debug_message("Sword Damage")
-				damage_enemy(oPlayer, 1, enemyKnockbackForce, enemyKBStunnedTime);
+				damage_enemy(oPlayer, (1*oPlayer.sword_damage_mult), enemyKnockbackForce, enemyKBStunnedTime);
 				trigger_hitstop(5);
 				if instance_exists(oPlayer)
 				{
