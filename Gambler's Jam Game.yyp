@@ -58,6 +58,7 @@
     {"id":{"name":"fMenu","path":"fonts/fMenu/fMenu.yy",},},
     {"id":{"name":"fSmall","path":"fonts/fSmall/fSmall.yy",},},
     {"id":{"name":"oArtefactCard","path":"objects/oArtefactCard/oArtefactCard.yy",},},
+    {"id":{"name":"oArtefactSymbol","path":"objects/oArtefactSymbol/oArtefactSymbol.yy",},},
     {"id":{"name":"oButtonExit","path":"objects/oButtonExit/oButtonExit.yy",},},
     {"id":{"name":"oButtonGamble","path":"objects/oButtonGamble/oButtonGamble.yy",},},
     {"id":{"name":"oButtonMainMenu","path":"objects/oButtonMainMenu/oButtonMainMenu.yy",},},
