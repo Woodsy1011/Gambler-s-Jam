@@ -104,22 +104,24 @@ if global.pause == false && global.hitstop == false
 				if artefacts.shootBullets.enabled
 				{
 					for (var i = 0; i < artefacts.shootBullets.bulletsToFire[artefacts.shootBullets.tier - 1]; i++) {
-						var bulletSpeed = 7
-						var bullet = instance_create_layer(x,y,"Player",oPlayerBullet)
-						var dir = point_direction(x, y, mouse_x, mouse_y);
-						switch artefacts.shootBullets.bulletsToFire[artefacts.shootBullets.tier - 1] {
-							case 2:
-								dir += (i == 0 ? -bulletAngleOffset / 2 : bulletAngleOffset / 2);
-							break;
-							case 3:
-								dir += bulletAngleOffset * (i - 1);
-							break;
-							case 5:
-								dir += bulletAngleOffset * (i - 2);
-							break;
+						for (var j = 0; j < sword_count; j++) {
+							var bulletSpeed = 7
+							var bullet = instance_create_layer(x,y,"Player",oPlayerBullet)
+							var dir = point_direction(x, y, mouse_x, mouse_y) + swords[j].angle_offset;
+							switch artefacts.shootBullets.bulletsToFire[artefacts.shootBullets.tier - 1] {
+								case 2:
+									dir += (i == 0 ? -bulletAngleOffset / 2 : bulletAngleOffset / 2);
+								break;
+								case 3:
+									dir += bulletAngleOffset * (i - 1);
+								break;
+								case 5:
+									dir += bulletAngleOffset * (i - 2);
+								break;
+							}
+							bullet.x_vel = lengthdir_x(bulletSpeed, dir);
+							bullet.y_vel = lengthdir_y(bulletSpeed, dir);
 						}
-						bullet.x_vel = lengthdir_x(bulletSpeed, dir);
-						bullet.y_vel = lengthdir_y(bulletSpeed, dir);
 					}
 				}
 				audio_play_sound(SwordSound,0,false,1,0,choose(1.2,1.5,1.7,2))
