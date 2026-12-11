@@ -32,7 +32,7 @@ artefacts = {
 		name : "Shoot\nbullets",		//name of the struct as seen on cards
 		name2 : "shootBullets",			//actual name of the struct
 		iconIndex : 0,					//what frame of sArtefactSymbols to draw
-        enabled : true,				//whether this upgrade is enabled or not
+        enabled : true,  				//whether this upgrade is enabled or not
         tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
@@ -73,18 +73,18 @@ artefacts = {
         tierThresholds : [1, 3, 5, 7],
         bulletSpeed : [1, 1.5, 2, 3],  //multiply speed of bullets. maybe damage too ?
     },
-    playerRoll : {
-		name : "Roll",
-		name2 : "playerRoll",
+    playerDash : {
+		name : "Dash",
+		name2 : "playerDash",
 		iconIndex : 5,	
-        enabled : false,
-        tier : 0,
+        enabled : true,
+        tier : 3,
         tierThresholds : [1, 3, 5, 7],
-        rollDistance : [1, 1.5, 2, 3],  //multiply distance of roll
+        dashDistance : [1, 1.2, 1.5, 1.8],  //multiply distance of dash
     },
-    rollBomb : {
+    dashBomb : {
 		name : "Bomb rush",
-		name2 : "rollBomb",
+		name2 : "dashBomb",
 		iconIndex : 6,
         enabled : false,
         tier : 0,
@@ -168,13 +168,22 @@ artefacts = {
 //artefacts that are available from the start.
 //these get removed once you've bought them, and new ones can
 //enter rotation e.g. Second Wind gets replaced with Cursed Wind
-available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerRoll,
+available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerDash,
 						artefacts.enemiesExplode, artefacts.chargeAttack, artefacts.secondWind, artefacts.createHealth,
 						artefacts.placeFlowers];
 
 bulletAngleOffset = 12;
 usedSecondWind = false;
 enemiesKilled = 0;
+
+is_dashing = false;
+dash_calculated = false;
+dash_speed = 16;
+time_dashing = 0;
+dash_base_deceleration = 0.9;	//ideally ~1/50th the dash speed
+dash_end_deceleration = 1.25;	//rarely used but should be higher
+do_dash_effect = true;
+prev_positions = [];	//holds previous player positions for dash effect
 
 //----------Upgrades----------
 move_speed_mult = 1

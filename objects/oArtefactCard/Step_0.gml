@@ -36,14 +36,14 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 				oPlayer.artefacts.deflectBullets.enabled = true;
 				oPlayer.artefacts.deflectBullets.tier = artefactTier;
 			break;
-			case "playerRoll":
-				oPlayer.artefacts.playerRoll.enabled = true;
-				oPlayer.artefacts.playerRoll.tier = artefactTier;
-				array_push(oPlayer.available_artefacts, oPlayer.artefacts.rollBomb);
+			case "playerDash":
+				oPlayer.artefacts.playerDash.enabled = true;
+				oPlayer.artefacts.playerDash.tier = artefactTier;
+				array_push(oPlayer.available_artefacts, oPlayer.artefacts.dashBomb);
 			break;
-			case "rollBomb":
-				oPlayer.artefacts.rollBomb.enabled = true;
-				oPlayer.artefacts.rollBomb.tier = artefactTier;
+			case "dashBomb":
+				oPlayer.artefacts.dashBomb.enabled = true;
+				oPlayer.artefacts.dashBomb.tier = artefactTier;
 			break;
 			case "enemiesExplode":
 				oPlayer.artefacts.enemiesExplode.enabled = true;

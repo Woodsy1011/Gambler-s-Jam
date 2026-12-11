@@ -11,6 +11,7 @@ if global.pause == false && global.hitstop == false
 			var _vinput = keyboard_check(ord("S")) - keyboard_check(ord("W"));
 			
 			var _attack_input = bool(mouse_check_button_pressed(mb_left) + keyboard_check_pressed(vk_space));
+			var _dash_input = bool(mouse_check_button_pressed(mb_right) + keyboard_check_pressed(vk_shift)) * artefacts.playerDash.enabled;
 			#endregion
 			
 			
@@ -22,50 +23,161 @@ if global.pause == false && global.hitstop == false
 				_vinput /= magnitude;
 			}
 			#endregion
-				
-			//-----X Velocity-----
-			#region
-			//accelerate up to move_speed
-			if (_hinput != 0 && abs(x_vel) < (move_speed*move_speed_mult)) {
-				x_vel += move_acceleration * _hinput;
-				
-				//max out speed
-				if (abs(x_vel) > (move_speed*move_speed_mult)) {
-					x_vel = (move_speed*move_speed_mult) * sign(x_vel);
-				}
-				
-			//decelerate down to 0
-			} else {
-				x_vel -= move_deceleration * sign(x_vel);
-				
-				//set speed to 0
-				if (abs(x_vel) < move_deceleration) {
-					x_vel = 0;
-				}
-			}
-			#endregion
 			
-			//-----Y Velocity-----
-			#region
-			//accelerate up to move_speed
-			if (_vinput != 0 && abs(y_vel) < (move_speed*move_speed_mult)) {
-				y_vel += move_acceleration * _vinput;
-				
-				//max out speed
-				if (abs(y_vel) > (move_speed*move_speed_mult)) {
-					y_vel = (move_speed*move_speed_mult) * sign(y_vel);
-				}
 			
-			//decelerate down to 0
-			} else {
-				y_vel -= move_deceleration * sign(y_vel);
+			//----------Regular walking movement----------
+			if (!_dash_input && !is_dashing) {
 				
-				//set speed to 0
-				if (abs(y_vel) < move_deceleration) {
-					y_vel = 0;
+				//-----X Velocity-----
+				#region
+				//accelerate up to move_speed
+				if (_hinput != 0 && abs(x_vel) < (move_speed*move_speed_mult)) {
+					x_vel += move_acceleration * _hinput;
+					
+					//max out speed
+					if (abs(x_vel) > (move_speed*move_speed_mult)) {
+						x_vel = (move_speed*move_speed_mult) * sign(x_vel);
+					}
+					
+				//decelerate down to 0
+				} else {
+					x_vel -= move_deceleration * sign(x_vel);
+					
+					//set speed to 0
+					if (abs(x_vel) < move_deceleration) {
+						x_vel = 0;
+					}
 				}
+				#endregion
+				
+				//-----Y Velocity-----
+				#region
+				//accelerate up to move_speed
+				if (_vinput != 0 && abs(y_vel) < (move_speed*move_speed_mult)) {
+					y_vel += move_acceleration * _vinput;
+					
+					//max out speed
+					if (abs(y_vel) > (move_speed*move_speed_mult)) {
+						y_vel = (move_speed*move_speed_mult) * sign(y_vel);
+					}
+				
+				//decelerate down to 0
+				} else {
+					y_vel -= move_deceleration * sign(y_vel);
+					
+					//set speed to 0
+					if (abs(y_vel) < move_deceleration) {
+						y_vel = 0;
+					}
+				}
+				#endregion
+				
+				
+				
+			//---------- dashing ---------- 
+			} else {
+				
+				if (_dash_input && !is_dashing && artefacts.playerDash.enabled) {
+					is_dashing = true;
+					do_dash_effect = true;
+					dash_calculated = false;
+					time_dashing = 0;
+				}
+				
+				//brief invulnerability
+				if (time_dashing <= 10 + artefacts.playerDash.tier) {
+					invulnerable = true;
+					invulnerableTimer = 2;
+				}
+				
+				//initial velocity calculation
+				if (!dash_calculated) {
+					dash_calculated = true;
+					dash_speed = 16 * artefacts.playerDash.dashDistance[artefacts.playerDash.tier - 1];
+					dash_base_deceleration = 0.9 * artefacts.playerDash.dashDistance[artefacts.playerDash.tier - 1];
+					dash_end_deceleration = 1.25 * artefacts.playerDash.dashDistance[artefacts.playerDash.tier - 1];
+					
+					//regular keyboard input
+					x_vel = _hinput * dash_speed;
+					y_vel = _vinput * dash_speed;
+					
+					image_xscale = x_vel != 0 ? -sign(x_vel) : image_xscale;
+				}
+				
+				
+				//regular dashing
+				if (time_dashing <= 20) {
+					var dir = point_direction(x, y, x + x_vel, y + y_vel);
+					x_vel -= lengthdir_x(dash_base_deceleration, dir);
+					y_vel -= lengthdir_y(dash_base_deceleration, dir);
+					
+					if (abs(x_vel) <= dash_base_deceleration) {
+						x_vel = 0;
+					}
+					if (abs(y_vel) <= dash_base_deceleration) {
+						y_vel = 0;
+					}
+				
+				//after enough time, transition to normal movement
+				} else {
+					var dir = point_direction(x, y, x + x_vel, y + y_vel);
+					x_vel -= lengthdir_x(dash_end_deceleration, dir);
+					y_vel -= lengthdir_y(dash_end_deceleration, dir);
+					
+					//allow movement if both velocity vectors are sufficiently low
+					if (abs(max(abs(x_vel), abs(y_vel))) < 1 + (max(abs(x_vel), abs(y_vel)) - min(abs(x_vel), abs(y_vel)))) {
+						//horizontal movement
+						if (_hinput != 0) {
+							x_vel += lengthdir_x(dash_end_deceleration, dir);
+							x_vel += _hinput * ((_hinput == sign(x_vel) || x_vel = 0) ? move_acceleration : move_deceleration);	//decelerates if trying to go in other direction
+							x_vel = clamp(x_vel, -move_speed / magnitude, move_speed / magnitude);	//normalise velocities
+						
+						//block movement
+						} else {
+							x_vel = 0;
+							x = round(x);
+						}
+						
+						//vertical movement
+						if (_vinput != 0) {
+							y_vel += lengthdir_y(dash_end_deceleration, dir);
+							y_vel += _vinput * ((_vinput == sign(y_vel) || y_vel = 0) ? move_acceleration : move_deceleration);	//decelerates if trying to go in other direction
+							y_vel = clamp(y_vel, -move_speed / magnitude, move_speed / magnitude);	//normalise velocities
+						
+						//block movement
+						} else {
+							y_vel = 0;
+							y = round(y);
+						}
+					}
+				}
+				
+				//stop dashing after 50 frames, or 10 if trying to move
+				if (time_dashing >= 50 || (((_hinput) != 0 || abs(_vinput) != 0)) && time_dashing >= 10) {
+					is_dashing = false;
+					dash_calculated = false;
+				}
+				
+				//dash effect
+				if ((time_dashing < 6 || time_dashing % 2 == 0)) {
+					if (array_length(prev_positions) > 0) {
+						if (x != prev_positions[array_length(prev_positions) - 1][0] || y != prev_positions[array_length(prev_positions) - 1][1]) {
+							array_push(prev_positions, [x, y, image_xscale]);
+						}
+					} else {
+						array_push(prev_positions, [x, y, image_xscale]);
+					}
+				}
+				
+				
 			}
-			#endregion
+			
+			time_dashing++;
+			if (time_dashing >= 12 || (!is_dashing && time_dashing >= 30)) {
+				do_dash_effect = false;
+			}
+			
+			
 			
 			//-----Collision / Movement-----
 			#region

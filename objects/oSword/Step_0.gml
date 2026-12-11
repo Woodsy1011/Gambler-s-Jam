@@ -6,6 +6,10 @@ if (trigger_attack) {
 	attack_timer = attack_timer_max;
 	slash = instance_create_layer(x, y, "Player", oSwordSlash);
 	slash.sword = id;
+	if (oPlayer.artefacts.fireSword.enabled) {
+		slash.sprite_index = sPlayerSwordSlashFire;
+		slash.mask_index = sPlayerSwordSlash;
+	}
 	if oPlayer.artefacts.fireRange.enabled = true
 	{
 		fireSlash = instance_create_layer(x, y, "Player", oSwordSlashFire);
