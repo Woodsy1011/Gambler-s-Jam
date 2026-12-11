@@ -15,11 +15,11 @@ if instance_exists(confirmButton)
 		var selectableArtefacts = []
 		var selectedArtefacts = []
 		
-		//Checks if first threshold is within gambled range
+		//Checks if first threshold is within gambled range and places it into an array it it does
 		for (var p = 0; p < array_length(oPlayer.available_artefacts); p++)
 		{
 			var currentArtefact = oPlayer.available_artefacts[p]
-			if currentArtefact.tierThresholds[0] >= heartsGambled
+			if currentArtefact.tierThresholds[0] <= heartsGambled
 			{
 				array_push(selectableArtefacts, currentArtefact)
 			}
@@ -58,13 +58,16 @@ if instance_exists(confirmButton)
 		var card_1 = instance_create_layer(game_width/2 - 200,game_height/2,"Managers", oArtefactCard)
 		card_1.artefactType = selectedArtefacts[0]
 		card_1.artefactTier = tiers[0]
+		card_1.asignTier()
 		
 		var card_2 = instance_create_layer(game_width/2,game_height/2,"Managers", oArtefactCard)
 		card_2.artefactType = selectedArtefacts[1]
 		card_2.artefactTier = tiers[1]
+		card_2.asignTier()
 		
 		var card_3 = instance_create_layer(game_width/2 + 200,game_height/2,"Managers", oArtefactCard)
 		card_3.artefactType = selectedArtefacts[2]
 		card_3.artefactTier = tiers[2]
+		card_3.asignTier()
 	}
 }
