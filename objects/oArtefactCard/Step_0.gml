@@ -1,16 +1,92 @@
 var _mx = device_mouse_x_to_gui(0);
 var _my = device_mouse_y_to_gui(0);
 
-show_debug_message(string("{0}, {1}", _mx, _my))
-
 var _w = sprite_get_width(sprite_index);
 var _h = sprite_get_height(sprite_index);
 
 if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
+	//get bigger on hover
 	if (image_xscale < hover_size) {
 		image_xscale += hover_size_inc;
 		image_yscale += hover_size_inc;
 	}
+	
+	if (mouse_check_button_pressed(mb_left)) {
+		oPlayer.player_state = states.normal;
+
+		switch artefactType.name2 {
+			case "shootBullets":
+				oPlayer.artefacts.shootBullets.enabled = true;
+				oPlayer.artefacts.shootBullets.tier = artefactTier;
+				array_push(oPlayer.available_artefacts, oPlayer.artefacts.bulletsExplode);
+			break;
+			case "bulletsExplode":
+				oPlayer.artefacts.bulletsExplode.enabled = true;
+				oPlayer.artefacts.bulletsExplode.tier = artefactTier;
+			break;
+			case "fireSword":
+				oPlayer.artefacts.fireSword.enabled = true;
+				oPlayer.artefacts.fireSword.tier = artefactTier;
+				array_push(oPlayer.available_artefacts, oPlayer.artefacts.fireRange);
+			break;
+			case "fireRange":
+				oPlayer.artefacts.fireRange.enabled = true;
+				oPlayer.artefacts.fireRange.tier = artefactTier;
+			break;
+			case "deflectBullets":
+				oPlayer.artefacts.deflectBullets.enabled = true;
+				oPlayer.artefacts.deflectBullets.tier = artefactTier;
+			break;
+			case "playerRoll":
+				oPlayer.artefacts.playerRoll.enabled = true;
+				oPlayer.artefacts.playerRoll.tier = artefactTier;
+				array_push(oPlayer.available_artefacts, oPlayer.artefacts.rollBomb);
+			break;
+			case "rollBomb":
+				oPlayer.artefacts.rollBomb.enabled = true;
+				oPlayer.artefacts.rollBomb.tier = artefactTier;
+			break;
+			case "enemiesExplode":
+				oPlayer.artefacts.enemiesExplode.enabled = true;
+				oPlayer.artefacts.enemiesExplode.tier = artefactTier;
+			break;
+			case "chargeAttack":
+				oPlayer.artefacts.chargeAttack.enabled = true;
+				oPlayer.artefacts.chargeAttack.tier = artefactTier;
+			break;
+			case "secondWind":
+				oPlayer.artefacts.secondWind.enabled = true;
+				oPlayer.artefacts.secondWind.tier = artefactTier;
+				array_push(oPlayer.available_artefacts, oPlayer.artefacts.cursedWind);
+			break;
+			case "cursedWind":
+				oPlayer.artefacts.cursedWind.enabled = true;
+				oPlayer.artefacts.cursedWind.tier = artefactTier;
+			break;
+			case "createHealth":
+				oPlayer.artefacts.createHealth.enabled = true;
+				oPlayer.artefacts.createHealth.tier = artefactTier;
+			break;
+			case "placeFlowers":
+				oPlayer.artefacts.placeFlowers.enabled = true;
+				oPlayer.artefacts.placeFlowers.tier = artefactTier;
+				array_push(oPlayer.available_artefacts, oPlayer.artefacts.flowersFire);
+			break;
+			case "flowersFire":
+				oPlayer.artefacts.flowersFire.enabled = true;
+				oPlayer.artefacts.flowersFire.tier = artefactTier;
+			break;
+		}
+		
+		
+		array_delete(oPlayer.available_artefacts,artefactIndex,1)
+		
+		if instance_exists(oGambleManager)
+		{
+			oGambleManager.deleteCards()
+		}
+	}
+	
 } else if (image_xscale > 1) {
 	image_xscale -= hover_size_inc;
 	image_yscale -= hover_size_inc;

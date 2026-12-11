@@ -29,23 +29,26 @@ damageFlashTimerMax = 12;
 
 artefacts = {
     shootBullets : {					//an individual artefact upgrade
-		name : "Shoot\nbullets",			//name of the struct
+		name : "Shoot\nbullets",		//name of the struct as seen on cards
+		name2 : "shootBullets",			//actual name of the struct
 		iconIndex : 0,					//what frame of sArtefactSymbols to draw
-        enabled : true,					//whether this upgrade is enabled or not
-        tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
+        enabled : false,					//whether this upgrade is enabled or not
+        tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
     bulletsExplode : {
 		name : "Bullets\nExplode",
+		name2 : "bulletsExplode",
 		iconIndex : 1,
-        enabled : true,
-        tier : 4,
+        enabled : false,
+        tier : 0,
         tierThresholds : [4, 5, 7, 9],
         explosionRadius : [0.8, 1, 1.2, 1.4],  //radius of explosions
     },
     fireSword : {
 		name : "Fire Attack",	
+		name2 : "fireSword",
 		iconIndex : 2,
         enabled : false,
         tier : 0,
@@ -54,6 +57,7 @@ artefacts = {
     },
     fireRange : {
 		name : "Fire Range",	
+		name2 : "fireRange",
 		iconIndex : 3,
         enabled : false,
         tier : 0,
@@ -62,6 +66,7 @@ artefacts = {
     },
     deflectBullets : {
 		name : "Reflect\nbullets",	
+		name2 : "deflectBullets",
 		iconIndex : 4,
         enabled : false,
         tier : 0,
@@ -70,6 +75,7 @@ artefacts = {
     },
     playerRoll : {
 		name : "Roll",
+		name2 : "playerRoll",
 		iconIndex : 5,	
         enabled : false,
         tier : 0,
@@ -78,6 +84,7 @@ artefacts = {
     },
     rollBomb : {
 		name : "Bomb rush",
+		name2 : "rollBomb",
 		iconIndex : 6,
         enabled : false,
         tier : 0,
@@ -86,6 +93,7 @@ artefacts = {
     },
     enemiesExplode : {
 		name : "Enemies\nExplode",
+		name2 : "enemiesExplode",
 		iconIndex : 7,	
         enabled : false,
         tier : 0,
@@ -94,6 +102,7 @@ artefacts = {
     },
     chargeAttack : {
 		name : "Charge\nAttack",
+		name2 : "chargeAttack",
 		iconIndex : 8,
         enabled : false,
         tier : 0,
@@ -103,6 +112,7 @@ artefacts = {
     },
     secondWind : {
 		name : "Second Wind",
+		name2 : "secondWind",
 		iconIndex : 9,	
         enabled : false,
         tier : 0,
@@ -111,6 +121,7 @@ artefacts = {
     },
     cursedWind : {
 		name : "Cursed Wind",	
+		name2 : "cursedWind",
 		iconIndex : 10,
         enabled : false,
         tier : 0,
@@ -119,6 +130,7 @@ artefacts = {
     },
     createHealth : {
 		name : "Enemies\ndrop health",	
+		name2 : "createHealth",
 		iconIndex : 11,
         enabled : false,
         tier : 0,
@@ -126,14 +138,16 @@ artefacts = {
         enemiesToKill : [10, 8, 6, 4],  //enemies killed for health
     },
     placeFlowers : {
-		name : "Place flowers",
+		name : "Place\nflowers",
+		name2 : "placeFlowers",
 		iconIndex : 12,	
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 8],  //pretend it scales (does nothing)
     },
     flowersFire : {
-		name : "Fire flowers",
+		name : "Fire\nflowers",
+		name2 : "flowersFire",
 		iconIndex : 13,	
         enabled : false,
         tier : 0,
@@ -148,7 +162,6 @@ artefacts = {
 available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerRoll,
 						artefacts.enemiesExplode, artefacts.chargeAttack, artefacts.secondWind, artefacts.createHealth,
 						artefacts.placeFlowers];
-
 
 bulletAngleOffset = 12;
 usedSecondWind = false;

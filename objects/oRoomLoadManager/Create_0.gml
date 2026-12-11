@@ -150,8 +150,6 @@ function create_doorway(_dir, _x, _y) {
 		case "up":
 			_door_w = 6;
 			_door_h = 3;
-			show_debug_message("goind up")
-			
 			for (var k = 0; k < _door_w; k++) {
 				for (var l = 0; l < _door_h; l++) {
 					_tile_data = door_data[0][k][l];
@@ -162,8 +160,6 @@ function create_doorway(_dir, _x, _y) {
 		case "down":
 			_door_w = 6;
 			_door_h = 2;
-			show_debug_message("goind down")
-			
 			for (var k = 0; k < _door_w; k++) {
 				for (var l = 0; l < _door_h; l++) {
 					_tile_data = door_data[1][k][l];
@@ -174,8 +170,6 @@ function create_doorway(_dir, _x, _y) {
 		case "left":
 			_door_w = 2;
 			_door_h = 5;
-			show_debug_message("goind left")
-			
 			for (var k = 0; k < _door_w; k++) {
 				for (var l = 0; l < _door_h; l++) {
 					_tile_data = door_data[2][k][l];
@@ -187,8 +181,6 @@ function create_doorway(_dir, _x, _y) {
 		case "right":
 			_door_w = 2;
 			_door_h = 5;
-			show_debug_message("goind roight")
-			
 			for (var k = 0; k < _door_w; k++) {
 				for (var l = 0; l < _door_h; l++) {
 					_tile_data = door_data[3][k][l];

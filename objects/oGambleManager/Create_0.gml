@@ -16,15 +16,10 @@ card_3 = noone
 
 deleteCards = function()
 {
-	instance_destroy(card_1.symbol)
 	instance_destroy(card_1)
-	instance_destroy(card_2.symbol)
 	instance_destroy(card_2)
-	instance_destroy(card_3.symbol)
 	instance_destroy(card_3)
 	instance_destroy()
 }
-randomise();
-randomise();
-randomise();
+
 randomise();

@@ -11,7 +11,7 @@ draw_clear_alpha(c_black, 0);
 draw_sprite(sprite_index, image_index, _surf_w / 2, _surf_h / 2 + 20);
 
 //draw symbol
-draw_sprite(sArtefactSymbols, symbol_index, _surf_w / 2, _surf_h / 2);
+draw_sprite(sArtefactSymbols, symbolIndex, _surf_w / 2, _surf_h / 2);
 
 //draw name
 draw_set_halign(fa_center);
