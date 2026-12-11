@@ -7,7 +7,6 @@ if right_input > 0
 	{
 		image_angle = image_angle - 32
 		gambleHearts += 1
-		show_debug_message(gambleHearts)
 	}
 }
 
@@ -17,6 +16,5 @@ if left_input > 0
 	{
 		image_angle = image_angle + 32
 		gambleHearts -= 1
-		show_debug_message(gambleHearts)
 	}
 }

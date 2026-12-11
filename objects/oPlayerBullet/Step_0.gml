@@ -23,6 +23,14 @@ if (sprite_index = sEnemyFireBall || oPlayer.artefacts.bulletsExplode.enabled)
 	}
 }
 
+if oPlayer.artefacts.bulletsExplode.enabled = false
+{
+	if check_tile_collision(x, y)
+	{
+		instance_destroy()
+	}
+}
+
 if instance_exists(oPlayer)
 {
 	if oPlayer.artefacts.bulletsExplode.enabled = true
@@ -38,4 +46,5 @@ if instance_exists(oPlayer)
 			instance_destroy();
 		}
 	}
+
 }
