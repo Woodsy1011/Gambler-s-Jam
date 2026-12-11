@@ -222,6 +222,9 @@ if global.pause == false && global.hitstop == false
 		//---------- IN SHOP STATE ----------//
 		case states.in_shop:
 			//nothing cos no shop
+			image_speed = 0
+			image_index = 0
+			sprite_index = sPlayerIdleChibiVersion
 		break;
 	}
 }

@@ -21,17 +21,20 @@ if (attack_timer > 0) {
 }
 
 if (instance_exists(oPlayer)) {
-	x = oPlayer.x;
-	y = oPlayer.y;
+	if oPlayer.player_state = states.normal
+	{
+		x = oPlayer.x;
+		y = oPlayer.y;
 	
-	if (side != target_side) {
-		side += side_swap_speed * sign(target_side);
-		if (abs(side) > abs(target_side)) {
-			side = target_side;
+		if (side != target_side) {
+			side += side_swap_speed * sign(target_side);
+			if (abs(side) > abs(target_side)) {
+				side = target_side;
+			}
 		}
-	}
 	
-	image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
+		image_angle = point_direction(x, y, mouse_x, mouse_y) - 90 + (side * side_angle_diff);
+	}
 } else {
 	instance_destroy();
 }

@@ -12,7 +12,6 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 	}
 	
 	if (mouse_check_button_pressed(mb_left)) {
-		oPlayer.player_state = states.normal;
 
 		switch artefactType.name2 {
 			case "shootBullets":
@@ -80,6 +79,8 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 		
 		
 		array_delete(oPlayer.available_artefacts,artefactIndex,1)
+		oPlayer.player_state = states.normal;
+		oPlayer.image_speed = 1
 		
 		if instance_exists(oGambleManager)
 		{
