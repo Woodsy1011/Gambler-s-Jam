@@ -167,14 +167,19 @@ if global.pause == false && global.hitstop == false
 				if artefacts.secondWind.enabled = true and usedSecondWind = false
 				{
 					usedSecondWind = true
-					playerHealth = artefacts.secondWind.heartsRestored[artefacts.secondWind.tier - 1];
-					
 					//heal cursed hearts
 					if artefacts.cursedWind.enabled = true {
 						corruptHearts -= artefacts.cursedWind.cursedRestored[artefacts.cursedWind.tier - 1];
+						playerHealthMax += artefacts.cursedWind.cursedRestored[artefacts.cursedWind.tier - 1];
 						if corruptHearts < 0 {
 							corruptHearts = 0
 						}
+					}
+					//heal hearts
+					playerHealth = artefacts.secondWind.heartsRestored[artefacts.secondWind.tier - 1];
+					if playerHealth > playerHealthMax
+					{
+						playerHealth = playerHealthMax
 					}
 				}
 				else

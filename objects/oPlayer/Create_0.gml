@@ -114,8 +114,8 @@ artefacts = {
 		name : "Second Wind",
 		name2 : "secondWind",
 		iconIndex : 9,	
-        enabled : false,
-        tier : 0,
+        enabled : true,
+        tier : 1,
         tierThresholds : [1, 3, 6, 9],
         heartsRestored : [6, 8, 10, 12],  //hearts restored
     },
@@ -123,10 +123,10 @@ artefacts = {
 		name : "Cursed Wind",	
 		name2 : "cursedWind",
 		iconIndex : 10,
-        enabled : false,
-        tier : 0,
+        enabled : true,
+        tier : 1,
         tierThresholds : [4, 5, 7, 8],
-        cursedRestored : [2, 4, 6, 8],  //cursed hearts restored
+        cursedRestored : [2, 3, 4, 5],  //cursed hearts restored
     },
     createHealth : {
 		name : "Enemies\ndrop health",	

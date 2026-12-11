@@ -1,2 +1,4 @@
 shopActive = false
-depth = 120
+depth = 99
+instance_create_layer(x + 64,y,"Managers",oSlotMachine)
+drawText = false
