@@ -1,0 +1,1 @@
+draw_sprite_tiled(sRoomTransition,image_index,x,y)

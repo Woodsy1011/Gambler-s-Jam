@@ -12,5 +12,4 @@ if image_index >= 19
 if image_index <= 0 and room = room_target
 {
 	instance_destroy()
-	show_debug_message("Correct destroy")
 }
