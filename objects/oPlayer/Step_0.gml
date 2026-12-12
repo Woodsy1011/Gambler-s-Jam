@@ -26,6 +26,7 @@ if global.pause == false && global.hitstop == false
 			
 			
 			//----------Regular walking movement----------
+			#region
 			if (!_dash_input && !is_dashing) {
 				
 				//-----X Velocity-----
@@ -176,7 +177,7 @@ if global.pause == false && global.hitstop == false
 			if (time_dashing >= 12 || (!is_dashing && time_dashing >= 30)) {
 				do_dash_effect = false;
 			}
-			
+			#endregion
 			
 			
 			//-----Collision / Movement-----

@@ -1,5 +1,9 @@
+if instance_exists(oPlayer)
+{
+if oPlayer.player_state = states.normal
+{
 //start vignette timer if player loses health
-if (instance_exists(oPlayer) && prev_player_health > oPlayer.playerHealth) && !instance_exists(oGambleManager){
+if prev_player_health > oPlayer.playerHealth and !instance_exists(oRoomTransitionManager){
 	vignette_timer = vignette_timer_max;
 }
 
@@ -10,7 +14,7 @@ if (vignette_timer > 0) {
 }
 
 //draw hearts and bars
-if (instance_exists(oPlayer)) and global.pause = false and !instance_exists(oGambleManager) and room != UpgradeRoom{
+if global.pause = false{
 	var _heart_x = 4;
 	var _heart_y = 4;
 	var _segment_xoff = 53;
@@ -31,4 +35,6 @@ if (instance_exists(oPlayer)) and global.pause = false and !instance_exists(oGam
 	
 	//for vignette
 	prev_player_health = oPlayer.playerHealth;
+}
+}
 }

@@ -26,7 +26,8 @@ if (attack_timer > 0) {
 	attack_timer--;
 }
 
-if (instance_exists(oPlayer)) {
+if (instance_exists(oPlayer))
+{
 	if oPlayer.player_state = states.normal
 	{
 		x = oPlayer.x;
@@ -43,7 +44,9 @@ if (instance_exists(oPlayer)) {
 		angle_offset = 360 / oPlayer.sword_count * sword_id;
 		image_angle += angle_offset;
 	}
-} else {
+} 
+else
+{
 	instance_destroy();
 }
 }

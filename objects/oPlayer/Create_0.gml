@@ -13,7 +13,7 @@ maxattackDelay = 10
 
 bulletSpeed = 8
 
-playerHealth = 12
+playerHealth = 5
 corruptHearts = 0
 playerHealthMax = 12 - corruptHearts
 invulnerable = false

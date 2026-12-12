@@ -18,6 +18,7 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2))
 	{
 		if selected = false
 		{
+			audio_play_sound(UpgradeSelected,0,false)
 			if oUpgradesManager.selected < oUpgradesManager.max_selection
 			{
 				selected = true
@@ -59,6 +60,7 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2))
 		else
 		{
 			selected = false
+			audio_play_sound(UpgradeDeselected,0,false)
 			oUpgradesManager.selected -= 1
 			switch upgradeType
 			{
