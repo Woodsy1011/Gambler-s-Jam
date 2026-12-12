@@ -128,6 +128,7 @@
     {"id":{"name":"shdBlackToAlphaShape","path":"shaders/shdBlackToAlphaShape/shdBlackToAlphaShape.yy",},},
     {"id":{"name":"shdBlackToAlphaSprite","path":"shaders/shdBlackToAlphaSprite/shdBlackToAlphaSprite.yy",},},
     {"id":{"name":"shdColourReplace","path":"shaders/shdColourReplace/shdColourReplace.yy",},},
+    {"id":{"name":"BulletDestroyed","path":"sounds/BulletDestroyed/BulletDestroyed.yy",},},
     {"id":{"name":"ButtonSelect","path":"sounds/ButtonSelect/ButtonSelect.yy",},},
     {"id":{"name":"EnemyDamage","path":"sounds/EnemyDamage/EnemyDamage.yy",},},
     {"id":{"name":"Explosion","path":"sounds/Explosion/Explosion.yy",},},
@@ -198,8 +199,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"RoomOfRooms","path":"rooms/RoomOfRooms/RoomOfRooms.yy",},},
     {"roomId":{"name":"Test","path":"rooms/Test/Test.yy",},},
+    {"roomId":{"name":"RoomOfRooms","path":"rooms/RoomOfRooms/RoomOfRooms.yy",},},
     {"roomId":{"name":"UpgradeRoom","path":"rooms/UpgradeRoom/UpgradeRoom.yy",},},
     {"roomId":{"name":"MainMenu","path":"rooms/MainMenu/MainMenu.yy",},},
     {"roomId":{"name":"Level","path":"rooms/Level/Level.yy",},},

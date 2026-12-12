@@ -33,7 +33,7 @@ if global.pause == false && global.hitstop == false
 				#region
 				//accelerate up to move_speed
 				if (_hinput != 0 && abs(x_vel) < (move_speed*move_speed_mult)) {
-					x_vel += move_acceleration * _hinput;
+					x_vel += move_acceleration * _hinput * move_speed_mult;
 					
 					//max out speed
 					if (abs(x_vel) > (move_speed*move_speed_mult)) {
@@ -42,10 +42,10 @@ if global.pause == false && global.hitstop == false
 					
 				//decelerate down to 0
 				} else {
-					x_vel -= move_deceleration * sign(x_vel);
+					x_vel -= move_deceleration * sign(x_vel) * move_speed_mult;
 					
 					//set speed to 0
-					if (abs(x_vel) < move_deceleration) {
+					if (abs(x_vel) < move_deceleration * move_speed_mult) {
 						x_vel = 0;
 					}
 				}
@@ -55,7 +55,7 @@ if global.pause == false && global.hitstop == false
 				#region
 				//accelerate up to move_speed
 				if (_vinput != 0 && abs(y_vel) < (move_speed*move_speed_mult)) {
-					y_vel += move_acceleration * _vinput;
+					y_vel += move_acceleration * _vinput ;
 					
 					//max out speed
 					if (abs(y_vel) > (move_speed*move_speed_mult)) {

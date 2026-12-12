@@ -29,6 +29,7 @@ if oPlayer.artefacts.bulletsExplode.enabled = false
 {
 	if check_tile_collision(x, y) || check_door_collision(x + x_vel, y)
 	{
+		audio_play_sound(BulletDestroyed,0,false,1,0,choose(0.9,1,1.1,1.2))
 		instance_destroy()
 	}
 }
