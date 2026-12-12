@@ -32,8 +32,8 @@ artefacts = {
 		name : "Shoot\nbullets",		//name of the struct as seen on cards
 		name2 : "shootBullets",			//actual name of the struct
 		iconIndex : 0,					//what frame of sArtefactSymbols to draw
-        enabled : true,  				//whether this upgrade is enabled or not
-        tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
+        enabled : false,  				//whether this upgrade is enabled or not
+        tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
@@ -41,8 +41,8 @@ artefacts = {
 		name : "Bullets\nExplode",
 		name2 : "bulletsExplode",
 		iconIndex : 1,
-        enabled : true,
-        tier : 4,
+        enabled : false,
+        tier : 0,
         tierThresholds : [4, 5, 7, 9],
         explosionRadius : [0.8, 1, 1.2, 1.4],  //radius of explosions
     },
@@ -77,8 +77,8 @@ artefacts = {
 		name : "Dash",
 		name2 : "playerDash",
 		iconIndex : 5,	
-        enabled : true,
-        tier : 3,
+        enabled : false,
+        tier : 0,
         tierThresholds : [1, 3, 5, 7],
         dashDistance : [1, 1.2, 1.5, 1.8],  //multiply distance of dash
     },
@@ -187,11 +187,22 @@ prev_positions = [];	//holds previous player positions for dash effect
 
 //----------Upgrades----------
 move_speed_mult = 1
+move_speed_number = 0
+
 sword_damage_mult = 1
+sword_damage_number = 0
+
 sword_range_mult = 1
-attack_speed_mult = 2 //Attack speed is already greater since it would get better the lower it is
+sword_range_number = 0
+
+attack_speed_div = 1
+attack_speed_number = 0
+
 artefact_reroll = 0
+artefact_reroll_number = 0
+
 heal_hearts = 0
+heal_hearts_number = 0
 
 
 sword_count = 1;

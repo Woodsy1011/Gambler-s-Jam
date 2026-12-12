@@ -207,7 +207,7 @@ if global.pause == false && global.hitstop == false
 			//-----Attack-----
 			#region
 			if (_attack_input && attackDelay <= 0) {
-				attackDelay = maxattackDelay * attack_speed_mult;
+				attackDelay = maxattackDelay/attack_speed_div;
 				for (var i = 0; i < array_length(swords); i++) {
 					swords[i].trigger_attack = true;
 				}
