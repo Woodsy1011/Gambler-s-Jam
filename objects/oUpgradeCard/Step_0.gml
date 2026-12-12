@@ -95,16 +95,22 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2))
 		}
 	}
 	
-} 
+} else if selected = true
+{
+	//get slightly smaller if selected but not hovered over
+	if (image_xscale != selected_size) {
+		image_xscale += hover_size_inc * sign(selected_size - image_xscale);
+		image_yscale += hover_size_inc * sign(selected_size - image_yscale);
+		
+		if (abs(selected_size - image_xscale) <= hover_size_inc / 2) {
+			image_xscale = selected_size;
+			image_yscale = selected_size;
+		}
+	}
+}
 else if (image_xscale > 1)
 {
 	image_xscale -= hover_size_inc;
 	image_yscale -= hover_size_inc;
-}
-
-if selected = true
-{
-	image_xscale = hover_size
-	image_yscale = hover_size
 }
 }

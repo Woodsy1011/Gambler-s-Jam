@@ -158,6 +158,7 @@ if (!loaded) {
 
 
 //reset
+/*
 if (keyboard_check(vk_space)) {
 	loaded = false;
 	audio_stop_sound(sndCrank_Up_That_Menu)

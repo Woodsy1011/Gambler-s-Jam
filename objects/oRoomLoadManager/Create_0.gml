@@ -156,6 +156,7 @@ function create_doorway(_dir, _x, _y) {
 					tilemap_set(_map_id, _tile_data, _x + k - (_door_w / 2), _y + l);
 				}
 			}
+			instance_create_layer(_x * tile_size, _y * tile_size + 86, "Doors", oDoorwayHorizontal);
 		break;
 		case "down":
 			_door_w = 6;
@@ -166,6 +167,7 @@ function create_doorway(_dir, _x, _y) {
 					tilemap_set(_map_id, _tile_data, _x + k - (_door_w / 2), _y + l);
 				}
 			}
+			instance_create_layer(_x * tile_size, _y * tile_size + 56, "Doors", oDoorwayHorizontal);
 		break;
 		case "left":
 			_door_w = 2;
@@ -176,6 +178,7 @@ function create_doorway(_dir, _x, _y) {
 					tilemap_set(_map_id, _tile_data, _x + k, _y + l - floor(_door_h / 2));
 				}
 			}
+			instance_create_layer(_x * tile_size + 47, _y * tile_size + 48, "Doors", oDoorwayVertical);
 		break;
 	
 		case "right":
@@ -187,6 +190,7 @@ function create_doorway(_dir, _x, _y) {
 					tilemap_set(_map_id, _tile_data, _x + k, _y + l - floor(_door_h / 2));
 				}
 			}
+			instance_create_layer(_x * tile_size + 17, _y * tile_size + 48, "Doors", oDoorwayVertical);
 		break;
 	}
 }
