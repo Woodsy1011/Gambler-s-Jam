@@ -11,6 +11,7 @@ global.mp_grid = mp_grid_create(0, 0, _w, _h, tile_size, tile_size)
 //Add solid instances to grid
 mp_grid_add_instances(global.mp_grid, oWall, false)
 mp_grid_add_instances(global.mp_grid, oSpike, false)
+mp_grid_add_instances(global.mp_grid, pDoorway, false)
  
 // Get the tilemap ID 
 var _level_map = layer_tilemap_get_id(layer_get_id("LevelTileset"));

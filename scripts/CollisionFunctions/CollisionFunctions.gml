@@ -114,3 +114,12 @@ function line_check_tile_collision(_x1, _y1, _x2, _y2) {
     
     return false;
 }
+
+
+//check door collisions
+function check_door_collision(_x, _y) {
+	if (!place_meeting(_x, _y, pDoorway) || instance_place(_x, _y, pDoorway).open) {
+		return false;
+	}
+	return true;
+}

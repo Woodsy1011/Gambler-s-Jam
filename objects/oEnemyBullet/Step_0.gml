@@ -1,6 +1,6 @@
 if global.pause == false && global.hitstop == false
 {
-	if check_tile_collision(x, y)
+	if check_tile_collision(x, y) || check_door_collision(x, y)
 	{
 		instance_destroy();
 	}

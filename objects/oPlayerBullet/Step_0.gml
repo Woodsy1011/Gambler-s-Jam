@@ -5,9 +5,10 @@ y += y_vel
 }
 draw_light_radial(c_blue, x - 3, y - 3, 12);
 
+//explode if fireball or player has artefact
 if (sprite_index = sEnemyFireBall || oPlayer.artefacts.bulletsExplode.enabled)
 {
-	if check_tile_collision(x, y)
+	if check_tile_collision(x, y) || check_door_collision(x, y)
 	{
 		var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
 		if (oPlayer.artefacts.bulletsExplode.enabled) {
@@ -23,28 +24,11 @@ if (sprite_index = sEnemyFireBall || oPlayer.artefacts.bulletsExplode.enabled)
 	}
 }
 
+//destroy if not
 if oPlayer.artefacts.bulletsExplode.enabled = false
 {
-	if check_tile_collision(x, y)
+	if check_tile_collision(x, y) || check_door_collision(x + x_vel, y)
 	{
 		instance_destroy()
 	}
-}
-
-if instance_exists(oPlayer)
-{
-	if oPlayer.artefacts.bulletsExplode.enabled = true
-	{
-		if place_meeting(x,y,pWall)
-		{
-			var _explosion = instance_create_layer(x,y,"Enemies", oExplosion)
-			
-			_explosion.image_xscale = explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
-			_explosion.image_yscale = explosionSize * oPlayer.artefacts.bulletsExplode.explosionRadius[oPlayer.artefacts.bulletsExplode.tier - 1];
-			_explosion.sprite_index = sPlayerExplosion
-			_explosion.canDamagePlayer = false
-			instance_destroy();
-		}
-	}
-
 }

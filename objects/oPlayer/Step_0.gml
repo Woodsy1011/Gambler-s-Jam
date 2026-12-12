@@ -208,25 +208,28 @@ if global.pause == false && global.hitstop == false
 			#endregion
 			
 			
+			
+			
+			
 			//-----Collision / Movement-----
 			#region
 			//X collision
-            if (!check_tile_collision(x + x_vel, y)) {
+            if (!check_tile_collision(x + x_vel, y) && !check_door_collision(x + x_vel, y)) {
 				x += x_vel;
 			} else {
-				while (!check_tile_collision(x + x_vel, y)) {
+				while (!check_tile_collision(x + x_vel, y) && !check_door_collision(x + x_vel, y)) {
 					x += sign(x_vel)
 				}
 				x_vel = 0;
 			}
 			
 			//Y collision
-			if (!check_tile_collision(x, y + y_vel)) {
+			if (!check_tile_collision(x, y + y_vel) && !check_door_collision(x, y + y_vel)) {
 				y += y_vel;
 			}
 			else
 			{
-				while (!check_tile_collision(x, y + y_vel)) {
+				while (!check_tile_collision(x, y + y_vel) && !check_door_collision(x, y + y_vel)) {
 					y += sign(y_vel);
 				}
 				y_vel = 0;

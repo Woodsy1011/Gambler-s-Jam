@@ -11,7 +11,9 @@ if chasePlayer = true
 {
 	x += fire_x_vel
 	y += fire_y_vel
-	if check_tile_collision(x, y)
+	
+	//explode if hit a wall or door
+	if check_tile_collision(x, y) || check_door_collision(x, y)
 	{
 		instance_create_layer(x,y,"Enemies", oExplosion, {
 			image_xscale : explosionSize,
@@ -19,6 +21,8 @@ if chasePlayer = true
 		});
 		instance_destroy();
 	}
+	
+	//destroy/explode/deflect if hit by sword
 	if place_meeting(x, y, oSwordSlash)
 	{
 		if instance_exists(oPlayer)
