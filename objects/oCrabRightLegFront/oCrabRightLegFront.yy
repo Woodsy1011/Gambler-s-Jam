@@ -27,10 +27,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"sCrabRightLegFront",
-    "path":"sprites/sCrabRightLegFront/sCrabRightLegFront.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }
