@@ -32,8 +32,8 @@ artefacts = {
 		name : "Shoot\nbullets",		//name of the struct as seen on cards
 		name2 : "shootBullets",			//actual name of the struct
 		iconIndex : 0,					//what frame of sArtefactSymbols to draw
-        enabled : true,  				//whether this upgrade is enabled or not
-        tier : 4,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
+        enabled : false,  				//whether this upgrade is enabled or not
+        tier : 0,						//current tier. 0 is not enabled, then 1, 2, 3 and 4
         tierThresholds : [3, 5, 6, 8],	//minimum hearts per tier - 3-4, 5-6, 7-8, 9+
         bulletsToFire : [1, 2, 3, 5],	//value that changes based on tier - here, the amount of bullets fired
     },
@@ -77,7 +77,7 @@ artefacts = {
 		name : "Dash",
 		name2 : "playerDash",
 		iconIndex : 5,	
-        enabled : true,
+        enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 7],
         dashDistance : [1, 1.2, 1.5, 1.8],  //multiply distance of dash

@@ -162,6 +162,25 @@ enemyDamage = function()
 			fireDamageIntervalTimer = fireDamageInterval;
 			damageFlashTimer = damageFlashTimerMax;
 			damage_enemy(oPlayer, fireDamage, 0, 0);
+			var particle_x = 1
+			var particle_y = 1
+			part_particles_create(global.sparks_particle_system, x - particle_x, y, global.sprk_part_small, 3);
+			part_particles_create(global.sparks_particle_system, x - particle_x, y, global.sprk_part_big, 2);
+			part_particles_create(global.sparks_particle_system, x, y + particle_y, global.sprk_part_ember, 1);
+			part_particles_create(global.sparks_particle_system, x, y + particle_y, global.sprk_part_small, 3);
+			part_particles_create(global.sparks_particle_system, x, y + particle_y, global.sprk_part_big, 2);
+			part_particles_create(global.sparks_particle_system, x + particle_x, y, global.sprk_part_small, 3);
+			part_particles_create(global.sparks_particle_system, x + particle_x, y, global.sprk_part_ember, 1);
+			part_particles_create(global.sparks_particle_system, x + particle_x, y, global.sprk_part_big, 2);
+			
+			part_particles_create(global.sparks_particle_system, x - particle_x - 2, y, global.sprk_part_small, 3);
+			part_particles_create(global.sparks_particle_system, x - particle_x - 2, y, global.sprk_part_big, 2);
+			part_particles_create(global.sparks_particle_system, x, y + particle_y + 2, global.sprk_part_ember, 1);
+			part_particles_create(global.sparks_particle_system, x, y + particle_y + 2, global.sprk_part_small, 3);
+			part_particles_create(global.sparks_particle_system, x, y + particle_y + 2, global.sprk_part_big, 2);
+			part_particles_create(global.sparks_particle_system, x + particle_x + 2, y, global.sprk_part_small, 3);
+			part_particles_create(global.sparks_particle_system, x + particle_x + 2, y, global.sprk_part_ember, 1);
+			part_particles_create(global.sparks_particle_system, x + particle_x + 2, y, global.sprk_part_big, 2);
 			//flash white when hit
 		}
 		

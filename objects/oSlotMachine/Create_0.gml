@@ -8,3 +8,20 @@ squash_x = 1
 squash_y = 1
 squash_angle = 0
 squashTime = 25
+
+part_x_distance = 20
+part_y_distance = -30
+part_y_offset = -5
+
+disappear = function()
+{
+	for (var i = 0; i < 4; i++)
+	{
+		part_particles_create(global.smoke_particle_system, x, y + (i*part_y_distance) + part_y_offset, global.smoke_part, 3);
+		part_particles_create(global.smoke_particle_system, x + part_x_distance, y + (i*part_y_distance) + part_y_offset, global.smoke_part, 3);
+		part_particles_create(global.smoke_particle_system, x - part_x_distance, y + (i*part_y_distance) + part_y_offset, global.smoke_part, 3);
+		part_particles_create(global.smoke_particle_system, x + part_x_distance * 2, y + (i*part_y_distance) + part_y_offset, global.smoke_part, 3);
+		part_particles_create(global.smoke_particle_system, x - part_x_distance * 2, y + (i*part_y_distance) + part_y_offset, global.smoke_part, 3);
+	}
+	instance_destroy()
+}

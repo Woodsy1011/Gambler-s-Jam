@@ -19,7 +19,7 @@ deleteCards = function()
 	instance_destroy(card_1)
 	instance_destroy(card_2)
 	instance_destroy(card_3)
-	instance_destroy(oSlotMachine)
+	oSlotMachine.disappear()
 	instance_destroy()
 }
 
