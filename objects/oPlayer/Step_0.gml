@@ -79,6 +79,34 @@ if global.pause == false && global.hitstop == false
 			} else {
 				
 				if (_dash_input && !is_dashing && artefacts.playerDash.enabled) {
+					if artefacts.dashBomb.enabled = true
+					{
+						if artefacts.dashBomb.tier = 1
+						{
+							if (irandom(99) < artefacts.dashBomb.bombChance[0])
+							{
+								instance_create_layer(x,y,"Enemies",oBomb)
+							}
+						}
+						if artefacts.dashBomb.tier = 2
+						{
+							if (irandom(99) < artefacts.dashBomb.bombChance[1])
+							{
+								instance_create_layer(x,y,"Enemies",oBomb)
+							}
+						}
+						if artefacts.dashBomb.tier = 3
+						{
+							if (irandom(99) < artefacts.dashBomb.bombChance[2])
+							{
+								instance_create_layer(x,y,"Enemies",oBomb)
+							}
+						}
+						if artefacts.dashBomb.tier = 4
+						{
+							instance_create_layer(x,y,"Enemies",oBomb)
+						}
+					}
 					is_dashing = true;
 					do_dash_effect = true;
 					dash_calculated = false;

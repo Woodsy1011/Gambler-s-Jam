@@ -13,7 +13,7 @@ maxattackDelay = 10
 
 bulletSpeed = 8
 
-playerHealth = 5
+playerHealth = 12
 corruptHearts = 0
 playerHealthMax = 12 - corruptHearts
 invulnerable = false
@@ -77,7 +77,7 @@ artefacts = {
 		name : "Dash",
 		name2 : "playerDash",
 		iconIndex : 5,	
-        enabled : false,
+        enabled : true,
         tier : 0,
         tierThresholds : [1, 3, 5, 7],
         dashDistance : [1, 1.2, 1.5, 1.8],  //multiply distance of dash
