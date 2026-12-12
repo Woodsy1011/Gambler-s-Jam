@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"sCrabHead",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":108,
   "bbox_left":14,
   "bbox_right":189,
-  "bbox_top":4,
+  "bbox_top":39,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

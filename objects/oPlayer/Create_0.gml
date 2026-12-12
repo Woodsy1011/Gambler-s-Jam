@@ -4,12 +4,12 @@ mask_index = sPlayerIdleChibiVersion
 
 playerScore = 0
 
-move_speed = 6.5;
+move_speed = 5;
 move_acceleration = 0.6;
 move_deceleration = 1.0;
 
 attackDelay = 0
-maxattackDelay = 10
+maxattackDelay = 20
 
 bulletSpeed = 8
 
@@ -56,13 +56,13 @@ artefacts = {
         fireDamage : [0.2, 0.3, 0.4, 0.5],  //damage of fire from sword
     },
     fireRange : {
-		name : "Fire Range",	
+		name : "Fire Range",
 		name2 : "fireRange",
 		iconIndex : 3,
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 6, 9],
-        fireRange : [1, 1.4, 2, 3],  //range of fire sweep
+        fireRange : [1, 1.3, 1.7, 2],  //range of fire sweep
     },
     deflectBullets : {
 		name : "Reflect\nbullets",	

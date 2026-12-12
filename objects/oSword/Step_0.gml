@@ -6,7 +6,8 @@ if (trigger_attack) {
 	attack_timer = attack_timer_max;
 	slash = instance_create_layer(x, y, "Player", oSwordSlash);
 	slash.sword = id;
-	if (oPlayer.artefacts.fireSword.enabled) {
+	if oPlayer.artefacts.fireSword.enabled = true
+	{
 		slash.sprite_index = sPlayerSwordSlashFire;
 		slash.mask_index = sPlayerSwordSlash;
 	}
@@ -32,6 +33,8 @@ if (instance_exists(oPlayer))
 	{
 		x = oPlayer.x;
 		y = oPlayer.y;
+		image_xscale = 1 * oPlayer.sword_range_mult
+		image_yscale = 1 * oPlayer.sword_range_mult
 	
 		if (side != target_side) {
 			side += side_swap_speed * sign(target_side);

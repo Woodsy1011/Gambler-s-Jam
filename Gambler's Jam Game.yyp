@@ -91,6 +91,7 @@
     {"id":{"name":"oCrabRightLegMiddle","path":"objects/oCrabRightLegMiddle/oCrabRightLegMiddle.yy",},},
     {"id":{"name":"oCrabRightPincer","path":"objects/oCrabRightPincer/oCrabRightPincer.yy",},},
     {"id":{"name":"oCrabRightPincerArm","path":"objects/oCrabRightPincerArm/oCrabRightPincerArm.yy",},},
+    {"id":{"name":"oCrabSpikes","path":"objects/oCrabSpikes/oCrabSpikes.yy",},},
     {"id":{"name":"oCrank","path":"objects/oCrank/oCrank.yy",},},
     {"id":{"name":"oDeathMenu","path":"objects/oDeathMenu/oDeathMenu.yy",},},
     {"id":{"name":"oDoorwayHorizontal","path":"objects/oDoorwayHorizontal/oDoorwayHorizontal.yy",},},
@@ -136,6 +137,7 @@
     {"id":{"name":"pDoorway","path":"objects/pDoorway/pDoorway.yy",},},
     {"id":{"name":"pEnemy","path":"objects/pEnemy/pEnemy.yy",},},
     {"id":{"name":"pWall","path":"objects/pWall/pWall.yy",},},
+    {"id":{"name":"CrabRoom","path":"rooms/CrabRoom/CrabRoom.yy",},},
     {"id":{"name":"Level","path":"rooms/Level/Level.yy",},},
     {"id":{"name":"MainMenu","path":"rooms/MainMenu/MainMenu.yy",},},
     {"id":{"name":"RoomOfRooms","path":"rooms/RoomOfRooms/RoomOfRooms.yy",},},
@@ -233,6 +235,7 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"CrabRoom","path":"rooms/CrabRoom/CrabRoom.yy",},},
     {"roomId":{"name":"Test","path":"rooms/Test/Test.yy",},},
     {"roomId":{"name":"RoomOfRooms","path":"rooms/RoomOfRooms/RoomOfRooms.yy",},},
     {"roomId":{"name":"UpgradeRoom","path":"rooms/UpgradeRoom/UpgradeRoom.yy",},},

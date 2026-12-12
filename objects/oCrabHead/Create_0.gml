@@ -1,23 +1,107 @@
 event_inherited();
 
 //----------Left Arm----------
-instance_create_layer(x - 112,y + 16,"Enemies", oCrabLeftPincer)
-instance_create_layer(x - 80,y,"Enemies", oCrabLeftPincerArm)
+clp = instance_create_layer(x - 112,y + 16,"Enemies", oCrabLeftPincer)
+clpa = instance_create_layer(x - 80,y,"Enemies", oCrabLeftPincerArm)
 
 //----------Right Arm----------
-instance_create_layer(x + 112,y + 16,"Enemies", oCrabRightPincer)
-instance_create_layer(x + 80,y,"Enemies", oCrabRightPincerArm)
+crp = instance_create_layer(x + 112,y + 16,"Enemies", oCrabRightPincer)
+crpa = instance_create_layer(x + 80,y,"Enemies", oCrabRightPincerArm)
 
 
 //----------Body----------
-instance_create_layer(x,y - 48,"Enemies", oCrabBody)
+cb = instance_create_layer(x,y - 48,"Enemies", oCrabBody)
 
 //----------Left Legs----------
-instance_create_layer(x - 80,y - 16,"Enemies", oCrabLeftLegFront)
-instance_create_layer(x - 96,y - 48,"Enemies", oCrabLeftLegMiddle)
-instance_create_layer(x - 80,y - 64,"Enemies", oCrabLeftLegBack)
+cllf = instance_create_layer(x - 80,y - 16,"Enemies", oCrabLeftLegFront)
+cllm = instance_create_layer(x - 96,y - 48,"Enemies", oCrabLeftLegMiddle)
+cllb = instance_create_layer(x - 80,y - 64,"Enemies", oCrabLeftLegBack)
 
 //----------Right Legs----------
-instance_create_layer(x + 80,y - 16,"Enemies", oCrabRightLegFront)
-instance_create_layer(x + 96,y - 48,"Enemies", oCrabRightLegMiddle)
-instance_create_layer(x + 80,y - 64,"Enemies", oCrabRightLegBack)
+crlf = instance_create_layer(x + 80,y - 16,"Enemies", oCrabRightLegFront)
+crlm = instance_create_layer(x + 96,y - 48,"Enemies", oCrabRightLegMiddle)
+crlb = instance_create_layer(x + 80,y - 64,"Enemies", oCrabRightLegBack)
+
+body_parts = [clp, clpa, crp, crpa, cb, cllf, cllm, cllb, crlf, crlm, crlb]
+
+
+attackActive = true
+attackStart = false
+
+//----------Sprint Attack----------
+#region
+sprint_timer = 0
+sprint_x_vel = 0;
+sprint_y_vel = 0;
+stuckRunning = false
+returnBack = false
+sprintSpeed = 7
+pause = false
+returnSpeed = 3
+targetX = 0
+targetY = 0
+
+
+sprint_to_player = function()
+{
+	x += sprint_x_vel
+	y += sprint_y_vel
+	limbs_follow()
+
+	if check_tile_collision(x + sprint_x_vel, y) || check_door_collision(x + sprint_x_vel, y)
+	{
+		pause = true
+		stuckRunning = false
+		returnBack = true
+		targetX = xstart
+		targetY = ystart
+		var dir = point_direction(x, y, targetX, targetY);
+		sprint_x_vel = lengthdir_x(returnSpeed, dir);
+		sprint_y_vel = lengthdir_y(returnSpeed, dir);
+		camera_shake(16, 20, 1);
+		sprint_timer = 0
+	}
+	
+	if check_tile_collision(x, y + sprint_y_vel) || check_door_collision(x, y + sprint_y_vel)
+	{
+		pause = true
+		stuckRunning = false
+		returnBack = true
+		targetX = xstart
+		targetY = ystart
+		var dir = point_direction(x, y, targetX, targetY);
+		sprint_x_vel = lengthdir_x(returnSpeed, dir);
+		sprint_y_vel = lengthdir_y(returnSpeed, dir);
+		camera_shake(16, 20, 1);
+		sprint_timer = 0
+	}
+}
+
+limbs_follow = function()
+{
+	for(var i = 0;i < array_length(body_parts); i++)
+	{
+		body_parts[i].x = x + (body_parts[i].xstart-xstart)
+		body_parts[i].y = y + (body_parts[i].ystart-ystart)
+	}
+}
+
+return_back = function()
+{
+	x += sprint_x_vel
+	y += sprint_y_vel
+	limbs_follow()
+	if y <= targetY
+	{
+		returnBack = false
+		attackStart = false
+		y = ystart
+		x = xstart
+	}
+}
+#endregion
+
+
+//----------Shockwave Attack----------
+shockwave_timer = 0
+create_spikes = false
