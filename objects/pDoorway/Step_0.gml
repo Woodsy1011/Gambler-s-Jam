@@ -22,9 +22,9 @@ if (door_y != door_y_target) {
 	}
 }
 
+//free surface if too far away from player
 if (instance_exists(oPlayer) && abs(point_distance(x, y, oPlayer.x, oPlayer.y)) >= 1500) {
 	if (door_surf != -1 && surface_exists(door_surf)) {
-		show_debug_message("freed surface")
 		surface_free(door_surf);
 	}
 }

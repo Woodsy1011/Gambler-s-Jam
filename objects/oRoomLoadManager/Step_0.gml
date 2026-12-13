@@ -1,15 +1,17 @@
+//all the procedural generation stuff
 if (!loaded) {
 	loaded = true;
 	show_debug_message("Generating level layout");
 	var _start_time = current_time;
 	randomise();
 	
-	room_grid_w = 9;
-	room_grid_h = 7;
+	
 	room_grid = ds_grid_create(room_grid_w, room_grid_h);		//holds room type e.g. "combat"
 	room_data_grid = ds_grid_create(room_grid_w, room_grid_h);	//holds room tile data
+	room_player_grid = ds_grid_create(room_grid_w, room_grid_h);//holds data about the player in the room e.g. "undiscovered", "in_combat", "cleared"
 	ds_grid_clear(room_grid, -1);
 	ds_grid_clear(room_data_grid, -1);
+	ds_grid_clear(room_player_grid, -1);
 	
 	
 	//-----Level layout generation-----
@@ -106,6 +108,7 @@ if (!loaded) {
 	var _start_x, _start_y;	//first coords of each mini room
 	var _tile_data;
 	var _door_w, _door_h;
+	var _spawn_data, _sx, _sy;
 	
 	//iterate through each pre-made room
 	for (var i = 0; i < room_grid_w; i++) {
@@ -114,11 +117,14 @@ if (!loaded) {
 		for (var j = 0; j < room_grid_h; j++) {
 			_start_y = y_margin + (r_height + y_buffer) * j;
 			
-			if (room_data_grid[# i, j] != -1) {
+			if (typeof(room_data_grid[# i, j]) == "struct" && room_data_grid[# i, j]._tiles != -1) {
+				//mark as undiscovered
+				room_player_grid[# i, j] = "undiscovered";
+				
 				//iterate through each tile in the mini room
 				for (var k = 0; k < r_width; k++) {
 					for (var l = 0; l < r_height; l++) {
-						_tile_data = room_data_grid[# i, j];
+						_tile_data = room_data_grid[# i, j]._tiles;
 						tilemap_set(_map_id, _tile_data[k][l], _start_x + k, _start_y + l)
 					}
 				}
@@ -142,18 +148,77 @@ if (!loaded) {
 						create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
 					break;
 				}
-			
-				if (room_grid[# i, j] == rooms_s[0]) {
-					
+				
+				//move all enemy spawners to their proper positions in the room
+				if (room_data_grid[# i, j]._spawners != -1) {
+					for (var k = 0; k < array_length(room_data_grid[# i, j]._spawners); k++) {
+						_spawn_data = room_data_grid[# i, j]._spawners[k];
+						_sx = _spawn_data._x + _start_x * tile_size;
+						_sy = _spawn_data._y + _start_y * tile_size;
+						room_enemy_grid[i][j][k] = instance_create_layer(_sx, _sy, "EnemySpawners", oEnemySpawner, {
+							enemyGroup1 : _spawn_data._eg1,
+							enemyAmount1 : _spawn_data._ea1,
+							enemyGroup2 : _spawn_data._eg2,
+							enemyAmount2 : _spawn_data._ea2,
+							enemyGroup3 : _spawn_data._eg3,
+							enemyAmount3 : _spawn_data._ea3,
+							spawnRadius : _spawn_data._radius
+						});
+					}
 				}
 			}
             
-          room_cam_positions[i][j][0] = _start_x * tile_size;
-          room_cam_positions[i][j][1] = _start_y * tile_size;
+          room_positions[i][j][0] = (_start_x + r_width / 2) * tile_size;
+          room_positions[i][j][1] = (_start_y + r_height / 2) * tile_size;
 		}
 	}
 	
 	show_debug_message(string("Level loaded. Time taken: {0}ms", current_time - _start_time));
+}
+
+
+//figure out which mini room the player is in
+if (instance_exists(oPlayer)) {
+    var _player_dist = 1000000;
+    var _x, _y, _pdist;
+    for (var i = 0; i < array_length(room_positions); i++) {
+        for (var j = 0; j < array_length(room_positions[i]); j++) {
+            _x = room_positions[i][j][0];
+            _y = room_positions[i][j][1];
+            _pdist = point_distance(_x, _y, oPlayer.x, oPlayer.y);
+            
+            if (_pdist < _player_dist) {
+                _player_dist = _pdist;
+                player_room_coords = [i, j];
+            }
+        }
+    }
+	
+	_x = player_room_coords[0];
+	_y = player_room_coords[1];
+	
+	//trigger enemy spawners if player is in the same room
+	if (room_player_grid[# _x, _y] == "undiscovered") {
+		room_player_grid[# _x, _y] = "in_combat";
+		
+		if (array_length(room_enemy_grid) >= _x + 1) {
+			if (array_length(room_enemy_grid[_x]) >= _y + 1) {
+				var _enemy_list = room_enemy_grid[_x][_y];
+				
+				if (array_length(_enemy_list) > 0) {
+					for (var i = 0; i < array_length(_enemy_list); i++) {
+						_enemy_list[i].trigger_spawn = true;
+					}
+				}
+			}
+		}
+		
+		//var _e = instance_create_layer(_enemy_x, _enemy_y, "Managers", oEnemySpawner);
+		//_e.enemyGroup1 = oEnemyFollow;
+		//_e.enemyAmount1 = 4;
+		//_e.enemyGroup2 = oEnemyGoat;
+		//_e.enemyAmount2 = 4;
+	}
 }
 
 

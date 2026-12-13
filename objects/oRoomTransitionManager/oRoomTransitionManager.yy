@@ -10,8 +10,8 @@
   "name":"oRoomTransitionManager",
   "overriddenProperties":[],
   "parent":{
-    "name":"Managers",
-    "path":"folders/Objects/Managers.yy",
+    "name":"LevelGeneration",
+    "path":"folders/Objects/Managers/LevelGeneration.yy",
   },
   "parentObjectId":null,
   "persistent":true,

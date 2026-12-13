@@ -236,12 +236,15 @@ if global.pause == false && global.hitstop == false
 			}
 			#endregion
 			
+			
 			//-----Attack-----
 			#region
 			if (_attack_input && attackDelay <= 0) {
 				attackDelay = maxattackDelay/attack_speed_div;
 				for (var i = 0; i < array_length(swords); i++) {
 					swords[i].trigger_attack = true;
+					swords[i].side = swords[0].side;
+					swords[i].target_side = swords[0].target_side;
 				}
 				
 				//fire bullets. probably quite inefficient but i dont really care
@@ -277,6 +280,7 @@ if global.pause == false && global.hitstop == false
 			}
 			
 			#endregion
+			
 					
 			//-----Health-----
 			#region
@@ -300,6 +304,8 @@ if global.pause == false && global.hitstop == false
 				while (sword_count < artefacts.multiSword.tier + 1) {
 					_sword = instance_create_layer(x, y, "Player", oSword);
 					_sword.sword_id = array_length(swords) + 1;
+					_sword.side = -swords[0].side;
+					_sword.target_side = -swords[0].target_side;
 					array_push(swords, _sword);
 					sword_count++
 				}

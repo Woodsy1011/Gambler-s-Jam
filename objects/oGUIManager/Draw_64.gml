@@ -30,8 +30,8 @@ if global.pause = false{
 	draw_sprite(sHeart, 0, _heart_x, _heart_y);
 	
 	//debug FPS draw
-	//draw_set_font(fSmall)
-	//draw_text(80, 20, debug_fps);
+//	draw_set_font(fSmall)
+//	draw_text(80, 20, debug_fps);
 	
 	//for vignette
 	prev_player_health = oPlayer.playerHealth;

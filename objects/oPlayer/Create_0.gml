@@ -65,7 +65,7 @@ artefacts = {
         fireRange : [1, 1.3, 1.7, 2],  //range of fire sweep
     },
     deflectBullets : {
-		name : "Reflect\nbullets",	
+		name : "Deflect\nprojectiles",	
 		name2 : "deflectBullets",
 		iconIndex : 4,
         enabled : false,
@@ -172,6 +172,8 @@ available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.d
 						artefacts.enemiesExplode, artefacts.chargeAttack, artefacts.secondWind, artefacts.createHealth,
 						artefacts.placeFlowers, artefacts.multiSword];
 
+
+bulletsExplodeAdded = false;
 bulletAngleOffset = 12;
 usedSecondWind = false;
 enemiesKilled = 0;
