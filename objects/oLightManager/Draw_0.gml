@@ -1,4 +1,4 @@
-show_debug_message(global.level)
+
 //camera stuff
 var cw = camera_get_view_width(oCameraManager.camera) / 2 + 2;	//adds a little buffer round the edges
 var ch = camera_get_view_height(oCameraManager.camera) / 2 + 2;
