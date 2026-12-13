@@ -94,7 +94,7 @@ if (!loaded) {
 					room_data_grid[# i, j] = rooms_e[0];
 				break;
 				case "combat":
-					room_data_grid[# i, j] = rooms_c2h[0];
+					room_data_grid[# i, j] = rooms_c[0];
 				break;
 			}
 		}
@@ -136,6 +136,13 @@ if (!loaded) {
 					case "spawn":
 						create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
 						
+						if (!instance_exists(oPlayer)) {
+							instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size + 150, "Player", oPlayer);
+						} else {
+							oPlayer.x = (_start_x + r_width / 2) * tile_size;
+							oPlayer.y = (_start_y + r_height / 2) * tile_size + 150;
+						}
+						instance_create_layer(0, 0, "Managers", oLevelManager);
 					break;
 				
 				
@@ -154,10 +161,24 @@ if (!loaded) {
 					break;
 				
 				
-					//-----COMBAT 2H-----
+					//-----COMBAT-----
 					case "combat":
-						create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
-						create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						//door to the left if there is a room there
+						if (typeof(room_data_grid[# i - 1, j]) == "struct" && room_data_grid[# i - 1, j]._tiles != -1) {
+							create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
+						}
+						//door to the right if there is a room there
+						if (typeof(room_data_grid[# i + 1, j]) == "struct" && room_data_grid[# i + 1, j]._tiles != -1) {
+							create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						}
+						//door down if there is a room there
+						if (typeof(room_data_grid[# i, j + 1]) == "struct" && room_data_grid[# i, j + 1]._tiles != -1) {
+							create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
+						}
+						//door up if there is a room there
+						if (typeof(room_data_grid[# i, j - 1]) == "struct" && room_data_grid[# i, j - 1]._tiles != -1) {
+							create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
+						}
 					break;
 				
 				
@@ -198,14 +219,6 @@ if (!loaded) {
 							image_xscale : 4,
 							image_yscale : 3,
 						});
-						
-						if (!instance_exists(oPlayer)) {
-							instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size + 150, "Player", oPlayer);
-						} else {
-							oPlayer.x = (_start_x + r_width / 2) * tile_size;
-							oPlayer.y = (_start_y + r_height / 2) * tile_size + 150;
-						}
-						instance_create_layer(0, 0, "Managers", oLevelManager);
 					break;
 				}
 				

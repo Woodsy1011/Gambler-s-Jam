@@ -3,6 +3,9 @@ game_height = oRoomLoadManager.room_positions[oRoomLoadManager.player_room_coord
 selectPowers = false
 heartsGambled = 0
 
+var cw = camera_get_view_width(oCameraManager.camera) / 2;	//adds a little buffer round the edges
+var ch = camera_get_view_height(oCameraManager.camera) / 2;
+
 confirmButton = instance_create_layer(game_width,game_height + 150,"Managers",oButtonGamble)
 confirmButton.image_xscale = 17
 confirmButton.image_yscale = 3
@@ -18,7 +21,7 @@ rightButton.image_xscale = 1
 rightButton.image_yscale = 1
 rightButton.depth = -100
 
-crank = instance_create_layer(game_width/2,game_height/2 + 50,"Managers",oCrank)
+crank = instance_create_layer(game_width,game_height + 50,"Managers",oCrank)
 crank.depth = -100
 
 card_1 = noone
