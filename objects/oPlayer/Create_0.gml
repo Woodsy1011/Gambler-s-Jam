@@ -171,7 +171,7 @@ artefacts = {
 //enter rotation e.g. Second Wind gets replaced with Cursed Wind
 available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerDash,
 						artefacts.enemiesExplode, artefacts.secondWind, artefacts.createHealth,
-						artefacts.placeFlowers, artefacts.multiSword];
+						 artefacts.multiSword];
 
 
 bulletsExplodeAdded = false;
