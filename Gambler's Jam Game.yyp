@@ -241,8 +241,8 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"CrabRoom","path":"rooms/CrabRoom/CrabRoom.yy",},},
-    {"roomId":{"name":"Test","path":"rooms/Test/Test.yy",},},
     {"roomId":{"name":"RoomOfRooms","path":"rooms/RoomOfRooms/RoomOfRooms.yy",},},
+    {"roomId":{"name":"Test","path":"rooms/Test/Test.yy",},},
     {"roomId":{"name":"UpgradeRoom","path":"rooms/UpgradeRoom/UpgradeRoom.yy",},},
     {"roomId":{"name":"MainMenu","path":"rooms/MainMenu/MainMenu.yy",},},
     {"roomId":{"name":"Level","path":"rooms/Level/Level.yy",},},

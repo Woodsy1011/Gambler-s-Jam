@@ -66,7 +66,7 @@ function checkForPlayer(){
 			//Can we make a path to the player?
 			if instance_exists(oPlayer)
 			{
-				var _foundPlayer = mp_grid_path(global.mp_grid, path, x, y, oPlayer.x, oPlayer.y, choose(0, 1))
+				var _foundPlayer = mp_grid_path(global.mp_grid, path, x, y, oPlayer.x, oPlayer.y, true);
 	
 				//Start path if we can reach player
 				if _foundPlayer

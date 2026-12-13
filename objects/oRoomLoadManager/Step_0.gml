@@ -201,6 +201,10 @@ if (instance_exists(oPlayer)) {
 	if (room_player_grid[# _x, _y] == "undiscovered") {
 		room_player_grid[# _x, _y] = "in_combat";
 		
+		var _start_x = x_margin + (r_width + x_buffer) * _x;
+		var _start_y = y_margin + (r_height + y_buffer) * _y;
+		oEnemyGrid.create_enemy_grid(_start_x * tile_size, _start_y * tile_size, r_width, r_height);
+		
 		if (array_length(room_enemy_grid) >= _x + 1) {
 			if (array_length(room_enemy_grid[_x]) >= _y + 1) {
 				var _enemy_list = room_enemy_grid[_x][_y];
@@ -212,12 +216,6 @@ if (instance_exists(oPlayer)) {
 				}
 			}
 		}
-		
-		//var _e = instance_create_layer(_enemy_x, _enemy_y, "Managers", oEnemySpawner);
-		//_e.enemyGroup1 = oEnemyFollow;
-		//_e.enemyAmount1 = 4;
-		//_e.enemyGroup2 = oEnemyGoat;
-		//_e.enemyAmount2 = 4;
 	}
 }
 

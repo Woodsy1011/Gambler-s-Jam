@@ -271,7 +271,7 @@ if global.pause == false && global.hitstop == false
 						}
 					}
 				}
-				audio_play_sound(SwordSound,0,false,1,0,choose(1.2,1.5,1.7,2))
+				audio_play_sound(SwordSound,0,false,1,0,choose(1.2,1.5,1.7,2) / sword_range_mult)
 			
 			}
 			
