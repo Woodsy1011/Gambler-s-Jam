@@ -1,4 +1,4 @@
-depth = -99
+depth = 0
 squashTimer = 0
 
 image_xscale = 1

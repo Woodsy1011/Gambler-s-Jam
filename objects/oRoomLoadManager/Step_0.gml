@@ -153,7 +153,7 @@ if (!loaded) {
 						create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
 						create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
 						
-						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size, "Managers", oSlotMachine);
+						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size, "Player", oSlotMachine);
 						instance_create_layer((_start_x + r_width / 2) * tile_size - 80, (_start_y + r_height / 2) * tile_size - 96, "Managers", oShop, {
 							image_xscale : 5,
 							image_yscale : 4,
