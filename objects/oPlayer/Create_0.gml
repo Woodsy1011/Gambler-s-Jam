@@ -10,6 +10,7 @@ move_deceleration = 1.0;
 
 attackDelay = 0
 maxattackDelay = 20
+hitstopOccured = false;
 
 bulletSpeed = 8
 

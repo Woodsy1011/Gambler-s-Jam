@@ -30,6 +30,7 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 				_explosion.image_yscale = oPlayer.artefacts.enemiesExplode.explosionRadius[oPlayer.artefacts.enemiesExplode.tier - 1];
 			}
 		}
+		oRoomLoadManager.enemies_in_room--;
 		instance_destroy()
 	}
 	else

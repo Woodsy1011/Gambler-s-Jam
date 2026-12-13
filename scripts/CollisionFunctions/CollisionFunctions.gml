@@ -121,7 +121,9 @@ function line_check_tile_collision(_x1, _y1, _x2, _y2) {
 
 //check door collisions
 function check_door_collision(_x, _y) {
-	if (!place_meeting(_x, _y, pDoorway) || instance_place(_x, _y, pDoorway).open) {
+	if (!place_meeting(_x, _y, pDoorway) || oRoomLoadManager.target_door_open == true) {
+		return false;
+	} else if (place_meeting(_x, _y, pDoorway) && oRoomLoadManager.target_door_open == false && oRoomLoadManager.door_update_timer >= 40) {
 		return false;
 	}
 	return true;

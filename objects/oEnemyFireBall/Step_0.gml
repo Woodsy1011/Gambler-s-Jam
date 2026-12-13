@@ -19,6 +19,7 @@ if chasePlayer = true
 			image_xscale : explosionSize,
 			image_yscale : explosionSize,
 		});
+		
 		instance_destroy();
 	}
 	

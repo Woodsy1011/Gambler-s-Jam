@@ -1,19 +1,19 @@
-game_width = oCameraManager.game_width
-game_height = oCameraManager.game_height
+game_width = oRoomLoadManager.room_positions[oRoomLoadManager.player_room_coords[0]][oRoomLoadManager.player_room_coords[1]][0];
+game_height = oRoomLoadManager.room_positions[oRoomLoadManager.player_room_coords[0]][oRoomLoadManager.player_room_coords[1]][1];
 selectPowers = false
 heartsGambled = 0
 
-confirmButton = instance_create_layer(game_width/2,game_height/2 + 150,"Managers",oButtonGamble)
+confirmButton = instance_create_layer(game_width,game_height + 150,"Managers",oButtonGamble)
 confirmButton.image_xscale = 17
 confirmButton.image_yscale = 3
 confirmButton.depth = -100
 
-leftButton = instance_create_layer(game_width/2 - 100,game_height/2 + 50,"Managers",oArrowLeft)
+leftButton = instance_create_layer(game_width - 100,game_height + 50,"Managers",oArrowLeft)
 leftButton.image_xscale = 1
 leftButton.image_yscale = 1
 leftButton.depth = -100
 
-rightButton = instance_create_layer(game_width/2 + 100,game_height/2 + 50,"Managers",oArrowRight)
+rightButton = instance_create_layer(game_width + 100,game_height + 50,"Managers",oArrowRight)
 rightButton.image_xscale = 1
 rightButton.image_yscale = 1
 rightButton.depth = -100
@@ -95,7 +95,7 @@ selectCards = function()
 		
 		//Creates cards corresponding the artifacts selected and their tiers
 		if (array_length(selectedArtefacts) >= 1) {
-			card_1 = instance_create_layer(game_width/2 - _card_offset,game_height/2,"Managers", oArtefactCard);
+			card_1 = instance_create_layer(game_width - _card_offset,game_height,"Managers", oArtefactCard);
 			card_1.artefactType = selectedArtefacts[0][0];
 			card_1.artefactTier = tiers[0];
 			card_1.artefactName = selectedArtefacts[0][0].name;
@@ -105,7 +105,7 @@ selectCards = function()
 		}
 		
 		if (array_length(selectedArtefacts) >= 2) {
-			card_2 = instance_create_layer(game_width/2,game_height/2,"Managers", oArtefactCard);
+			card_2 = instance_create_layer(game_width,game_height,"Managers", oArtefactCard);
 			card_2.artefactType = selectedArtefacts[1][0];
 			card_2.artefactTier = tiers[1];
 			card_2.artefactName = selectedArtefacts[1][0].name;
@@ -115,7 +115,7 @@ selectCards = function()
 		}
 		
 		if (array_length(selectedArtefacts) >= 3) {
-			card_3 = instance_create_layer(game_width/2 + _card_offset,game_height/2,"Managers", oArtefactCard);
+			card_3 = instance_create_layer(game_width + _card_offset,game_height,"Managers", oArtefactCard);
 			card_3.artefactType = selectedArtefacts[2][0];
 			card_3.artefactTier = tiers[2];
 			card_3.artefactName = selectedArtefacts[2][0].name;

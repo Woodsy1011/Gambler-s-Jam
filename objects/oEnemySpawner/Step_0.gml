@@ -27,6 +27,7 @@ if (trigger_spawn) {
 			_dist = irandom(spawnRadius);
 			_dir = irandom(360);
 			instance_create_layer(x + lengthdir_x(_dist, _dir), y + lengthdir_y(_dist, _dir), "Enemies", chosenGroup[0]);
+			oRoomLoadManager.enemies_in_room++;
 		}
 	}
 }

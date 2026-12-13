@@ -5,7 +5,8 @@ oPlayer.x = 480
 oPlayer.y = 288
 oPlayer.playerHealth += oPlayer.heal_hearts
 var roomTransition = instance_create_layer(0,0,"Managers", oRoomTransitionManager)
-oRoomTransitionManager.room_target = Test
+oRoomTransitionManager.room_target = RoomOfRooms
+oRoomTransitionManager.room_target2 = Level
 oRoomTransitionManager.player_state = "normal"
 
 instance_destroy()

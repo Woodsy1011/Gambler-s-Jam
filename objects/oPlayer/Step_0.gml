@@ -1,3 +1,9 @@
+//glow
+if (variable_global_exists("level") && global.level >= 3) {
+	draw_light_radial(c_grey, x, y, 30)
+}
+
+
 if global.pause == false && global.hitstop == false
 {
 	switch player_state 
@@ -13,6 +19,18 @@ if global.pause == false && global.hitstop == false
 			var _attack_input = bool(mouse_check_button_pressed(mb_left) + keyboard_check_pressed(vk_space));
 			var _dash_input = bool(mouse_check_button_pressed(mb_right) + keyboard_check_pressed(vk_shift)) * artefacts.playerDash.enabled;
 			#endregion
+			
+			
+			if (oRoomLoadManager.target_door_open == false && oRoomLoadManager.door_update_timer >= 40) {
+				var _xdiff = oRoomLoadManager.room_positions[oRoomLoadManager.player_room_coords[0]][oRoomLoadManager.player_room_coords[1]][0] - x;
+				var _ydiff = oRoomLoadManager.room_positions[oRoomLoadManager.player_room_coords[0]][oRoomLoadManager.player_room_coords[1]][1] - y;
+				
+				if (abs(_xdiff) > abs(_ydiff)) {
+					_hinput = sign(_xdiff);
+				} else {
+					_vinput = sign(_ydiff);
+				}
+			}
 			
 			
 			//-----Diagonal Speed Limit-----
@@ -214,22 +232,22 @@ if global.pause == false && global.hitstop == false
 			//-----Collision / Movement-----
 			#region
 			//X collision
-            if (!check_tile_collision(x + x_vel, y) && !check_door_collision(x + x_vel, y)) {
+            if (!check_tile_collision(x + x_vel, y) && !check_door_collision(x + x_vel, y) && !place_meeting(x + x_vel, y, oWall)) {
 				x += x_vel;
 			} else {
-				while (!check_tile_collision(x + x_vel, y) && !check_door_collision(x + x_vel, y)) {
+				while (!check_tile_collision(x + x_vel, y) && !check_door_collision(x + x_vel, y) && !place_meeting(x + x_vel, y, oWall)) {
 					x += sign(x_vel)
 				}
 				x_vel = 0;
 			}
 			
 			//Y collision
-			if (!check_tile_collision(x, y + y_vel) && !check_door_collision(x, y + y_vel)) {
+			if (!check_tile_collision(x, y + y_vel) && !check_door_collision(x, y + y_vel) && !place_meeting(x, y + y_vel, oWall)) {
 				y += y_vel;
 			}
 			else
 			{
-				while (!check_tile_collision(x, y + y_vel) && !check_door_collision(x, y + y_vel)) {
+				while (!check_tile_collision(x, y + y_vel) && !check_door_collision(x, y + y_vel) && !place_meeting(x, y + y_vel, oWall)) {
 					y += sign(y_vel);
 				}
 				y_vel = 0;
@@ -240,6 +258,7 @@ if global.pause == false && global.hitstop == false
 			//-----Attack-----
 			#region
 			if (_attack_input && attackDelay <= 0) {
+				hitstopOccured = false;
 				attackDelay = maxattackDelay/attack_speed_div;
 				for (var i = 0; i < array_length(swords); i++) {
 					swords[i].trigger_attack = true;
