@@ -26,6 +26,7 @@
   "height":32,
   "HTile":false,
   "layers":[
+    {"$GMImageLayer":"","%Name":"48e5e455-66c9-4c06-a08f-a0600f296c63","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"48e5e455-66c9-4c06-a08f-a0600f296c63","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
     {"$GMImageLayer":"","%Name":"77bf5cbe-8656-4be7-a353-3756f8b54d16","blendMode":0,"displayName":"default","isLocked":false,"name":"77bf5cbe-8656-4be7-a353-3756f8b54d16","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sCrossbox",
