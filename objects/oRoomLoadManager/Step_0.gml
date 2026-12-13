@@ -22,6 +22,7 @@ if (!loaded) {
 	room_grid[# 4, 4] = "gamble";	//everything goes out from here
 	var _dir_options = [0, 90, 180]; //right, up or left
 	var _exit_room_i = 0;	//create exit room on first trail - can be pushed back if not enough space
+	var _health_room_i = 1;
 	
 	for (var i = 0; i < 3; i++) {
 		
@@ -65,8 +66,10 @@ if (!loaded) {
 			//set room type if room is not already set
 			if (room_grid[# _x, _y] == -1 && point_in_rectangle(_x, _y, 0, 0, room_grid_w - 1, room_grid_h - 1)) {
 				//final room of first trail
-				if (i == _exit_room_i && j == _trail_length - 2){
+				if (i == _exit_room_i && j == _trail_length - 2) {
 					room_grid[# _x, _y] = "exit";
+				} else if (i == _health_room_i && j == _trail_length - 2) {
+					room_grid[# _x, _y] = "health";
 				} else {
 					room_grid[# _x, _y] = "combat";
 				}
@@ -94,6 +97,9 @@ if (!loaded) {
 					room_data_grid[# i, j] = rooms_e[0];
 				break;
 				case "combat":
+					room_data_grid[# i, j] = rooms_c[irandom(array_length(rooms_c) - 1)];
+				break;
+				case "health":
 					room_data_grid[# i, j] = rooms_c[irandom(array_length(rooms_c) - 1)];
 				break;
 			}
@@ -163,6 +169,38 @@ if (!loaded) {
 				
 					//-----COMBAT-----
 					case "combat":
+						//door to the left if there is a room there
+						if (typeof(room_data_grid[# i - 1, j]) == "struct" && room_data_grid[# i - 1, j]._tiles != -1) {
+							create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
+						}
+						//door to the right if there is a room there
+						if (typeof(room_data_grid[# i + 1, j]) == "struct" && room_data_grid[# i + 1, j]._tiles != -1) {
+							create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						}
+						//door down if there is a room there
+						if (typeof(room_data_grid[# i, j + 1]) == "struct" && room_data_grid[# i, j + 1]._tiles != -1) {
+							create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
+						}
+						//door up if there is a room there
+						if (typeof(room_data_grid[# i, j - 1]) == "struct" && room_data_grid[# i, j - 1]._tiles != -1) {
+							create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
+						}
+					break;
+				
+				
+					//-----HEALTH-----
+					case "health":
+						var _gap = 50;
+						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size + _gap, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size - _gap, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size + _gap, (_start_y + r_height / 2) * tile_size, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size + _gap, (_start_y + r_height / 2) * tile_size + _gap, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size + _gap, (_start_y + r_height / 2) * tile_size - _gap, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size - _gap, (_start_y + r_height / 2) * tile_size, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size - _gap, (_start_y + r_height / 2) * tile_size + _gap, "Player", oHealthCapsule);
+						instance_create_layer((_start_x + r_width / 2) * tile_size - _gap, (_start_y + r_height / 2) * tile_size - _gap, "Player", oHealthCapsule);
+						
 						//door to the left if there is a room there
 						if (typeof(room_data_grid[# i - 1, j]) == "struct" && room_data_grid[# i - 1, j]._tiles != -1) {
 							create_doorway("left", _start_x - 1, _start_y + (r_height / 2));

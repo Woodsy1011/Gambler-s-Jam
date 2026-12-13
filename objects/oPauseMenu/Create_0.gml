@@ -8,7 +8,7 @@ game_height = oCameraManager.game_height
 
 pauseGame = function()
 {
-	var cw = camera_get_view_width(oCameraManager.camera) / 2;	//adds a little buffer round the edges
+	var cw = camera_get_view_width(oCameraManager.camera) / 2;
 	var ch = camera_get_view_height(oCameraManager.camera) / 2;
 	var cx = round(camera_get_view_x(oCameraManager.camera));
 	var cy = round(camera_get_view_y(oCameraManager.camera));
