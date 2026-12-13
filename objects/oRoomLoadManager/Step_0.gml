@@ -1,5 +1,6 @@
 //all the procedural generation stuff
 if (!loaded) {
+	persistent = false;
 	loaded = true;
 	show_debug_message("Generating level layout");
 	var _start_time = current_time;
@@ -131,21 +132,80 @@ if (!loaded) {
 				
 				//bonus features e.g. doors and objects
 				switch (room_grid[# i, j]) {
+					//-----SPAWN-----
 					case "spawn":
 						create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
 						
-						instance_create_layer(_start_x * tile_size + 200, _start_y * tile_size + 200, "Player", oPlayer);
-						instance_create_layer(0, 0, "Managers", oLevelManager);
 					break;
+				
+				
+					//-----GAMBLE-----
 					case "gamble":
 						create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
 						create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
 						create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
 						create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						
+						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size, "Managers", oSlotMachine);
+						instance_create_layer((_start_x + r_width / 2) * tile_size - 80, (_start_y + r_height / 2) * tile_size - 96, "Managers", oShop, {
+							image_xscale : 5,
+							image_yscale : 4,
+						});
 					break;
+				
+				
+					//-----COMBAT 2H-----
 					case "combat":
 						create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
 						create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+					break;
+				
+				
+					//-----EXIT-----
+					case "exit":
+						//door to the left if there is a room there
+						if (typeof(room_data_grid[# i - 1, j]) == "struct" && room_data_grid[# i - 1, j]._tiles != -1) {
+							create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
+						}
+						//door to the right if there is a room there
+						if (typeof(room_data_grid[# i + 1, j]) == "struct" && room_data_grid[# i + 1, j]._tiles != -1) {
+							create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						}
+						//door down if there is a room there
+						if (typeof(room_data_grid[# i, j + 1]) == "struct" && room_data_grid[# i, j + 1]._tiles != -1) {
+							create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
+						}
+						
+						
+						//door to the top, always
+						//raw code cos we don't want an oDoorway object
+						_door_w = 6;
+						_door_h = 3;
+						for (var k = 0; k < _door_w; k++) {
+							for (var l = 0; l < _door_h; l++) {
+								_tile_data = door_data[0][k][l];
+								tilemap_set(_map_id, _tile_data, _start_x + (r_width / 2) + k - (_door_w / 2), _start_y - 1 + l);
+							}
+						}
+						
+						instance_create_layer((_start_x + r_width / 2) * tile_size - 64, _start_y * tile_size - 32, "Managers", oDoorExit, {
+							image_xscale : 4,
+							image_yscale : 3,
+						});
+						
+						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size, "Managers", oFountainStructure);
+						instance_create_layer((_start_x + r_width / 2) * tile_size - 64, (_start_y + r_height / 2) * tile_size - 80, "Managers", oFountain, {
+							image_xscale : 4,
+							image_yscale : 3,
+						});
+						
+						if (!instance_exists(oPlayer)) {
+							instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size + 150, "Player", oPlayer);
+						} else {
+							oPlayer.x = (_start_x + r_width / 2) * tile_size;
+							oPlayer.y = (_start_y + r_height / 2) * tile_size + 150;
+						}
+						instance_create_layer(0, 0, "Managers", oLevelManager);
 					break;
 				}
 				
@@ -177,57 +237,77 @@ if (!loaded) {
 }
 
 
-//figure out which mini room the player is in
-if (instance_exists(oPlayer)) {
-    var _player_dist = 1000000;
-    var _x, _y, _pdist;
-    for (var i = 0; i < array_length(room_positions); i++) {
-        for (var j = 0; j < array_length(room_positions[i]); j++) {
-            _x = room_positions[i][j][0];
-            _y = room_positions[i][j][1];
-            _pdist = point_distance(_x, _y, oPlayer.x, oPlayer.y);
-            
-            if (_pdist < _player_dist) {
-                _player_dist = _pdist;
-                player_room_coords = [i, j];
-            }
-        }
-    }
-	
-	_x = player_room_coords[0];
-	_y = player_room_coords[1];
-	
-	//trigger enemy spawners if player is in the same room
-	if (room_player_grid[# _x, _y] == "undiscovered") {
-		room_player_grid[# _x, _y] = "in_combat";
+
+if (perform_extra_code) {
+	//figure out which mini room the player is in
+	if (instance_exists(oPlayer)) {
+	    var _player_dist = 1000000;
+	    var _x, _y, _pdist;
+	    for (var i = 0; i < array_length(room_positions); i++) {
+	        for (var j = 0; j < array_length(room_positions[i]); j++) {
+	            _x = room_positions[i][j][0];
+	            _y = room_positions[i][j][1];
+	            _pdist = point_distance(_x, _y, oPlayer.x, oPlayer.y);
+	            
+	            if (_pdist < _player_dist) {
+	                _player_dist = _pdist;
+	                player_room_coords = [i, j];
+	            }
+	        }
+	    }
 		
-		var _start_x = x_margin + (r_width + x_buffer) * _x;
-		var _start_y = y_margin + (r_height + y_buffer) * _y;
-		oEnemyGrid.create_enemy_grid(_start_x * tile_size, _start_y * tile_size, r_width, r_height);
+		_x = player_room_coords[0];
+		_y = player_room_coords[1];
 		
-		if (array_length(room_enemy_grid) >= _x + 1) {
-			if (array_length(room_enemy_grid[_x]) >= _y + 1) {
-				var _enemy_list = room_enemy_grid[_x][_y];
-				
-				if (array_length(_enemy_list) > 0) {
-					for (var i = 0; i < array_length(_enemy_list); i++) {
-						_enemy_list[i].trigger_spawn = true;
+		door_update_timer--;
+		if (door_update_timer <= 0) {
+			global.doorsOpen = target_door_open;
+		}
+		
+		if (!global.doorsOpen && !target_door_open && enemies_in_room <= 0) {
+			target_door_open = true;
+			door_update_timer = door_update_delay;
+		}
+		
+		
+		//trigger enemy spawners if player is in the same room
+		if (room_player_grid[# _x, _y] == "undiscovered") {
+			room_player_grid[# _x, _y] = "in_combat";
+			
+			//don't put walls back up if gamble or exit room
+			if (room_grid[# _x, _y] != "gamble" && room_grid[# _x, _y] != "exit") {
+				target_door_open = false;
+				door_update_timer = door_update_delay;
+			}
+			
+			var _start_x = x_margin + (r_width + x_buffer) * _x;
+			var _start_y = y_margin + (r_height + y_buffer) * _y;
+			oEnemyGrid.create_enemy_grid(_start_x * tile_size, _start_y * tile_size, r_width, r_height);
+			
+			if (array_length(room_enemy_grid) >= _x + 1) {
+				if (array_length(room_enemy_grid[_x]) >= _y + 1) {
+					var _enemy_list = room_enemy_grid[_x][_y];
+					
+					if (array_length(_enemy_list) > 0) {
+						for (var i = 0; i < array_length(_enemy_list); i++) {
+							_enemy_list[i].trigger_spawn = true;
+						}
 					}
 				}
 			}
 		}
 	}
-}
-
-
-//reset
-/*
-if (keyboard_check(vk_space)) {
-	loaded = false;
-	audio_stop_sound(sndCrank_Up_That_Menu)
-	audio_stop_sound(sndCrank_Up_That_Menu_Loop)
-	audio_stop_sound(sndRampage_Eleven)
-	audio_stop_sound(sndRampage_Eleven_Loop)
 	
-	room_restart();
+	
+	//reset
+	
+	if (keyboard_check(vk_space)) {
+		loaded = false;
+		audio_stop_sound(sndCrank_Up_That_Menu)
+		audio_stop_sound(sndCrank_Up_That_Menu_Loop)
+		audio_stop_sound(sndRampage_Eleven)
+		audio_stop_sound(sndRampage_Eleven_Loop)
+		
+		room_restart();
+	}
 }

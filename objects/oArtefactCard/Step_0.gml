@@ -1,5 +1,5 @@
-var _mx = device_mouse_x_to_gui(0);
-var _my = device_mouse_y_to_gui(0);
+var _mx = mouse_x;
+var _my = mouse_y;
 
 var _w = sprite_get_width(sprite_index);
 var _h = sprite_get_height(sprite_index);

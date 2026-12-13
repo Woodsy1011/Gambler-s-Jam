@@ -9,8 +9,8 @@ function draw_light_radial(_colour, _x, _y, _radius) {
 	if (instance_exists(oLightManager)) {
 		var light = {
 			col : _colour,
-			col_x : _x / 2,
-			col_y : _y / 2,
+			col_x : _x,
+			col_y : _y,
 			light_type : "radial",
 			light_radius : _radius,
 		}
@@ -26,8 +26,8 @@ function draw_light_ellipse(_colour, _x, _y, _width, _height) {
 	if (instance_exists(oLightManager)) {
 		var light = {
 			col : _colour,
-			col_x : _x / 2,
-			col_y : _y / 2,
+			col_x : _x,
+			col_y : _y,
 			col_w : _width,
 			col_h : _height,
 			light_type : "ellipse",
@@ -45,8 +45,8 @@ function draw_light_ellipse_corner(_colour, _x, _y, _width, _height) {
 	if (instance_exists(oLightManager)) {
 		var light = {
 			col : _colour,
-			col_x : _x / 2,
-			col_y : _y / 2,
+			col_x : _x,
+			col_y : _y,
 			col_w : _width,
 			col_h : _height,
 			light_type : "ellipse_corner",
@@ -63,10 +63,10 @@ function draw_light_rect(_colour, _x1, _y1, _x2, _y2) {
 	if (instance_exists(oLightManager)) {
 		var light = {
 			col : _colour,
-			col_x1 : _x1 / 2,
-			col_y1 : _y1 / 2,
-			col_x2 : _x2 / 2,
-			col_y2 : _y2 / 2,
+			col_x1 : _x1,
+			col_y1 : _y1,
+			col_x2 : _x2,
+			col_y2 : _y2,
 			light_type : "rect",
 		}
 		
@@ -82,10 +82,10 @@ function draw_light_rect_grad(_colour, _x1, _y1, _x2, _y2, _direction) {
 	if (instance_exists(oLightManager)) {
 		var light = {
 			col : _colour,
-			col_x1 : _x1 / 2,
-			col_y1 : _y1 / 2,
-			col_x2 : _x2 / 2,
-			col_y2 : _y2 / 2,
+			col_x1 : _x1,
+			col_y1 : _y1,
+			col_x2 : _x2,
+			col_y2 : _y2,
 			col_dir : _direction,
 			light_type : "rect_grad",
 		}

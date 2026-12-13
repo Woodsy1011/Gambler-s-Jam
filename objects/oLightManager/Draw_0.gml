@@ -1,3 +1,4 @@
+show_debug_message(global.level)
 //camera stuff
 var cw = camera_get_view_width(oCameraManager.camera) / 2 + 2;	//adds a little buffer round the edges
 var ch = camera_get_view_height(oCameraManager.camera) / 2 + 2;
@@ -70,46 +71,77 @@ shader_set(shdBlackToAlphaShape);
 
 
 //draw lights sequentially
+var _x, _y, _x2, _y2;
 for (var i = 0; i < array_length(lights_to_draw); i++) {
 	var l = lights_to_draw[i];
 	if (l != undefined && typeof(l.col) == "number" && l.col > 0) {
 		switch lights_to_draw[i].light_type
 		{
 			case "radial":
-				draw_circle_colour(l.col_x - cx + 1, l.col_y - cy + 1, l.light_radius, l.col, c_black, false);
+				_x = l.col_x - cx + 1;
+				_y = l.col_y - cy + 1;
+				draw_circle_colour(_x / 2, _y / 2, l.light_radius, l.col, c_black, false);
 			break;
 			
 			case "ellipse":
-				draw_ellipse_colour(l.col_x - (l.col_w / 2) - cx + 1, l.col_y - (l.col_h / 2) - cy + 1, l.col_x + (l.col_w / 2) - cx + 1, l.col_y + (l.col_h / 2) - cy + 1, l.col, c_black, false);
+				_x = l.col_x - (l.col_w / 2) - cx + 1;
+				_y = l.col_y - (l.col_h / 2) - cy + 1;
+				_x2 = l.col_x + (l.col_w / 2) - cx + 1;
+				_y2 = l.col_y + (l.col_h / 2) - cy + 1;
+				_x /= 2;
+				_y /= 2;
+				_x2 /= 2;
+				_y2 /= 2;
+				draw_ellipse_colour(_x, _y, _x2, _y2, l.col, c_black, false);
 			break;
 			
 			case "ellipse_corner":
+				_x = l.col_x - cx + 1;
+				_y = l.col_y - cy + 1;
+				_x /= 2;
+				_y /= 2;
 				shader_set(shdBlackToAlphaSprite);
-				draw_surface_ext(surf_ellipse_corner, l.col_x - cx + 1, l.col_y - cy + 1, l.col_w / ellipse_corner_size, l.col_h / ellipse_corner_size, 0, l.col, 1);
+				draw_surface_ext(surf_ellipse_corner, _x, _y, l.col_w / ellipse_corner_size, l.col_h / ellipse_corner_size, 0, l.col, 1);
 				shader_set(shdBlackToAlphaShape);
 			break;
 			
 			case "rect":
-				draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, l.col, l.col, l.col, false);
+				_x = l.col_x1 - cx + 1;
+				_y = l.col_y1 - cy + 1;
+				_x2 = l.col_x2 - cx + 1;
+				_y2 = l.col_y2 - cy + 1;
+				_x /= 2;
+				_y /= 2;
+				_x2 /= 2;
+				_y2 /= 2;
+				draw_rectangle_color(_x, _y, _x2, _y2, l.col, l.col, l.col, l.col, false);
 			break;
 			
 			case "rect_grad":
+				_x = l.col_x1 - cx + 1;
+				_y = l.col_y1 - cy + 1;
+				_x2 = l.col_x2 - cx + 1;
+				_y2 = l.col_y2 - cy + 1;
+				_x /= 2;
+				_y /= 2;
+				_x2 /= 2;
+				_y2 /= 2;
 				switch l.col_dir
 				{
 					case "left":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, c_black, c_black, l.col, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, l.col, c_black, c_black, l.col, false);
 					break;
 					
 					case "right":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, c_black, l.col, l.col, c_black, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, c_black, l.col, l.col, c_black, false);
 					break;
 					
 					case "up":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, c_black, c_black, l.col, l.col, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, c_black, c_black, l.col, l.col, false);
 					break;
 					
 					case "down":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, l.col, c_black, c_black, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, l.col, l.col, c_black, c_black, false);
 					break;
 				}
 			break;
@@ -136,7 +168,9 @@ for (var i = 0; i < array_length(lights_to_draw); i++) {
 		switch l.light_type
 		{
 			case "radial":
-				draw_circle_colour(l.col_x - cx + 1, l.col_y - cy + 1, l.light_radius, l.col, c_black, false);
+				_x = l.col_x - cx + 1;
+				_y = l.col_y - cy + 1;
+				draw_circle_colour(_x / 2, _y / 2, l.light_radius, l.col, c_black, false);
 			break;
 			
 			case "ellipse":
@@ -154,22 +188,30 @@ for (var i = 0; i < array_length(lights_to_draw); i++) {
 			break;
 			
 			case "rect_grad":
+				_x = l.col_x1 - cx + 1;
+				_y = l.col_y1 - cy + 1;
+				_x2 = l.col_x2 - cx + 1;
+				_y2 = l.col_y2 - cy + 1;
+				_x /= 2;
+				_y /= 2;
+				_x2 /= 2;
+				_y2 /= 2;
 				switch l.col_dir
 				{
 					case "left":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, c_black, c_black, l.col, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, l.col, c_black, c_black, l.col, false);
 					break;
 					
 					case "right":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, c_black, l.col, l.col, c_black, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, c_black, l.col, l.col, c_black, false);
 					break;
 					
 					case "up":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, c_black, c_black, l.col, l.col, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, c_black, c_black, l.col, l.col, false);
 					break;
 					
 					case "down":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, l.col, c_black, c_black, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, l.col, l.col, c_black, c_black, false);
 					break;
 				}
 			break;
@@ -205,7 +247,9 @@ for (var i = 0; i < array_length(lights_to_draw); i++) {
 		switch lights_to_draw[i].light_type
 		{
 			case "radial":
-				draw_circle_colour(l.col_x - cx + 1, l.col_y - cy + 1, l.light_radius, l.col, c_black, false);
+				_x = l.col_x - cx + 1;
+				_y = l.col_y - cy + 1;
+				draw_circle_colour(_x / 2, _y / 2, l.light_radius, l.col, c_black, false);
 			break;
 			
 			case "ellipse":
@@ -223,22 +267,30 @@ for (var i = 0; i < array_length(lights_to_draw); i++) {
 			break;
 			
 			case "rect_grad":
+				_x = l.col_x1 - cx + 1;
+				_y = l.col_y1 - cy + 1;
+				_x2 = l.col_x2 - cx + 1;
+				_y2 = l.col_y2 - cy + 1;
+				_x /= 2;
+				_y /= 2;
+				_x2 /= 2;
+				_y2 /= 2;
 				switch l.col_dir
 				{
 					case "left":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, c_black, c_black, l.col, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, l.col, c_black, c_black, l.col, false);
 					break;
 					
 					case "right":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, c_black, l.col, l.col, c_black, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, c_black, l.col, l.col, c_black, false);
 					break;
 					
 					case "up":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, c_black, c_black, l.col, l.col, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, c_black, c_black, l.col, l.col, false);
 					break;
 					
 					case "down":
-						draw_rectangle_color(l.col_x1 - cx + 1, l.col_y1 - cy + 1, l.col_x2 - cx + 1, l.col_y2 - cy + 1, l.col, l.col, c_black, c_black, false);
+						draw_rectangle_color(_x, _y, _x2, _y2, l.col, l.col, c_black, c_black, false);
 					break;
 				}
 			break;

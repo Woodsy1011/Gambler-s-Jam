@@ -11,7 +11,7 @@ room_centre_x = room_width / 2;
 room_centre_y = room_height / 2;
 
 //figure out which room the player is closest to
-if (instance_exists(oPlayer) && instance_exists(oRoomLoadManager)) {
+if (instance_exists(oPlayer) && instance_exists(oRoomLoadManager) && room == Level) {
     var _player_dist = 1000000;
     var _coords = [0, 0]
     var _x, _y, _pdist;

@@ -9,4 +9,14 @@ ellipse_corner_size = 256;
 
 lights_to_draw = [];
 
-scene_brightness = 1;
+if (room == UpgradeRoom) {
+	scene_brightness = 1;
+} else {
+	if (global.level <= 2) {
+		scene_brightness = 1;
+	} else if (global.level <= 4) {
+		scene_brightness = 0.5;
+	} else {
+		scene_brightness = 0.3;
+	}
+}

@@ -1,5 +1,10 @@
 //!!!!!!!!!!!!!!! DO NOT EDIT ANYTHING UNLESS YOU KNOW WHAT YOU ARE DOING !!!!!!!!!!!!!!!!!
 
+if (room == UpgradeRoom) {
+	instance_destroy();
+	exit;
+}
+
 if (!pre_generated) {
 	pre_generated = true;
 		
@@ -28,6 +33,11 @@ if (!pre_generated) {
 	rooms_e = [];	//spawn, 1 door at bottom
 	
 	room_enemy_grid = [];
+	enemies_in_room = 0;
+	door_update_delay = 60;
+	door_update_timer = 0;
+	target_door_open = false;
+	global.doorsOpen = false;
 	
 	//main tileset
 	var _lay_id = layer_get_id("LevelTileset");

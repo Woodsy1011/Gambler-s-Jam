@@ -120,7 +120,10 @@ enemyDamage = function()
 				damageFlashTimer = damageFlashTimerMax;
 				show_debug_message("Sword Damage")
 				damage_enemy(oPlayer, (1*oPlayer.sword_damage_mult), enemyKnockbackForce, enemyKBStunnedTime);
-				trigger_hitstop(5);
+				if (!oPlayer.hitstopOccured) {
+					oPlayer.hitstopOccured = true;
+					trigger_hitstop(5);
+				}
 				if instance_exists(oPlayer)
 				{
 					if oPlayer.artefacts.fireSword.enabled

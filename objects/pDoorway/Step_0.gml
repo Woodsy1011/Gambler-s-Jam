@@ -29,6 +29,8 @@ if (instance_exists(oPlayer) && abs(point_distance(x, y, oPlayer.x, oPlayer.y)) 
 	}
 }
 
-if (keyboard_check_pressed(ord("L"))) {
+open = global.doorsOpen
+
+if (keyboard_check(ord("L"))) {
 	open = !open;
 }
