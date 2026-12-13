@@ -18,6 +18,7 @@ function damage_enemy(_sid, _damage, _knockForce, _time){
 			}
 		}
 		audio_play_sound(KillEnemy,0,false)
+		global.playerScore += enemyScore
 		if instance_exists(oPlayer)
 		{
 			if oPlayer.artefacts.enemiesExplode.enabled

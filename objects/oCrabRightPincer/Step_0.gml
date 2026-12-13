@@ -15,6 +15,7 @@ if y <= ystart and return_back = true
 	instance_destroy(oPincerHitBoxRight)
 	x = xstart
 	y = ystart
+	oCrabHead.right_arm_animation = false
 }
 if instance_exists(oCrabHead)
 {

@@ -2,7 +2,7 @@ x_vel = 0;
 y_vel = 0;
 mask_index = sPlayerIdleChibiVersion
 
-playerScore = 0
+global.playerScore = 0
 
 move_speed = 5;
 move_acceleration = 0.6;
@@ -169,7 +169,7 @@ artefacts = {
 //these get removed once you've bought them, and new ones can
 //enter rotation e.g. Second Wind gets replaced with Cursed Wind
 available_artefacts = 	[artefacts.shootBullets, artefacts.fireSword, artefacts.deflectBullets, artefacts.playerDash,
-						artefacts.enemiesExplode, artefacts.chargeAttack, artefacts.secondWind, artefacts.createHealth,
+						artefacts.enemiesExplode, artefacts.secondWind, artefacts.createHealth,
 						artefacts.placeFlowers, artefacts.multiSword];
 
 

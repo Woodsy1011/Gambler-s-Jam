@@ -10,6 +10,8 @@ if instance_exists(confirmButton)
 		selectPowers = true
 		instance_destroy(confirmButton)
 		instance_destroy(crank)
+		instance_destroy(leftButton)
+		instance_destroy(rightButton)
 		instance_destroy(oShop)
 		if oPlayer.artefact_reroll >= 1
 		{

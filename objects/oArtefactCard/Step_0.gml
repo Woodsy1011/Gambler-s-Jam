@@ -18,8 +18,8 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 				oPlayer.artefacts.shootBullets.enabled = true;
 				oPlayer.artefacts.shootBullets.tier = artefactTier;
 				//can also be activated by deflect bullets so we should make sure it doesnt exist already
-				if (!bulletsExplodeAdded) {
-					bulletsExplodeAdded = true;
+				if (!oPlayer.bulletsExplodeAdded) {
+					oPlayer.bulletsExplodeAdded = true;
 					array_push(oPlayer.available_artefacts, oPlayer.artefacts.bulletsExplode);
 				}
 			break;
@@ -40,8 +40,8 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 				oPlayer.artefacts.deflectBullets.enabled = true;
 				oPlayer.artefacts.deflectBullets.tier = artefactTier;
 				//can also be activated by deflect bullets so we should make sure it doesnt exist already
-				if (!bulletsExplodeAdded) {
-					bulletsExplodeAdded = true;
+				if (!oPlayer.bulletsExplodeAdded) {
+					oPlayer.bulletsExplodeAdded = true;
 					array_push(oPlayer.available_artefacts, oPlayer.artefacts.bulletsExplode);
 				}
 			break;

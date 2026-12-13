@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sSpike",
-    "path":"sprites/sSpike/sSpike.yy",
+    "name":"sCrabSpike",
+    "path":"sprites/sCrabSpike/sCrabSpike.yy",
   },
   "spriteMaskId":null,
   "visible":true,

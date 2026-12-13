@@ -19,6 +19,8 @@ if place_meeting(x,y,oPlayer)
 			oPlayer.player_state = states.normal;
 			instance_destroy(oGambleManager)
 			instance_destroy(oButtonGamble)
+			instance_destroy(oArrowLeft)
+			instance_destroy(oArrowRight)
 			instance_destroy(oCrank)
 		}
 	}

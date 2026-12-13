@@ -46,6 +46,8 @@ back_to_start = false
 
 sprint_to_player = function()
 {
+	leg_animations_timer++
+	leg_animation_run()
 	x += sprint_x_vel
 	y += sprint_y_vel
 	limbs_follow()
@@ -90,6 +92,8 @@ limbs_follow = function()
 
 return_back = function()
 {
+	leg_animations_timer--
+	leg_animation_run()
 	x += sprint_x_vel
 	y += sprint_y_vel
 	limbs_follow()
@@ -97,18 +101,26 @@ return_back = function()
 	{
 		returnBack = false
 		attackTimer = 0
+		leg_animations_timer = 0
 		back_to_start = true
 		y = ystart
 		x = xstart
+		cllf.image_angle = 0
+		cllm.image_angle = 0
+		cllb.image_angle = 0
+		crlf.image_angle = 0
+		crlm.image_angle = 0
+		crlb.image_angle = 0
 	}
 }
 #endregion
 
 
 //----------Shockwave Attack----------
+#region
 shockwave_attack_active = false
 create_spikes = false
-
+#endregion
 
 //----------Spawn Enemies----------
 spawn_enemies_active = false
@@ -116,3 +128,48 @@ spawn_enemies_active = false
 
 //----------Pincer Attack----------
 pincer_attack_active = false
+
+
+//----------Animations----------
+leg_animations_timer = 0
+
+leg_animation_run = function()
+{	
+	cllf.image_angle = cos(leg_animations_timer) * 7
+	cllm.image_angle = cos(leg_animations_timer + 180) * 7
+	cllb.image_angle = cos(leg_animations_timer + 360) * 7
+	
+	crlf.image_angle = cos(leg_animations_timer) * 7
+	crlm.image_angle = cos(leg_animations_timer + 180) * 7
+	crlb.image_angle = cos(leg_animations_timer + 360) * 7
+}
+
+shockwave_animation_up = false
+shockwave_animation_down = false
+
+leg_animation_rotate = function()
+{
+	if shockwave_animation_up = true
+	{
+		cllf.image_angle += 1
+		cllm.image_angle += 1
+		cllb.image_angle += 1
+	
+		crlf.image_angle -= 1
+		crlm.image_angle -= 1
+		crlb.image_angle -= 1
+	}
+	if shockwave_animation_down = true
+	{
+		cllf.image_angle -= 1
+		cllm.image_angle -= 1
+		cllb.image_angle -= 1
+	
+		crlf.image_angle += 1
+		crlm.image_angle += 1
+		crlb.image_angle += 1
+	}
+}
+
+right_arm_animation = false
+left_arm_animation = false
