@@ -3,11 +3,22 @@ game_height = oCameraManager.game_height
 selectPowers = false
 heartsGambled = 0
 
-confirmButton = instance_create_layer(game_width/2,game_height/2,"Managers",oButtonGamble)
+confirmButton = instance_create_layer(game_width/2,game_height/2 + 150,"Managers",oButtonGamble)
 confirmButton.image_xscale = 17
 confirmButton.image_yscale = 3
 confirmButton.depth = -100
-crank = instance_create_layer(game_width/2,game_height/2 + 100,"Managers",oCrank)
+
+leftButton = instance_create_layer(game_width/2 - 100,game_height/2 + 50,"Managers",oArrowLeft)
+leftButton.image_xscale = 1
+leftButton.image_yscale = 1
+leftButton.depth = -100
+
+rightButton = instance_create_layer(game_width/2 + 100,game_height/2 + 50,"Managers",oArrowRight)
+rightButton.image_xscale = 1
+rightButton.image_yscale = 1
+rightButton.depth = -100
+
+crank = instance_create_layer(game_width/2,game_height/2 + 50,"Managers",oCrank)
 crank.depth = -100
 
 card_1 = noone

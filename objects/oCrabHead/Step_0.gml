@@ -32,12 +32,12 @@ if global.pause = false and instance_exists(oPlayer)
 				if point_distance(x - 100,y + 20,oPlayer.x,oPlayer.y) >= 150
 				{
 					randomise();
-					attack_choose = choose(0,1,2)
+					attack_choose = choose(1,1,1)
 				}
 				else
 				{
 					randomise();
-					attack_choose = choose(0,1,3,3)
+					attack_choose = choose(3,3,3,3)
 				}
 			}
 			else
@@ -49,7 +49,7 @@ if global.pause = false and instance_exists(oPlayer)
 		else
 		{
 			randomise();
-			attack_choose = choose(0,1,3,3)
+			attack_choose = choose(3,3,3,3)
 		}
 		
 		//----------Sprint Attack----------
@@ -66,19 +66,7 @@ if global.pause = false and instance_exists(oPlayer)
 		//----------Shockwave Attack----------
 		if attack_choose = 1
 		{
-			shockwave_attack_active = true
-			if create_spikes = false
-			{
-				create_spikes = true
-				var number_of_spikes = 14 //For some reason make it one less than you want
-				for(var i = 0; i < number_of_spikes + 1; i++)
-				{
-					var _speed = 4
-					var _spike = instance_create_layer(x,y,"Enemies",oCrabSpikes)
-					_spike.x_vel = lengthdir_x(_speed, 180 + (i * (180/number_of_spikes)));
-					_spike.y_vel = lengthdir_y(_speed, 180 + (i * (180/number_of_spikes)));
-				}
-			}
+			shockwave_animation_up = true
 		}
 		//----------Spawn Enemies----------
 		if attack_choose = 2
@@ -102,6 +90,7 @@ if global.pause = false and instance_exists(oPlayer)
 			//Left
 			if left_right = 0
 			{
+				left_arm_animation = true
 				var _dir = point_direction(clp.x, clp.y, targetX, targetY);
 				var pincer_speed = 7
 				clp.x_vel = lengthdir_x(pincer_speed, _dir);
@@ -112,6 +101,7 @@ if global.pause = false and instance_exists(oPlayer)
 			//Right
 			if left_right = 1
 			{
+				right_arm_animation = true
 				var _dir = point_direction(crp.x, crp.y, targetX, targetY);
 				var pincer_speed = 7
 				crp.x_vel = lengthdir_x(pincer_speed, _dir);
@@ -148,25 +138,75 @@ if global.pause = false and instance_exists(oPlayer)
 	#endregion
 	
 	//----------Shockwave Attack Timing----------
+	#region
 	if attackTimer >= 120 and shockwave_attack_active = true
 	{
 		attackStart = false
 		create_spikes = false
 	}
+	#endregion
 	
 	//----------Spawn Enemies Timing----------
+	#region
 	if attackTimer >= 150 and spawn_enemies_active = true
 	{
 		attackTimer = 0
 		attackStart = false
 		spawn_enemies_active = false
 	}
+	#endregion
 	
 	//----------Pincer Attack Timing----------
+	#region
 	if attackTimer >= 120 and pincer_attack_active = true
 	{
 		attackTimer = 0
 		attackStart = false
 		pincer_attack_active = false
+	}
+	#endregion
+	
+	if shockwave_animation_up = true
+	{
+		y -= 2
+		limbs_follow()
+		leg_animation_rotate()
+		if y <= (ystart - 20)
+		{
+			shockwave_animation_up = false
+			shockwave_animation_down = true
+		}
+	}
+	if shockwave_animation_down = true
+	{
+		y += 2
+		limbs_follow()
+		leg_animation_rotate()
+		if y >= ystart
+		{
+			cllf.image_angle = 0
+			cllm.image_angle = 0
+			cllb.image_angle = 0
+			crlf.image_angle = 0
+			crlm.image_angle = 0
+			crlb.image_angle = 0
+			
+			y = ystart
+			shockwave_animation_down = false
+			shockwave_attack_active = true
+			camera_shake(16, 20, 1)
+			if create_spikes = false
+			{
+				create_spikes = true
+				var number_of_spikes = 14 //For some reason make it one less than you want
+				for(var i = 0; i < number_of_spikes + 1; i++)
+				{
+					var _spike = instance_create_layer(x,y,"Enemies",oCrabSpikes)
+					_spike.x_vel = lengthdir_x(_spike.spike_speed, 180 + (i * (180/number_of_spikes)));
+					_spike.y_vel = lengthdir_y(_spike.spike_speed, 180 + (i * (180/number_of_spikes)));
+					_spike.dir =  180 + (i * (180/number_of_spikes))
+				}
+			}
+		}
 	}
 }
