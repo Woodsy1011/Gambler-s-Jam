@@ -24,10 +24,7 @@ if (!pre_generated) {
 	x_buffer = 4;	//space between mini rooms
 	y_buffer = 4;
 	
-	rooms_c2h = [];	//combat, 2 doors horizontal
-	rooms_c2v = [];	//combat, 2 doors vertical
-	rooms_c2a = []; //combat, 2 doors anywhere
-	rooms_c3a = []; //combat, 3 doors anywhere
+	rooms_c = []; //combat, 3 doors anywhere
 	rooms_s = [];	//spawn, 1 door at top
 	rooms_g = [];	//spawn, 4 doors
 	rooms_e = [];	//spawn, 1 door at bottom
@@ -52,10 +49,7 @@ if (!pre_generated) {
 	_lay_id = layer_get_id("Tags_DoNotTouch");
 	var _dne_map_id = layer_tilemap_get_id(_lay_id);
 	var _tag_types = {
-		tile_c2h : tilemap_get(_dne_map_id, 1, 0),
-		tile_c2v : tilemap_get(_dne_map_id, 2, 0),
-		tile_c2a : tilemap_get(_dne_map_id, 3, 0),
-		tile_c3a : tilemap_get(_dne_map_id, 4, 0),
+		tile_c : tilemap_get(_dne_map_id, 4, 0),
 		tile_s : tilemap_get(_dne_map_id, 0, 1),
 		tile_g : tilemap_get(_dne_map_id, 1, 1),
 		tile_e : tilemap_get(_dne_map_id, 2, 1),
@@ -129,17 +123,8 @@ if (!pre_generated) {
 				//probably not optimal way to do this but it works
 				switch tilemap_get(_tag_map_id, _start_x - 1, _start_y - 1)
 				{
-					case _tag_types.tile_c2h:
-						array_push(rooms_c2h, _room_data);
-					break;
-					case _tag_types.tile_c2v:
-						array_push(rooms_c2v, _room_data);
-					break;
-					case _tag_types.tile_c2a:
-						array_push(rooms_c2a, _room_data);
-					break;
-					case _tag_types.tile_c3a:
-						array_push(rooms_c3a, _room_data);
+					case _tag_types.tile_c:
+						array_push(rooms_c, _room_data);
 					break;
 					case _tag_types.tile_s:
 						array_push(rooms_s, _room_data);
