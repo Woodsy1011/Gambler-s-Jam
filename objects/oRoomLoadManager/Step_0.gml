@@ -94,7 +94,7 @@ if (!loaded) {
 					room_data_grid[# i, j] = rooms_e[0];
 				break;
 				case "combat":
-					room_data_grid[# i, j] = rooms_c[0];
+					room_data_grid[# i, j] = rooms_c[irandom(array_length(rooms_c) - 1)];
 				break;
 			}
 		}

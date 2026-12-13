@@ -1,5 +1,5 @@
 if (!variable_global_exists("level")) {
-	global.level = 4;
+	global.level = 1;
 } else {
 	global.level += 0.5;	//look idk why this works please just trust me
 }
