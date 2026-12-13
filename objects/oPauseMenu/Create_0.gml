@@ -17,12 +17,12 @@ pauseGame = function()
 	resumeButton = instance_create_layer(cx + cw,cy + ch,"Managers",oButtonResume)
 	resumeButton.image_xscale = 17
 	resumeButton.image_yscale = 3
-	resumeButton.depth = -100
+	resumeButton.depth = -1000
 		
 	mainMenuButton = instance_create_layer(cx + cw,cy + ch + 50,"Managers",oButtonMainMenu)
 	mainMenuButton.image_xscale = 17
 	mainMenuButton.image_yscale = 3
-	mainMenuButton.depth = -100
+	mainMenuButton.depth = -1000
 }
 
 resumeGame = function()
