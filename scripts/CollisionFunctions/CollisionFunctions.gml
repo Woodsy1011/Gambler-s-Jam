@@ -73,7 +73,7 @@ function line_check_tile_collision(_x1, _y1, _x2, _y2) {
     //work out how far to increment each axis 
     var _x_dist = _x2 - _x1;
     var _y_dist = _y2 - _y1;
-    var _steps = ceil(max(abs(_x_dist), abs(_y_dist))) / 4;
+    var _steps = ceil(max(abs(_x_dist), abs(_y_dist)) / 4);
     var _x_step = _x_dist / _steps;
     var _y_step = _y_dist / _steps;
     

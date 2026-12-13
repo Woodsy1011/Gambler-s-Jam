@@ -136,7 +136,7 @@ artefacts = {
         enabled : false,
         tier : 0,
         tierThresholds : [1, 3, 5, 6],
-        enemiesToKill : [10, 8, 6, 4],  //enemies killed for health
+        enemiesToKill : [8, 6, 5, 4],  //enemies killed for health
     },
     placeFlowers : {
 		name : "Place\nflowers",

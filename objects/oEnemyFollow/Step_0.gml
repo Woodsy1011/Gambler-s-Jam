@@ -22,7 +22,7 @@ if global.pause == false && global.hitstop == false
 	#region
 	if instance_exists(oPlayer)
 	{
-		if place_meeting(x,y,oPlayer) and startTimer = false
+		if place_meeting(x,y,oPlayer) and startTimer = false and oRoomLoadManager.door_update_timer <= 0
 		{
 			startTimer = true
 			//sound is played in explosion object for consistency
@@ -30,7 +30,7 @@ if global.pause == false && global.hitstop == false
 			alarm_set(0,3)
 		}
 	
-		var dis = distance_to_point(oPlayer.x, oPlayer.y)
+		var dis = distance_to_point(oPlayer.x, oPlayer.y) and oRoomLoadManager.door_update_timer <= 0
 	
 		if dis < 20 and startTimer = false
 		{

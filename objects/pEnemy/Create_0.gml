@@ -254,7 +254,7 @@ knockbackMovement = function()
 enemyAttack = function()
 {
 	var _dis = distance_to_object(oPlayer)
-	if _dis < attackDistance
+	if _dis < attackDistance && oRoomLoadManager.door_update_timer <= 0
 	{
 		attackActive = true
 	}

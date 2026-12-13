@@ -23,13 +23,13 @@ sprintToPlayer = function()
 	x += sprint_x_vel
 	y += sprint_y_vel
 
-	if check_tile_collision(x + sprint_x_vel, y) || !place_meeting(x + sprint_x_vel, y, oWall)
+	if check_tile_collision(x + sprint_x_vel, y) || place_meeting(x + sprint_x_vel, y, pDoorway)
 	{
 		stuckRunning = false
 		alarm_set(2,30)
 	}
 	
-	if check_tile_collision(x, y + sprint_y_vel) || !place_meeting(x, y + sprint_y_vel, oWall)
+	if check_tile_collision(x, y + sprint_y_vel) || place_meeting(x, y + sprint_y_vel, pDoorway)
 	{
 		stuckRunning = false
 		alarm_set(2,30)

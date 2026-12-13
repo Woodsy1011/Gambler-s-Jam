@@ -367,7 +367,7 @@ if (perform_extra_code) {
 	
 	
 	//reset
-	
+	/*
 	if (keyboard_check(vk_space)) {
 		loaded = false;
 		audio_stop_sound(sndCrank_Up_That_Menu)
@@ -377,4 +377,5 @@ if (perform_extra_code) {
 		
 		room_restart();
 	}
+	 */
 }
