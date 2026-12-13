@@ -29,6 +29,7 @@ if (!pre_generated) {
 	rooms_g = [];	//spawn, 4 doors
 	rooms_e = [];	//spawn, 1 door at bottom
 	rooms_h = [];	//heal
+	rooms_b = [];	//boss
 	
 	room_enemy_grid = [];
 	enemies_in_room = 0;
@@ -55,6 +56,7 @@ if (!pre_generated) {
 		tile_g : tilemap_get(_dne_map_id, 1, 1),
 		tile_e : tilemap_get(_dne_map_id, 2, 1),
 		tile_h : tilemap_get(_dne_map_id, 2, 0),
+		tile_b : tilemap_get(_dne_map_id, 3, 0),
 	}
 	
 	var _start_x, _start_y;	//first coords of each mini room
@@ -139,6 +141,9 @@ if (!pre_generated) {
 					break;
 					case _tag_types.tile_h:
 						array_push(rooms_h, _room_data);
+					break;
+					case _tag_types.tile_b:
+						array_push(rooms_b, _room_data);
 					break;
 				}
 			}

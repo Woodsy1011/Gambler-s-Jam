@@ -47,36 +47,41 @@ if (!loaded) {
 		room_grid[# _x, _y] = "combat";
 		
 		
-		//next rooms from spawn room
-		for (var j = 0; j < _trail_length - 1; j++) {
-			//pick a direction
-			if (_change_dir[0] == 1) {
-				_prev_dir = _dir;
-				_dir += 90 * choose(1, -1);
-			}
-			
-			_x += lengthdir_x(1, _dir);
-			_y += lengthdir_y(1, _dir);
-			
-			//push back exit room spawning till i find a trail that doesn't have a room above it
-			if (i == _exit_room_i && j == _trail_length - 2 && room_grid[# _x, _y - 1] != -1) {
-				_exit_room_i++;
-			}
-			
-			//set room type if room is not already set
-			if (room_grid[# _x, _y] == -1 && point_in_rectangle(_x, _y, 0, 0, room_grid_w - 1, room_grid_h - 1)) {
-				//final room of first trail
-				if (i == _exit_room_i && j == _trail_length - 2) {
-					room_grid[# _x, _y] = "exit";
-				} else if (i == _health_room_i && j == _trail_length - 2) {
-					room_grid[# _x, _y] = "health";
-				} else {
-					room_grid[# _x, _y] = "combat";
+		if (global.level < 5) {
+			//next rooms from spawn room
+			for (var j = 0; j < _trail_length - 1; j++) {
+				//pick a direction
+				if (_change_dir[0] == 1) {
+					_prev_dir = _dir;
+					_dir += 90 * choose(1, -1);
 				}
+				
+				_x += lengthdir_x(1, _dir);
+				_y += lengthdir_y(1, _dir);
+				
+				//push back exit room spawning till i find a trail that doesn't have a room above it
+				if (i == _exit_room_i && j == _trail_length - 2 && room_grid[# _x, _y - 1] != -1) {
+					_exit_room_i++;
+				}
+				
+				//set room type if room is not already set
+				if (room_grid[# _x, _y] == -1 && point_in_rectangle(_x, _y, 0, 0, room_grid_w - 1, room_grid_h - 1)) {
+					//final room of first trail
+					if (i == _exit_room_i && j == _trail_length - 2) {
+						room_grid[# _x, _y] = "exit";
+					} else if (i == _health_room_i && j == _trail_length - 2) {
+						room_grid[# _x, _y] = "health";
+					} else {
+						room_grid[# _x, _y] = "combat";
+					}
+				}
+				
+				_dir = _prev_dir;
+				array_delete(_change_dir, 0, 1);
 			}
 			
-			_dir = _prev_dir;
-			array_delete(_change_dir, 0, 1);
+		} else {
+			room_grid[# 4, 3] = "boss";
 		}
 	}
 	
@@ -100,7 +105,11 @@ if (!loaded) {
 					room_data_grid[# i, j] = rooms_c[irandom(array_length(rooms_c) - 1)];
 				break;
 				case "health":
-					room_data_grid[# i, j] = rooms_c[irandom(array_length(rooms_c) - 1)];
+					room_data_grid[# i, j] = rooms_h[0];
+				break;
+				case "boss":
+					show_debug_message("########################")
+					room_data_grid[# i, j] = rooms_b[0];
 				break;
 			}
 		}
@@ -156,14 +165,22 @@ if (!loaded) {
 					case "gamble":
 						create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
 						create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
-						create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
-						create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						if (global.level < 5) {
+							create_doorway("left", _start_x - 1, _start_y + (r_height / 2));
+							create_doorway("right", _start_x + r_width - 1, _start_y + (r_height / 2));
+						}
 						
 						instance_create_layer((_start_x + r_width / 2) * tile_size, (_start_y + r_height / 2) * tile_size, "Player", oSlotMachine);
 						instance_create_layer((_start_x + r_width / 2) * tile_size - 80, (_start_y + r_height / 2) * tile_size - 96, "Managers", oShop, {
 							image_xscale : 5,
 							image_yscale : 4,
 						});
+					break;
+				
+				
+					//-----BOSS CRAB-----
+					case "boss":
+						create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
 					break;
 				
 				
@@ -186,8 +203,8 @@ if (!loaded) {
 							create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
 						}
 					break;
-				
-				
+					
+					
 					//-----HEALTH-----
 					case "health":
 						var _gap = 50;
