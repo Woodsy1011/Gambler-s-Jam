@@ -30,9 +30,9 @@ if global.pause == false && global.hitstop == false
 			alarm_set(0,3)
 		}
 	
-		var dis = distance_to_point(oPlayer.x, oPlayer.y) and oRoomLoadManager.door_update_timer <= 0
+		var dis = distance_to_point(oPlayer.x, oPlayer.y)
 	
-		if dis < 20 and startTimer = false
+		if dis < 20 and startTimer = false and oRoomLoadManager.door_update_timer <= 0
 		{
 			startTimer = true
 			//sound is played in explosion object for consistency
