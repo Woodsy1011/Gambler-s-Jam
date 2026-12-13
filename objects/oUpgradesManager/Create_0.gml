@@ -1,6 +1,7 @@
 audio_stop_all()
 game_width = oCameraManager.game_width + 120
 game_height = oCameraManager.game_height
+camera_set_view_pos(oCameraManager.camera, 0, 0)
 offset = 120
 max_selection = 2
 selected = 0 
