@@ -18,3 +18,12 @@ if left_input > 0
 		gambleHearts -= 1
 	}
 }
+
+if gambleHearts = 0
+{
+	image_index = 1
+}
+else
+{
+	image_index = 0
+}
