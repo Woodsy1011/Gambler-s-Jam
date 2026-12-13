@@ -177,7 +177,7 @@ if (!loaded) {
 						}
 						//door up if there is a room there
 						if (typeof(room_data_grid[# i, j - 1]) == "struct" && room_data_grid[# i, j - 1]._tiles != -1) {
-							create_doorway("down", _start_x + (r_width / 2), _start_y + r_height - 1);
+							create_doorway("up", _start_x + (r_width / 2), _start_y - 1);
 						}
 					break;
 				
