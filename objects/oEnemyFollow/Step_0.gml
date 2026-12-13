@@ -62,15 +62,6 @@ if global.pause == false && global.hitstop == false
 	}
 	#endregion
 
-	//-----Destroy-----
-	#region
-	if place_meeting(x,y,oPlayer) and startTimer = false
-	{
-		startTimer = true
-		alarm_set(0,3)
-	}
-	#endregion
-
 
 	//-----Face-----
 	#region

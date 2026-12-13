@@ -30,11 +30,24 @@ card_3 = noone
 
 deleteCards = function()
 {
-	instance_destroy(card_1)
-	instance_destroy(card_2)
-	instance_destroy(card_3)
-	oSlotMachine.disappear()
+	if instance_exists(card_1)
+	{
+		instance_destroy(card_1)
+	}
+	if instance_exists(card_2)
+	{
+		instance_destroy(card_2)
+	}
+	if instance_exists(card_3)
+	{
+		instance_destroy(card_3)
+	}
+	if instance_exists(oSlotMachine)
+	{
+		oSlotMachine.disappear()
+	}
 	instance_destroy()
+	instance_create_layer(x,y,"Managers", oShop)
 }
 
 selectCards = function()
@@ -48,7 +61,7 @@ selectCards = function()
 			var currentArtefact = oPlayer.available_artefacts[p]
 			if currentArtefact.tierThresholds[0] <= heartsGambled
 			{
-				array_push(selectableArtefacts, currentArtefact)
+				array_push(selectableArtefacts, [currentArtefact,p])
 			}
 		}
 		
@@ -56,19 +69,19 @@ selectCards = function()
 		array_shuffle(selectableArtefacts)
 		var _index = irandom(array_length(selectableArtefacts)-1);
 		if _index >= 0 && array_length(selectableArtefacts) > 0 {
-			array_push(selectedArtefacts, [selectableArtefacts[_index], _index]);
+			array_push(selectedArtefacts, selectableArtefacts[_index]);
 			array_delete(selectableArtefacts, _index, 1);
 		}
 		
 		_index = irandom(array_length(selectableArtefacts)-1);
 		if _index >= 0 && array_length(selectableArtefacts) > 0 {
-			array_push(selectedArtefacts, [selectableArtefacts[_index], _index]);
+			array_push(selectedArtefacts, selectableArtefacts[_index]);
 			array_delete(selectableArtefacts, _index, 1);
 		}
 		
 		_index = irandom(array_length(selectableArtefacts)-1);
 		if _index >= 0 && array_length(selectableArtefacts) > 0 {
-			array_push(selectedArtefacts, [selectableArtefacts[_index], _index]);
+			array_push(selectedArtefacts, selectableArtefacts[_index]);
 			array_delete(selectableArtefacts, _index, 1);
 		}
 		
@@ -112,7 +125,7 @@ selectCards = function()
 			card_2.artefactType = selectedArtefacts[1][0];
 			card_2.artefactTier = tiers[1];
 			card_2.artefactName = selectedArtefacts[1][0].name;
-			card_2.artefactIndex = selectedArtefacts[0][1];
+			card_2.artefactIndex = selectedArtefacts[1][1];
 			card_2.image_index = tiers[1] - 1;
 			card_2.symbolIndex = selectedArtefacts[1][0].iconIndex;
 		}
@@ -122,10 +135,11 @@ selectCards = function()
 			card_3.artefactType = selectedArtefacts[2][0];
 			card_3.artefactTier = tiers[2];
 			card_3.artefactName = selectedArtefacts[2][0].name;
-			card_3.artefactIndex = selectedArtefacts[0][1];
+			card_3.artefactIndex = selectedArtefacts[2][1];
 			card_3.image_index = tiers[2] - 1;
 			card_3.symbolIndex  = selectedArtefacts[2][0].iconIndex;
 		}
 }
 
 randomise();
+

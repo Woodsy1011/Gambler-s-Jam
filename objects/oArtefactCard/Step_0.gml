@@ -90,8 +90,10 @@ if (point_in_rectangle(_mx, _my, x-_w/2, y-_h/2, x+_w/2, y+_h/2)) {
 			break;
 		}
 		
-		
+		show_debug_message(oPlayer.available_artefacts[artefactIndex])
+		show_debug_message("--------------------------------")
 		array_delete(oPlayer.available_artefacts,artefactIndex,1)
+		show_debug_message(oPlayer.available_artefacts)
 		oPlayer.player_state = states.normal;
 		oPlayer.image_speed = 1
 		
