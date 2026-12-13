@@ -23,15 +23,21 @@ if (trigger_spawn) {
 		
 		//spawn enemies in the group
 		var _dist, _dir;
-		for (var i = 0; i < chosenGroup[1]; i++) {
-			repeat (5) {
-				_dist = irandom(spawnRadius);
-				_dir = irandom(360);
-				if (!check_tile_collision(x + lengthdir_x(_dist, _dir), y + lengthdir_y(_dist, _dir))) {
-					instance_create_layer(x + lengthdir_x(_dist, _dir), y + lengthdir_y(_dist, _dir), "Enemies", chosenGroup[0]);
-					break;
+		if (chosenGroup[0] != oCrabHead) {
+			for (var i = 0; i < chosenGroup[1] + global.level / 2; i++) {
+				repeat (5) {
+					_dist = irandom(spawnRadius);
+					_dir = irandom(360);
+					if (!check_tile_collision(x + lengthdir_x(_dist, _dir), y + lengthdir_y(_dist, _dir))) {
+						instance_create_layer(x + lengthdir_x(_dist, _dir), y + lengthdir_y(_dist, _dir), "Enemies", chosenGroup[0]);
+						break;
+					}
 				}
+				oRoomLoadManager.enemies_in_room++;
 			}
+			
+		} else {
+			instance_create_layer(x, y, "Enemies", chosenGroup[0]);
 			oRoomLoadManager.enemies_in_room++;
 		}
 	}

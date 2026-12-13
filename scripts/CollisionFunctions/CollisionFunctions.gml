@@ -71,37 +71,34 @@ function line_check_tile_collision(_x1, _y1, _x2, _y2) {
 	}
         
     //work out how far to increment each axis 
-    var _x_dist = ceil(abs(_x2 - _x1)) / 32;
-    var _y_dist = ceil(abs(_y2 - _y1)) / 32;
-    var _steps = ceil(max(_x_dist, _y_dist));
+    var _x_dist = _x2 - _x1;
+    var _y_dist = _y2 - _y1;
+    var _steps = ceil(max(abs(_x_dist), abs(_y_dist))) / 4;
     var _x_step = _x_dist / _steps;
     var _y_step = _y_dist / _steps;
     
-    var _x = floor(_x1 / 32);
-    var _y = floor(_y1 / 32);
+    var _x = _x1;
+    var _y = _y1;
     
-	var _tile_x, _tile_y, _tile_data, _allowed;
-	
-	//array of tiles to ignore collisions with
-	if (!variable_global_exists("ignore_tiles")) {
-		global.ignore_tiles = [];
-		for (var j = 0; j < 8; j++) {
-			for (var k = 0; k < 2; k++) {
-				array_push(global.ignore_tiles, tilemap_get(_types_map, j, k));
-			}
-		}
-	}
-	
-	//check to see if collides with certain tiles
-	var _length = array_length(global.ignore_tiles);
-	
     for (var i = 0; i < _steps; i++) {
 		
-        _tile_data = tilemap_get(_level_map, _x, _y);
+        var _tile_x = tilemap_get_cell_x_at_pixel(_level_map, _x, _y);
+        var _tile_y = tilemap_get_cell_y_at_pixel(_level_map, _x, _y);
+        var _tile_data = tilemap_get(_level_map, _tile_x, _tile_y);
         
+        //check to see if collides with certain blocks
+        if (!variable_global_exists("ignore_tiles")) {
+            global.ignore_tiles = [];
+            for (var j = 0; j < 8; j++) {
+                for (var k = 0; k < 2; k++) {
+                    array_push(global.ignore_tiles, tilemap_get(_types_map, j, k));
+                }
+            }
+        }
+		
         //if it collides with anything that isn't set to ignore, go back
-        _allowed = false;
-        for (var j = 0; j < _length; j++) {
+        var _allowed = false;
+        for (var j = 0; j < array_length(global.ignore_tiles); j++) {
             if (_tile_data == global.ignore_tiles[j]) {
                 _allowed = true;
             }

@@ -34,8 +34,8 @@ if x_vel != 0 || y_vel != 0
 
 //gets stuck sometimes. gets stuck
 if (check_tile_collision(x, y)) {
-	oRoomLoadManager.enemies_in_room--;
-	instance_destroy();
+//	oRoomLoadManager.enemies_in_room--;
+//	instance_destroy();
 }
 
 if stuckRunning = true

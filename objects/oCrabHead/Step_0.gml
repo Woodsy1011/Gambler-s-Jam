@@ -32,12 +32,12 @@ if global.pause = false and instance_exists(oPlayer)
 				if point_distance(x - 100,y + 20,oPlayer.x,oPlayer.y) >= 150
 				{
 					randomise();
-					attack_choose = choose(1,1,1)
+					attack_choose = choose(0,1,2)
 				}
 				else
 				{
 					randomise();
-					attack_choose = choose(3,3,3,3)
+					attack_choose = choose(0,1,3,3)
 				}
 			}
 			else
@@ -49,7 +49,7 @@ if global.pause = false and instance_exists(oPlayer)
 		else
 		{
 			randomise();
-			attack_choose = choose(3,3,3,3)
+			attack_choose = choose(0,1,3,3)
 		}
 		
 		//----------Sprint Attack----------
@@ -210,3 +210,6 @@ if global.pause = false and instance_exists(oPlayer)
 		}
 	}
 }
+
+draw_light_radial(#452702, x - 64, y - 54, 100);
+draw_light_radial(#452702, x + 62, y - 48, 100);

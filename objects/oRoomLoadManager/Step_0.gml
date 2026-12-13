@@ -108,7 +108,6 @@ if (!loaded) {
 					room_data_grid[# i, j] = rooms_h[0];
 				break;
 				case "boss":
-					show_debug_message("########################")
 					room_data_grid[# i, j] = rooms_b[0];
 				break;
 			}

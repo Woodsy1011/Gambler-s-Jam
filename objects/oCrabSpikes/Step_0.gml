@@ -27,6 +27,11 @@ if global.pause = false
 				bullet.sprite_index = sCrabSpike
 				bullet.mask_index = sPlayerBullet
 				instance_destroy();
+			} else if (!played_sound) {
+				played_sound = true;
+				trigger_hitstop(4);
+				camera_shake(4, 10, 0.4)
+				audio_play_sound(WallBlock, 0, false);
 			}
 		}
 	}
