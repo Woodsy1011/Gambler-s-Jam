@@ -14,9 +14,11 @@ if (room == UpgradeRoom) {
 } else {
 	if (global.level <= 2) {
 		scene_brightness = 1;
-	} else if (global.level <= 4) {
-		scene_brightness = 0.5;
+	} else if (global.level == 3) {
+		scene_brightness = 0.7;
+	} else if (global.level == 4) {
+		scene_brightness = 0.6;
 	} else {
-		scene_brightness = 0.3;
+		scene_brightness = 0.5;
 	}
 }
