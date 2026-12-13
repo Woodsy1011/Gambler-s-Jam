@@ -7,8 +7,13 @@ var _cam_h = camera_get_view_height(camera);
 
 
 //center camera on room
-room_centre_x = room_width / 2;
-room_centre_y = room_height / 2;
+if (room == MainMenu || room == UpgradeRoom) {
+	room_centre_x = room_width / 2;
+	room_centre_y = room_height / 2;
+} else {
+	room_centre_x = _cam_x + _cam_w / 2;
+	room_centre_y = _cam_y + _cam_h / 2;
+}
 
 //figure out which room the player is closest to
 if (instance_exists(oPlayer) && instance_exists(oRoomLoadManager) && room == Level) {
