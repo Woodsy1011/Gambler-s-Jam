@@ -10,4 +10,4 @@ if instance_exists(oSword)
 }
 global.level = 0.5;
 audio_stop_all();
-audio_play_sound(sndCrank_Up_That_Menu_Loop, 0, true);
+audio_play_sound(sndCrank_Up_That_Menu_Loop, 0, false);

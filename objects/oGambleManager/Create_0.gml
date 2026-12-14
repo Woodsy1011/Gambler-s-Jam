@@ -47,7 +47,6 @@ deleteCards = function()
 		oSlotMachine.disappear()
 	}
 	instance_destroy()
-	instance_create_layer(x,y,"Managers", oShop)
 }
 
 selectCards = function()
