@@ -1,4 +1,4 @@
-if global.pause == false && global.hitstop == false
+if global.pause == false && global.hitstop == false && oRoomLoadManager.door_update_timer <= 0
 {
 	image_speed = 1
 	fireBallTimer++
