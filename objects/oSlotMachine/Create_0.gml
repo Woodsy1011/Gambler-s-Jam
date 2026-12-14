@@ -13,6 +13,12 @@ part_x_distance = 20
 part_y_distance = -30
 part_y_offset = -5
 
+if global.level > 2
+{
+	instance_create_layer(x + 100,y,"Managers",oTorch)
+	instance_create_layer(x - 100,y,"Managers",oTorch)
+}
+
 wall = instance_create_layer(x - 52, y - 48, "Managers", oWall, {
 	image_xscale : 3.25,
 	image_yscale : 5/3,

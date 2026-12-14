@@ -25,7 +25,6 @@ damageFlashTimer = 0;
 damageFlashTimerMax = 12;
 
 
-
 //----------Artefacts----------
 
 artefacts = {
