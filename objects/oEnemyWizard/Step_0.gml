@@ -1,5 +1,7 @@
-if global.pause == false && global.hitstop == false && oRoomLoadManager.door_update_timer <= 0
+if global.pause == false && global.hitstop == false
 {
+	if oRoomLoadManager.door_update_timer <= 0
+	{
 	image_speed = 1
 	fireBallTimer++
 	checkForPlayer()
@@ -131,6 +133,12 @@ if global.pause == false && global.hitstop == false && oRoomLoadManager.door_upd
 		image_xscale = sign(oPlayer.x - x);
 	}
 	#endregion
+	}
+	else
+	{
+		image_speed = 1
+		sprite_index = sWizardIdle
+	}
 }
 else
 {

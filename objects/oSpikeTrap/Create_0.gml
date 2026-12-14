@@ -5,3 +5,5 @@ spikeTimer = 0
 spikeTimerMax = 90
 image_speed = 0
 image_index = 0
+image_xscale = 4
+image_yscale = 4
