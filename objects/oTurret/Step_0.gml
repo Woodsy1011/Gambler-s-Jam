@@ -45,5 +45,6 @@ if global.pause == false && global.hitstop == false && oRoomLoadManager.door_upd
 }
 else
 {
+	enemyDamage()
 	image_speed = 0
 }

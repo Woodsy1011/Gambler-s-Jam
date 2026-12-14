@@ -143,5 +143,6 @@ if global.pause == false && global.hitstop == false
 else
 {
 	path_end()
+	enemyDamage()
 	image_speed = 0
 }
