@@ -6,7 +6,8 @@ y += y_vel
 draw_light_radial(c_blue, x - 3, y - 3, 12);
 
 //explode if fireball or player has artefact
-if (instance_exists(oPlayer)) {
+if (instance_exists(oPlayer))
+{
 	if (sprite_index = sEnemyFireBall || oPlayer.artefacts.bulletsExplode.enabled)
 	{
 		if check_tile_collision(x, y) || check_door_collision(x, y)
@@ -24,11 +25,21 @@ if (instance_exists(oPlayer)) {
 			instance_destroy();
 		}
 	}
+	else
+	{
+		if check_tile_collision(x, y) || check_door_collision(x, y)
+		{
+			if destroy = false
+			{
+				destroy = true
+				alarm_set(5,1)
+			}
+		}
+	}
 }
 
-//destroy if not
-if check_tile_collision(x, y) || check_door_collision(x + x_vel, y)
+if place_meeting(x,y,pEnemy) and destroy = false
 {
-	audio_play_sound(BulletDestroyed,0,false,1,0,choose(0.9,1,1.1,1.2))
-	instance_destroy()
+	destroy = true
+	alarm_set(6,5)
 }
