@@ -38,8 +38,11 @@ if (instance_exists(oPlayer))
 	}
 }
 
-if place_meeting(x,y,pEnemy) and destroy = false
+if place_meeting(x,y,oEnemyBulky) || place_meeting(x,y,oEnemyGoat) || place_meeting(x,y,oEnemyWizard) || place_meeting(x,y,oEnemyFollow) || place_meeting(x,y,oCrabHead) 
 {
-	destroy = true
-	alarm_set(6,5)
+	if destroy = false
+	{
+		destroy = true
+		alarm_set(6,5)
+	}
 }
