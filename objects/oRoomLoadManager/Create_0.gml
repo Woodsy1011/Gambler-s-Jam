@@ -3,7 +3,6 @@ if (!variable_global_exists("level")) {
 } else {
 	global.level += 0.5;	//look idk why this works please just trust me
 }
-global.level = 4
 
 pre_generated = false;
 perform_extra_code = true;
